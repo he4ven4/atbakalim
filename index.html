@@ -2392,21 +2392,20 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|14`
       if (openImmediately) openAdminPanel();
     }
 
-    async function promptAdminAccess() {
-      if (isAdminUnlocked) {
-        openAdminPanel();
-        return;
-      }
-      const pass = window.prompt("Admin şifresini gir:");
-      if (pass === null) return;
-      const hash = await sha256Hex(pass);
-      if (hash === ADMIN_HASH) {
-        unlockAdmin(true);
-        showToast("Admin paneli açıldı.");
-      } else {
-        showToast("Hatalı şifre.");
-      }
-    }
+    function promptAdminAccess() {
+  if (isAdminUnlocked) {
+    openAdminPanel();
+    return;
+  }
+  const pass = window.prompt("Admin şifresini gir:");
+  if (pass === null) return;
+  if (pass === "sandalye4664") {
+    unlockAdmin(true);
+    showToast("Admin paneli açıldı.");
+  } else {
+    showToast("Hatalı şifre.");
+  }
+}
 
     function renderAdminItems() {
       const q = ($("adminItemSearch").value || "").trim().toLocaleLowerCase("tr-TR");
@@ -2624,11 +2623,9 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|14`
     }
 
     const adminParam = new URLSearchParams(location.search).get("admin");
-    if (adminParam) {
-      sha256Hex(adminParam).then(hash => {
-        if (hash === ADMIN_HASH) unlockAdmin(true);
-      });
-    }
+if (adminParam === "sandalye4664") {
+  unlockAdmin(true);
+}
 
     installAnalytics();
     initializeFirebase();
