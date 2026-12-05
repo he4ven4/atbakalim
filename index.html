@@ -1,762 +1,834 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#101411" />
-  <title>Ne Kadar Taşır? — Tahmin et, yükle, gör.</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f1f0e8">
+  <title>Ne Kadar Taşır?</title>
 
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #101411;
-      --panel: #191f1a;
-      --panel-light: #202821;
-      --border: rgba(255, 255, 255, .09);
-      --text: #f2f4ef;
-      --muted: #9ba69c;
-      --green: #b9f56c;
-      --orange: #ff9d62;
-      --red: #ff626b;
-      --radius: 20px;
+      color-scheme: light;
+      --paper: #f1f0e8;
+      --white: #fbfaf5;
+      --ink: #20241f;
+      --muted: #74786f;
+      --line: #d9d8cf;
+      --green: #b9dc69;
+      --green-dark: #25311a;
+      --orange: #d78545;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-- { box-sizing: border-box; }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      color: var(--text);
+      color: var(--ink);
       background:
-        radial-gradient(ellipse at 50% -20%, rgba(111, 151, 78, .16), transparent 55%),
-        var(--bg);
+        linear-gradient(rgba(54,59,46,.025) 1px, transparent 1px),
+        var(--paper);
+      background-size: 100% 28px;
     }
 
     button, input, select { font: inherit; }
     button { color: inherit; }
+
     button:focus-visible, input:focus-visible, select:focus-visible {
-      outline: 2px solid var(--green);
+      outline: 2px solid #68883b;
       outline-offset: 3px;
     }
 
     .site-header {
       width: min(1160px, calc(100% - 36px));
-      height: 76px;
+      min-height: 68px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
-      color: var(--text);
+      gap: 10px;
+      color: var(--ink);
       text-decoration: none;
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -.5px;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -.45px;
     }
 
     .brand-mark {
-      width: 34px;
-      height: 34px;
+      width: 31px;
+      height: 31px;
       display: grid;
       place-items: center;
-      border-radius: 11px;
-      background: var(--green);
-      color: #15200f;
-      font-size: 19px;
-      font-weight: 900;
-      transform: rotate(-5deg);
-    }
-
-    .header-actions { display: flex; align-items: center; gap: 10px; }
-
-    .status-pill, .stream-button {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 38px;
-      padding: 0 13px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, .035);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
+      border: 2px solid var(--ink);
       border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 12px rgba(185, 245, 108, .7);
+      font-size: 13px;
+      font-weight: 950;
     }
 
-    .stream-button {
-      color: var(--text);
+    .header-actions, .button-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .header-button, .small-button {
+      min-height: 35px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 800;
       cursor: pointer;
-      transition: background .2s, border-color .2s;
+      transition: .15s;
     }
 
-    .stream-button:hover {
-      background: var(--panel-light);
-      border-color: rgba(185, 245, 108, .4);
+    .header-button:hover, .small-button:hover { border-color: #a3a397; }
+
+    .header-button.accent {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--white);
     }
 
     .page {
       width: min(1160px, calc(100% - 36px));
       margin: 0 auto;
-      padding: 38px 0 24px;
+      padding: 30px 0 28px;
     }
 
     .hero {
-      max-width: 680px;
-      margin: 0 auto 28px;
+      margin-bottom: 23px;
       text-align: center;
     }
 
     .eyebrow {
-      color: var(--green);
-      text-transform: uppercase;
-      letter-spacing: 2px;
+      color: #657c3f;
       font-size: 10px;
-      font-weight: 850;
+      font-weight: 900;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
     }
 
     h1 {
-      margin: 11px 0 10px;
-      font-size: clamp(34px, 6vw, 58px);
-      line-height: 1;
-      letter-spacing: -2.8px;
+      margin: 8px 0;
+      font-size: clamp(35px, 6vw, 58px);
+      line-height: .98;
+      letter-spacing: -3px;
     }
 
     .hero p {
       margin: 0;
       color: var(--muted);
-      font-size: 15px;
-      line-height: 1.6;
-    }
-
-    .picker-label {
-      display: flex;
-      justify-content: space-between;
-      margin: 0 2px 10px;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .item-list {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .item-card {
-      min-height: 83px;
-      padding: 12px;
-      text-align: left;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      background: rgba(255, 255, 255, .025);
-      cursor: pointer;
-      transition: .2s ease;
-    }
-
-    .item-card:hover:not(:disabled) {
-      transform: translateY(-2px);
-      border-color: rgba(185, 245, 108, .42);
-    }
-
-    .item-card.active {
-      border-color: var(--green);
-      background: linear-gradient(135deg, rgba(185, 245, 108, .12), rgba(185, 245, 108, .035));
-    }
-
-    .item-card:disabled { cursor: not-allowed; opacity: .7; }
-
-    .mini-icon {
-      display: block;
-      width: 28px;
-      height: 28px;
-      margin-bottom: 8px;
-    }
-
-    .mini-icon svg { width: 100%; height: 100%; }
-    .item-card-name { font-size: 12px; font-weight: 750; }
-
-    .game-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(300px, .8fr);
-      gap: 16px;
-      align-items: stretch;
+      font-size: 13px;
+      line-height: 1.55;
     }
 
     .panel {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.018));
-      box-shadow: 0 18px 60px rgba(0,0,0,.16);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--white);
+      box-shadow: 0 5px 20px rgba(44,43,35,.035);
     }
 
-    .visual-panel {
-      position: relative;
-      min-height: 445px;
-      overflow: hidden;
-      padding: 22px;
-      background:
-        radial-gradient(ellipse at 50% 66%, rgba(120, 163, 82, .11), transparent 44%),
-        linear-gradient(145deg, #1a211b, #151a16);
+    .home-panel {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 23px;
     }
 
-    .visual-top {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .item-category {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .category-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-    }
-
-    .simulation-tag {
-      padding: 7px 10px;
-      border: 1px solid rgba(185, 245, 108, .18);
-      border-radius: 999px;
-      background: rgba(185, 245, 108, .07);
-      color: var(--green);
-      font-size: 9px;
-      font-weight: 850;
-      letter-spacing: 1px;
-    }
-
-    .object-name {
-      position: relative;
-      z-index: 2;
-      margin: 22px 0 0;
-      text-align: center;
-      font-size: 20px;
-      letter-spacing: -.5px;
-    }
-
-    .stage {
-      position: relative;
-      width: min(100%, 460px);
-      height: 286px;
-      margin: 4px auto 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-    }
-
-    .weight-stack {
-      position: absolute;
-      z-index: 2;
-      bottom: 116px;
-      display: flex;
-      flex-direction: column-reverse;
-      align-items: center;
-      gap: 3px;
-      transition: transform .18s ease;
-    }
-
-    .weight-plate {
-      width: 92px;
-      height: 16px;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      border: 1px solid #657064;
-      border-radius: 4px;
-      background: linear-gradient(180deg, #687269, #333b34);
-      box-shadow: 0 3px 8px rgba(0,0,0,.35);
-      color: #f3f5ef;
-      font-size: 8px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .weight-plate:nth-child(even) { width: 106px; }
-
-    .object-art {
-      position: relative;
-      z-index: 3;
-      display: block;
-      width: 150px;
-      height: 174px;
-      margin-bottom: 13px;
-      transform-origin: bottom center;
-      transition: transform .14s ease;
-      filter: drop-shadow(0 16px 15px rgba(0,0,0,.26));
-    }
-
-    .object-art svg { width: 100%; height: 100%; }
-
-    .platform {
-      position: absolute;
-      bottom: 10px;
-      width: min(78%, 340px);
-      height: 15px;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 50%;
-      background: linear-gradient(180deg, #454d45, #222a23);
-      box-shadow: 0 13px 22px rgba(0,0,0,.3);
-    }
-
-    .crack-overlay {
-      position: absolute;
-      z-index: 4;
-      bottom: 29px;
-      width: 120px;
-      height: 145px;
-      opacity: 0;
-      transition: opacity .2s;
-      pointer-events: none;
-    }
-
-    .broken .crack-overlay { opacity: 1; }
-    .broken .object-art { animation: collapse .55s ease forwards; }
-    .shaking .object-art { animation: shake .16s infinite; }
-
-    @keyframes collapse {
-      0% { transform: scaleY(.9) rotate(0); }
-      35% { transform: scaleY(.75) rotate(-3deg); }
-      65% { transform: scaleY(.61) rotate(3deg); }
-      100% { transform: scaleY(.55) rotate(0); }
-    }
-
-    @keyframes shake {
-      0% { transform: translateX(-2px) rotate(-1deg); }
-      50% { transform: translateX(2px) rotate(1deg); }
-      100% { transform: translateX(-1px) rotate(0); }
-    }
-
-    .visual-bottom {
-      position: absolute;
-      z-index: 5;
-      right: 22px;
-      bottom: 19px;
-      left: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .load-readout { display: flex; align-items: baseline; gap: 6px; }
-    .load-readout strong { font-size: 21px; letter-spacing: -.5px; }
-    .load-readout span { color: var(--muted); font-size: 11px; }
-
-    .progress-wrap { flex: 1; max-width: 190px; }
-
-    .progress-track {
-      height: 5px;
-      overflow: hidden;
-      border-radius: 99px;
-      background: rgba(255,255,255,.09);
-    }
-
-    .progress-fill {
-      width: 0;
-      height: 100%;
-      border-radius: inherit;
-      background: var(--green);
-      transition: width .2s linear, background .2s;
-    }
-
-    .progress-caption {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 6px;
-      color: var(--muted);
-      font-size: 9px;
-    }
-
-    .control-panel { padding: 23px; }
-
-    .control-heading {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 19px;
-    }
-
-    .control-heading h2 {
+    .home-panel h2 {
       margin: 0 0 6px;
-      font-size: 18px;
-      letter-spacing: -.5px;
+      font-size: 20px;
+      letter-spacing: -.6px;
     }
 
-    .control-heading p {
-      margin: 0;
+    .home-panel > p {
+      margin: 0 0 17px;
       color: var(--muted);
       font-size: 12px;
-      line-height: 1.45;
+      line-height: 1.55;
     }
 
-    .step-number {
-      flex: 0 0 30px;
-      height: 30px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--green);
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .input-label {
+    .field-label {
       display: block;
-      margin-bottom: 8px;
-      color: #dce2da;
-      font-size: 12px;
-      font-weight: 750;
-    }
-
-    .text-input, .select-input {
-      width: 100%;
-      height: 47px;
-      padding: 0 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: rgba(0,0,0,.18);
-      color: var(--text);
-      outline: none;
-    }
-
-    .text-input:focus, .select-input:focus {
-      border-color: rgba(185, 245, 108, .65);
-    }
-
-    .text-input::placeholder { color: #69736b; }
-    .select-input:disabled, .text-input:disabled { opacity: .65; }
-
-    .field-gap { margin-top: 13px; }
-
-    .input-shell {
-      display: flex;
-      align-items: center;
-      height: 50px;
-      padding: 0 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: rgba(0,0,0,.18);
-    }
-
-    .input-shell:focus-within { border-color: rgba(185, 245, 108, .65); }
-
-    .input-shell input {
-      width: 100%;
-      border: 0;
-      outline: none;
-      background: transparent;
-      color: var(--text);
-      font-size: 17px;
-      font-weight: 750;
-    }
-
-    .input-shell input::placeholder { color: #59625a; }
-    .input-shell input:disabled { opacity: .65; }
-    .input-shell span { color: var(--muted); font-size: 12px; }
-
-    .hint {
-      min-height: 16px;
-      margin: 7px 0 13px;
-      color: var(--muted);
-      font-size: 10px;
-      line-height: 1.4;
-    }
-
-    .primary-button, .secondary-button {
-      width: 100%;
-      min-height: 45px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: 0;
-      border-radius: 12px;
-      background: var(--green);
-      color: #172012;
-      font-size: 12px;
+      margin: 12px 0 7px;
+      font-size: 11px;
       font-weight: 850;
-      cursor: pointer;
-      transition: filter .2s, transform .2s, opacity .2s;
     }
 
-    .primary-button:hover:not(:disabled) {
-      filter: brightness(1.07);
-      transform: translateY(-1px);
+    .text-input, .search-input {
+      width: 100%;
+      height: 43px;
+      padding: 0 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      outline: none;
+      background: #fffefa;
+      color: var(--ink);
     }
 
-    .primary-button:disabled { opacity: .48; cursor: not-allowed; }
+    .text-input:focus, .search-input:focus { border-color: #7d9853; }
+    .text-input::placeholder, .search-input::placeholder { color: #9a9b91; }
 
-    .weight-controls {
+    .mode-buttons {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 9px;
+      margin-top: 14px;
     }
 
-    .weight-controls .select-input { height: 45px; }
-
-    .add-weight-button {
-      min-height: 45px;
-      border: 1px solid rgba(185,245,108,.26);
-      border-radius: 12px;
-      background: rgba(185,245,108,.1);
-      color: var(--green);
-      font-size: 12px;
+    .primary-button, .secondary-button {
+      min-height: 43px;
+      padding: 0 12px;
+      border: 1px solid var(--ink);
+      border-radius: 8px;
+      font-size: 11px;
       font-weight: 850;
       cursor: pointer;
-      transition: .2s;
+      transition: .15s;
     }
 
-    .add-weight-button:hover:not(:disabled) { background: rgba(185,245,108,.17); }
-    .add-weight-button:disabled { opacity: .42; cursor: not-allowed; }
-
-    .divider { height: 1px; margin: 18px 0 15px; background: var(--border); }
-
-    .result-card {
-      display: none;
-      margin-top: 15px;
-      padding: 14px;
-      border: 1px solid rgba(185,245,108,.22);
-      border-radius: 14px;
-      background: rgba(185,245,108,.06);
-      animation: appear .3s ease;
+    .primary-button {
+      background: var(--green);
+      color: var(--green-dark);
+      border-color: #8daa4e;
     }
 
-    .result-card.show { display: block; }
-
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: none; }
-    }
-
-    .result-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .result-title { color: var(--green); font-size: 11px; font-weight: 850; }
-
-    .score-badge {
-      padding: 5px 8px;
-      border-radius: 999px;
-      background: rgba(185,245,108,.12);
-      color: var(--green);
-      font-size: 10px;
-      font-weight: 800;
-    }
-
-    .result-card p {
-      margin: 9px 0 12px;
-      color: #d9dfd6;
-      font-size: 11px;
-      line-height: 1.5;
-    }
-
-    .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .primary-button:hover:not(:disabled) { filter: brightness(.97); }
 
     .secondary-button {
-      min-height: 36px;
-      padding: 0 8px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,.045);
-      color: var(--text);
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .secondary-button:hover:not(:disabled) { background: #343a32; }
+
+    .plain-button {
+      min-height: 39px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: transparent;
       font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
-    .secondary-button:hover { background: rgba(255,255,255,.09); }
+    .plain-button:hover { background: rgba(0,0,0,.04); }
+    button:disabled { opacity: .48; cursor: not-allowed; }
 
-    .leaderboard {
-      margin-top: 16px;
-      padding: 20px;
-    }
-
-    .leaderboard-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 15px;
-    }
-
-    .leaderboard-header h2 {
-      margin: 0 0 5px;
-      font-size: 17px;
-      letter-spacing: -.4px;
-    }
-
-    .leaderboard-header p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .daily-label {
-      padding: 7px 10px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      color: var(--muted);
-      font-size: 10px;
-      white-space: nowrap;
-    }
-
-    .leader-list { display: grid; gap: 7px; }
-
-    .leader-row {
-      display: grid;
-      grid-template-columns: 34px 1fr auto auto;
-      align-items: center;
-      gap: 10px;
-      min-height: 45px;
-      padding: 7px 10px;
-      border: 1px solid rgba(255,255,255,.055);
-      border-radius: 11px;
-      background: rgba(255,255,255,.025);
-    }
-
-    .leader-rank {
-      width: 27px;
-      height: 27px;
-      display: grid;
-      place-items: center;
-      border-radius: 9px;
-      background: rgba(255,255,255,.06);
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 850;
-    }
-
-    .leader-row:nth-child(1) .leader-rank {
-      background: rgba(185,245,108,.13);
-      color: var(--green);
-    }
-
-    .leader-name {
-      overflow: hidden;
-      color: #e5e9e2;
-      font-size: 12px;
-      font-weight: 750;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .leader-rounds { color: var(--muted); font-size: 10px; }
-    .leader-points { color: var(--green); font-size: 12px; font-weight: 850; }
-
-    .empty-leaderboard {
-      padding: 16px 12px;
-      border: 1px dashed var(--border);
-      border-radius: 11px;
-      color: var(--muted);
-      font-size: 11px;
-      text-align: center;
-      line-height: 1.5;
-    }
-
-    .disclaimer {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin: 16px 2px 0;
-      color: #89938a;
+    .home-note, .setup-note {
+      margin-top: 12px;
+      padding: 10px 11px;
+      border-left: 3px solid #9cae74;
+      background: #f3f4ed;
+      color: #656a60;
       font-size: 10px;
       line-height: 1.55;
     }
 
-    .disclaimer strong { color: #b9c3b8; }
+    .setup-note {
+      border-color: var(--orange);
+      background: #faf1e8;
+    }
 
-    .site-footer {
+    .hidden { display: none !important; }
+
+    .picker-panel { padding: 20px; }
+
+    .picker-top {
       display: flex;
       justify-content: space-between;
+      align-items: end;
+      gap: 15px;
+      margin-bottom: 14px;
+    }
+
+    .picker-top h2 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      letter-spacing: -.5px;
+    }
+
+    .picker-top p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .picker-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input { width: 210px; height: 37px; font-size: 11px; }
+
+    .count-label {
+      color: var(--muted);
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+      max-height: 445px;
+      overflow: auto;
+      padding: 1px 4px 4px 1px;
+    }
+
+    .item-choice {
+      min-height: 58px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      border: 1px solid #e2e1d8;
+      border-radius: 8px;
+      background: #fffefa;
+      cursor: pointer;
+      transition: .14s;
+    }
+
+    .item-choice:hover {
+      border-color: #9aab72;
+      background: #f6f7ef;
+    }
+
+    .item-choice.selected {
+      border-color: #627e36;
+      background: #eff4e3;
+      box-shadow: inset 0 0 0 1px #a7bd7a;
+    }
+
+    .item-emoji { font-size: 20px; line-height: 1; }
+    .item-choice-name { font-size: 10px; font-weight: 800; line-height: 1.25; }
+
+    .picker-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 12px;
-      margin-top: 30px;
-      padding-top: 15px;
-      border-top: 1px solid var(--border);
-      color: #778078;
+      margin-top: 14px;
+      padding-top: 13px;
+      border-top: 1px solid #e5e4dc;
+    }
+
+    .selection-label {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .selection-label strong { color: var(--ink); }
+    .picker-bottom-actions { display: flex; gap: 7px; }
+
+    .game-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding: 11px 13px;
+    }
+
+    .game-bar-title {
+      margin-bottom: 3px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .game-bar-subtitle {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 7px;
+    }
+
+    .game-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .game-card {
+      padding: 15px;
+      background: #faf9f3;
+    }
+
+    .game-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .round-label, .status-label {
+      padding: 6px 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 850;
+    }
+
+    .round-label {
+      border-color: #c8d4a5;
+      background: #f1f5e9;
+      color: #5c7435;
+    }
+
+    .status-label.active {
+      border-color: #e5c8ac;
+      background: #fbf2e9;
+      color: #94613c;
+    }
+
+    .status-label.done {
+      border-color: #c8d4a5;
+      background: #f1f5e9;
+      color: #5c7435;
+    }
+
+    .game-item {
+      margin: 15px 0 0;
+      text-align: center;
+      font-size: 19px;
+      letter-spacing: -.45px;
+    }
+
+    .game-category {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 10px;
+      text-align: center;
+    }
+
+    .final-banner {
+      margin: 10px 0 2px;
+      padding: 10px;
+      border: 1px solid #c4d395;
+      border-radius: 8px;
+      background: #f0f4e5;
+      color: #536c2c;
+      font-size: 12px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .stage {
+      position: relative;
+      height: 258px;
+      margin-top: 8px;
+      overflow: hidden;
+      border: 1px solid #e4e3db;
+      border-radius: 10px;
+      background:
+        linear-gradient(rgba(60,66,54,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(60,66,54,.045) 1px, transparent 1px),
+        #f1f0e9;
+      background-size: 25px 25px;
+    }
+
+    .object-art {
+      position: absolute;
+      z-index: 3;
+      bottom: 18px;
+      left: 38%;
+      width: 106px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+      font-size: 78px;
+      transform: translateX(-50%);
+      transform-origin: bottom center;
+      filter: drop-shadow(0 8px 6px rgba(41,41,33,.16));
+      user-select: none;
+    }
+
+    .platform {
+      position: absolute;
+      bottom: 9px;
+      left: 38%;
+      width: min(58%, 265px);
+      height: 14px;
+      border: 1px solid #82847b;
+      border-radius: 50%;
+      background: linear-gradient(#9a9c91, #6e7169);
+      transform: translateX(-50%);
+    }
+
+    .weight-stack {
+      position: absolute;
+      z-index: 4;
+      bottom: 108px;
+      left: 38%;
+      width: 145px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .weight-plate {
+      width: 110px;
+      height: 16px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid #777d72;
+      border-radius: 4px;
+      background: linear-gradient(#858b80, #555c53);
+      box-shadow: 0 2px 4px rgba(0,0,0,.12);
+      color: white;
+      font-size: 8px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .weight-plate:nth-child(even) { width: 124px; }
+
+    .drop-target {
+      position: absolute;
+      z-index: 6;
+      left: 38%;
+      width: 165px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 2px dashed transparent;
+      border-radius: 10px;
+      color: transparent;
+      transform: translateX(-50%);
+      pointer-events: none;
+      transition: .15s;
+    }
+
+    .stage.drag-active .drop-target {
+      border-color: #779546;
+      color: #536c2c;
+      background: rgba(185,220,105,.26);
+    }
+
+    .stage.drag-active .drop-target::before {
+      content: "AĞIRLIĞI BURAYA BIRAK";
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: .5px;
+    }
+
+    .weight-rack {
+      position: absolute;
+      z-index: 7;
+      right: 1.5%;
+      bottom: 24px;
+      width: 111px;
+      display: grid;
+      gap: 6px;
+      padding: 7px;
+      border: 1px solid #d4d3ca;
+      border-radius: 9px;
+      background: rgba(251,250,245,.94);
+      box-shadow: 0 4px 12px rgba(40,40,30,.08);
+    }
+
+    .rack-label {
+      color: var(--muted);
+      font-size: 8px;
+      font-weight: 900;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+    }
+
+    .select-input {
+      width: 100%;
+      height: 31px;
+      padding: 0 6px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fffefa;
+      color: var(--ink);
+      font-size: 9px;
+    }
+
+    .drag-plate {
+      min-height: 51px;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 2px;
+      border: 1px solid #777d72;
+      border-radius: 6px;
+      background: linear-gradient(#858b80, #555c53);
+      color: white;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .drag-plate:active { cursor: grabbing; }
+    .drag-plate strong { font-size: 13px; }
+    .drag-plate small { color: #e3e5df; font-size: 7px; font-weight: 850; }
+
+    .game-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #e5e4dc;
+    }
+
+    .load-value {
+      color: #536c2c;
+      font-size: 20px;
+      font-weight: 950;
+    }
+
+    .load-label {
+      margin-left: 5px;
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .round-message {
+      color: var(--muted);
+      font-size: 9px;
+      text-align: right;
+    }
+
+    .mechanics-note {
+      margin-top: 10px;
+      padding: 9px 10px;
+      border: 1px solid #e4e3db;
+      border-radius: 8px;
+      background: #f5f4ed;
+      color: #71746c;
+      font-size: 9px;
+      line-height: 1.5;
+    }
+
+    .mechanics-note strong { color: var(--ink); }
+
+    .side-column { display: grid; gap: 12px; }
+    .side-card { padding: 14px; }
+
+    .side-card h2 {
+      margin: 0 0 10px;
+      font-size: 13px;
+    }
+
+    .players-list, .score-list, .action-area { display: grid; gap: 6px; }
+
+    .player-row, .score-row {
+      min-height: 35px;
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 7px;
+      border: 1px solid #e7e6de;
+      border-radius: 7px;
+      background: #fffefa;
+    }
+
+    .player-icon, .score-rank {
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      background: #f0efe8;
+      color: #62665d;
+      font-size: 9px;
+      font-weight: 900;
+    }
+
+    .score-row:first-child .score-rank {
+      background: #edf3df;
+      color: #587332;
+    }
+
+    .player-name, .score-name {
+      overflow: hidden;
+      font-size: 10px;
+      font-weight: 800;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .player-state {
+      color: var(--muted);
+      font-size: 8px;
+      text-align: right;
+    }
+
+    .score-points {
+      color: #5e7939;
+      font-size: 10px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .waiting-message {
+      padding: 9px;
+      border: 1px dashed #d9d8cf;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 9px;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .round-form { display: grid; gap: 7px; }
+    .round-form .field-label { margin-top: 2px; }
+    .round-form .text-input { height: 38px; }
+    .round-form .primary-button { min-height: 39px; }
+
+    .result-box {
+      padding: 10px;
+      border: 1px solid #d9e1c5;
+      border-radius: 8px;
+      background: #f2f5e9;
+      font-size: 10px;
+      line-height: 1.55;
+    }
+
+    .result-box strong { color: #587332; }
+
+    .drag-help {
+      padding: 9px;
+      border: 1px solid #d9e1c5;
+      border-radius: 8px;
+      background: #f2f5e9;
+      color: #6f7664;
+      font-size: 9px;
+      line-height: 1.5;
+    }
+
+    .drag-help strong {
+      display: block;
+      margin-bottom: 3px;
+      color: #587332;
       font-size: 10px;
     }
 
     .toast {
       position: fixed;
-      z-index: 20;
+      z-index: 1100;
       left: 50%;
-      bottom: 25px;
-      padding: 11px 16px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #252d26;
-      color: var(--text);
-      font-size: 12px;
+      bottom: 22px;
+      max-width: calc(100% - 30px);
+      padding: 11px 15px;
+      border: 1px solid #b5b4aa;
+      border-radius: 9px;
+      background: var(--ink);
+      color: white;
+      font-size: 11px;
+      text-align: center;
       opacity: 0;
       pointer-events: none;
-      transform: translate(-50%, 15px);
-      transition: .25s;
-      box-shadow: 0 8px 30px rgba(0,0,0,.35);
+      transform: translate(-50%, 12px);
+      transition: .2s;
     }
 
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    body.stream-mode .hero,
-    body.stream-mode .item-picker,
-    body.stream-mode .leaderboard,
-    body.stream-mode .disclaimer,
-    body.stream-mode .site-footer {
-      display: none;
+    .footer-note {
+      margin-top: 17px;
+      color: #777a72;
+      font-size: 9px;
+      line-height: 1.55;
+      text-align: center;
     }
 
-    body.stream-mode .page { padding-top: 24px; }
-    body.stream-mode .visual-panel { min-height: 520px; }
-    body.stream-mode .stage { height: 350px; }
-    body.stream-mode .object-art { width: 185px; height: 210px; }
-
-    @media (max-width: 800px) {
-      .game-grid { grid-template-columns: 1fr; }
-      .item-list { grid-template-columns: repeat(3, 1fr); }
-      .visual-panel { min-height: 410px; }
-      .site-footer { flex-direction: column; }
+    .drag-ghost {
+      position: fixed;
+      z-index: 1000;
+      width: 112px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #777d72;
+      border-radius: 6px;
+      background: linear-gradient(#858b80, #555c53);
+      box-shadow: 0 8px 18px rgba(0,0,0,.22);
+      color: white;
+      font-size: 11px;
+      font-weight: 900;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
     }
 
-    @media (max-width: 480px) {
-      .site-header, .page { width: min(100% - 24px, 1160px); }
-      .site-header { height: 65px; }
-      .status-pill { display: none; }
-      .stream-button { padding: 0 10px; font-size: 11px; }
-      .page { padding-top: 27px; }
-      .hero { margin-bottom: 23px; }
-      h1 { letter-spacing: -1.8px; }
-      .hero p { font-size: 13px; }
-      .item-list { grid-template-columns: repeat(2, 1fr); }
-      .item-card { min-height: 72px; }
-      .visual-panel { min-height: 390px; padding: 16px; }
-      .object-name { font-size: 18px; }
-      .stage { height: 260px; }
-      .visual-bottom { right: 16px; left: 16px; bottom: 16px; }
-      .control-panel { padding: 19px; }
-      .leaderboard { padding: 16px; }
-      .leaderboard-header { flex-direction: column; }
+    .broken .object-art { animation: collapse .48s ease forwards; }
+    .shaking .object-art { animation: shake .15s infinite; }
+
+    @keyframes collapse {
+      0% { transform: translateX(-50%) scaleY(.9); }
+      45% { transform: translateX(-50%) scaleY(.72) rotate(-3deg); }
+      100% { transform: translateX(-50%) scaleY(.55); }
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(calc(-50% - 2px)) rotate(-1deg); }
+      50% { transform: translateX(calc(-50% + 2px)) rotate(1deg); }
+      100% { transform: translateX(-50%) rotate(0); }
+    }
+
+    body.stream-mode .hero { display: none; }
+
+    @media (max-width: 850px) {
+      .game-layout { grid-template-columns: 1fr; }
+      .side-column { grid-template-columns: 1fr 1fr; }
+      .item-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 580px) {
+      .site-header, .page { width: calc(100% - 22px); }
+      .site-header { min-height: 61px; }
+      .brand { font-size: 13px; }
+      .brand-mark { width: 29px; height: 29px; }
+      .header-button { min-height: 33px; padding: 0 7px; font-size: 8px; }
+      .page { padding-top: 22px; }
+      .home-panel, .picker-panel { padding: 15px; }
+      .mode-buttons { grid-template-columns: 1fr; }
+      .picker-top { align-items: stretch; flex-direction: column; }
+      .picker-tools { width: 100%; }
+      .search-input { width: 100%; }
+      .item-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 390px; }
+      .picker-bottom { align-items: stretch; flex-direction: column; }
+      .picker-bottom-actions { justify-content: flex-end; }
+      .game-bar { align-items: flex-start; flex-direction: column; }
+      .bar-actions { justify-content: flex-start; }
+      .game-card { padding: 11px; }
+      .stage { height: 240px; }
+      .object-art { left: 36%; width: 84px; font-size: 64px; }
+      .platform, .weight-stack { left: 36%; }
+      .drop-target { left: 36%; width: 140px; }
+      .weight-rack { right: 1%; width: 98px; }
+      .side-column { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -773,509 +845,387 @@
   <header class="site-header">
     <a class="brand" href="#" aria-label="Ne Kadar Taşır ana sayfa">
       <span class="brand-mark">N</span>
-      <span>ne kadar taşır<span style="color:var(--green)">?</span></span>
+      <span>ne kadar taşır?</span>
     </a>
-
     <div class="header-actions">
-      <div class="status-pill"><span class="status-dot"></span> Tarayıcıda çalışır</div>
-      <button class="stream-button" id="streamToggle" type="button">
-        ▣ <span>Yayın görünümü</span>
-      </button>
+      <button class="header-button" id="streamButton" type="button">Yayın görünümü</button>
+      <button class="header-button accent hidden" id="homeButton" type="button">Ana menü</button>
     </div>
   </header>
 
   <main class="page">
-    <section class="hero">
-      <div class="eyebrow">Tahmin et · Yükle · Gör</div>
-      <h1>Ne kadar <span style="color:var(--green)">taşır?</span></h1>
-      <p>Bir eşya seç, tahminini yap ve ağırlıkları kendin ekle.<br />Sence kaç kiloda pes edecek?</p>
+    <section class="hero" id="hero">
+      <div class="eyebrow">Küçük bir dayanım tahmin oyunu</div>
+      <h1>Ne kadar <span style="text-decoration:underline;text-decoration-color:#9fbe5a;text-decoration-thickness:5px;text-underline-offset:5px">taşır?</span></h1>
+      <p>Tek başına istediğin eşyayı seç veya arkadaşlarınla beş turluk oda kur.</p>
     </section>
 
-    <section class="item-picker" aria-label="Eşya seçimi">
-      <div class="picker-label">
-        <span>Bir eşya seç</span>
-        <span id="itemCount">5 eşya</span>
-      </div>
-      <div class="item-list" id="itemList"></div>
-    </section>
+    <section class="panel home-panel" id="homePanel">
+      <h2>Nasıl oynamak istersin?</h2>
+      <p>Adını yaz, sonra tek kişilik oyunu veya arkadaş odasını seç.</p>
 
-    <section class="game-grid" aria-label="Tahmin ve yükleme alanı">
-      <div class="panel visual-panel" id="visualPanel">
-        <div class="visual-top">
-          <div class="item-category">
-            <span class="category-dot"></span>
-            <span id="categoryText">Günlük eşya</span>
-          </div>
-          <div class="simulation-tag">EĞLENCE SİMÜLASYONU</div>
-        </div>
+      <label class="field-label" for="nameInput">Oyuncu adı</label>
+      <input class="text-input" id="nameInput" maxlength="20" placeholder="Örn. Demir">
 
-        <h2 class="object-name" id="objectName">Alüminyum içecek kutusu</h2>
-
-        <div class="stage">
-          <div class="weight-stack" id="weightStack" aria-hidden="true"></div>
-          <div class="object-art" id="objectArt"></div>
-          <svg class="crack-overlay" viewBox="0 0 120 145" aria-hidden="true">
-            <path d="M58 27 L48 48 L62 55 L45 73 L58 83 L39 108 M62 55 L78 44 L71 66 L89 72 M58 83 L73 97 L61 119"
-              fill="none" stroke="#ff626b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M45 73 L29 69 M73 97 L88 104"
-              fill="none" stroke="#ffd0cb" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <div class="platform"></div>
-        </div>
-
-        <div class="visual-bottom">
-          <div class="load-readout">
-            <strong id="loadValue">0</strong>
-            <span>kg yük</span>
-          </div>
-          <div class="progress-wrap">
-            <div class="progress-track">
-              <div class="progress-fill" id="progressFill"></div>
-            </div>
-            <div class="progress-caption">
-              <span>Yük seviyesi</span>
-              <span id="loadStatus">Tahmin bekleniyor</span>
-            </div>
-          </div>
-        </div>
+      <div class="mode-buttons">
+        <button class="primary-button" id="soloButton" type="button">Tek başıma oyna</button>
+        <button class="secondary-button" id="createRoomButton" type="button">Arkadaşlarla oda kur</button>
       </div>
 
-      <aside class="panel control-panel">
-        <div class="control-heading">
-          <div>
-            <h2>Tahminini yap</h2>
-            <p>Önce adını ve tahminini gir, sonra ağırlık ekle.</p>
-          </div>
-          <span class="step-number">01</span>
-        </div>
+      <button class="plain-button" id="joinRoomButton" type="button" style="width:100%;margin-top:9px">
+        Davet linkiyle odaya katıl
+      </button>
 
-        <form id="guessForm">
-          <label class="input-label" for="playerName">Oyuncu adı</label>
-          <input
-            class="text-input"
-            id="playerName"
-            type="text"
-            maxlength="20"
-            autocomplete="nickname"
-            placeholder="Örn. Demir"
-            required
-          />
+      <div class="home-note">
+        Tek kişilikte 150 eşya arasından seçim yaparsın. Deneme bitince rastgele eşya seçebilir
+        veya listeye dönüp başka bir eşya seçebilirsin. Arkadaş odasında eşyalar rastgele gelir.
+      </div>
 
-          <div class="field-gap">
-            <label class="input-label" for="guessInput">Sence kaç kilogram taşır?</label>
-            <div class="input-shell">
-              <input
-                id="guessInput"
-                type="number"
-                inputmode="decimal"
-                min="0.5"
-                max="5000"
-                step="0.5"
-                placeholder="Örn. 120"
-                required
-              />
-              <span>kg</span>
-            </div>
-          </div>
-
-          <p class="hint" id="hintText">Tahminini kilitlemeden ağırlık ekleyemezsin.</p>
-
-          <button class="primary-button" id="lockButton" type="submit">
-            Tahminimi kilitle <span aria-hidden="true">↗</span>
-          </button>
-        </form>
-
-        <div class="divider"></div>
-
-        <label class="input-label" for="weightSelect">Eklenecek ağırlık</label>
-        <div class="weight-controls">
-          <select class="select-input" id="weightSelect" aria-label="Eklenecek ağırlık"></select>
-          <button class="add-weight-button" id="addWeightButton" type="button" disabled>
-            + Ağırlık ekle
-          </button>
-        </div>
-
-        <div class="result-card" id="resultCard" aria-live="polite">
-          <div class="result-top">
-            <span class="result-title" id="resultTitle">SONUÇ</span>
-            <span class="score-badge" id="scoreBadge">0 puan</span>
-          </div>
-          <p id="resultText"></p>
-          <div class="result-actions">
-            <button class="secondary-button" id="shareButton" type="button">↗ Sonucu paylaş</button>
-            <button class="secondary-button" id="againButton" type="button">↻ Yeni tahmin</button>
-          </div>
-        </div>
-      </aside>
+      <div class="setup-note" id="setupNote">
+        Tek kişilik mod Firebase olmadan çalışır. Arkadaş odası için çevrimiçi veritabanı ayarı gerekir.
+      </div>
     </section>
 
-    <section class="panel leaderboard" aria-label="Günlük sıralama">
-      <div class="leaderboard-header">
+    <section class="panel picker-panel hidden" id="pickerPanel">
+      <div class="picker-top">
         <div>
-          <h2>🏆 Günün en iyi tahminleri</h2>
-          <p>Puanlar gün içinde toplanır. Eşit puanda daha çok tur oynayan üstte görünür.</p>
+          <h2>Bir eşya seç</h2>
+          <p>Adını aratabilir veya listeden seçebilirsin.</p>
         </div>
-        <span class="daily-label" id="dailyLabel">Bugünün sıralaması</span>
+        <div class="picker-tools">
+          <input class="search-input" id="itemSearch" type="search" placeholder="Eşya ara..." aria-label="Eşya ara">
+          <span class="count-label" id="itemCount">150 / 150</span>
+        </div>
       </div>
-      <div class="leader-list" id="leaderList"></div>
+
+      <div class="item-grid" id="itemGrid"></div>
+
+      <div class="picker-bottom">
+        <div class="selection-label">Seçilen eşya: <strong id="selectedItemName">Henüz seçilmedi</strong></div>
+        <div class="picker-bottom-actions">
+          <button class="plain-button" id="backHomeButton" type="button">Geri</button>
+          <button class="primary-button" id="startSelectedButton" type="button" disabled>Bu eşyayla başla</button>
+        </div>
+      </div>
     </section>
 
-    <p class="disclaimer">
-      <span aria-hidden="true">ⓘ</span>
-      <span><strong>Önemli:</strong> Dayanım değerleri yalnızca eğlence amaçlı simülasyon için kurgulanmıştır. Gerçek ürün testi, mühendislik verisi veya güvenlik tavsiyesi değildir. Gerçek nesneleri yük altında denemeyin.</span>
-    </p>
+    <section class="hidden" id="gameSection">
+      <div class="panel game-bar">
+        <div>
+          <div class="game-bar-title" id="modeTitle">Tek kişilik oyun</div>
+          <div class="game-bar-subtitle" id="modeSubtitle"></div>
+        </div>
+        <div class="bar-actions">
+          <button class="small-button hidden" id="copyLinkButton" type="button">Davet linkini kopyala</button>
+          <button class="small-button hidden" id="chooseAnotherButton" type="button">Başka eşya seç</button>
+          <button class="small-button" id="exitButton" type="button">Çıkış</button>
+        </div>
+      </div>
 
-    <footer class="site-footer">
-      <span>© Ne Kadar Taşır? — Bir tahmin ve eğlence prototipi.</span>
-      <span>Ücretsiz prototip · İndirme gerekmez</span>
-    </footer>
+      <div class="game-layout">
+        <section class="panel game-card" id="gameCard">
+          <div class="game-meta">
+            <span class="round-label" id="roundLabel">Tek kişilik</span>
+            <span class="status-label" id="gameStatus">Tahmin bekleniyor</span>
+          </div>
+
+          <div class="final-banner hidden" id="finalBanner"></div>
+          <h2 class="game-item" id="gameItemName"></h2>
+          <div class="game-category" id="gameCategory"></div>
+
+          <div class="stage" id="stage">
+            <div class="weight-stack" id="weightStack"></div>
+            <div class="drop-target" id="dropTarget"></div>
+            <div class="object-art" id="objectArt"></div>
+            <div class="platform"></div>
+
+            <div class="weight-rack">
+              <div class="rack-label">Ağırlık plakası</div>
+              <select class="select-input" id="weightSelect" aria-label="Ağırlık seç"></select>
+              <button class="drag-plate" id="dragPlate" type="button" disabled>
+                <strong id="dragPlateAmount">5 kg</strong>
+                <small>TUT VE SÜRÜKLE</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="game-bottom">
+            <div><span class="load-value" id="loadValue">0</span><span class="load-label">kg toplam yük</span></div>
+            <div class="round-message" id="roundMessage"></div>
+          </div>
+
+          <div class="mechanics-note" id="mechanicsNote"></div>
+        </section>
+
+        <aside class="side-column">
+          <section class="panel side-card">
+            <h2 id="playersHeading">Oyuncu</h2>
+            <div class="players-list" id="playersList"></div>
+            <div class="action-area" id="actionArea"></div>
+          </section>
+
+          <section class="panel side-card">
+            <h2 id="scoresHeading">Bugünün sıralaması</h2>
+            <div class="score-list" id="scoreList"></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Gösterilen kırılma eşikleri gerçek ölçüm değildir; yalnızca prototip oyunu için kurgulanmıştır.
+      Gerçek nesneleri ağırlık altında denemeyin.
+    </p>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
   <script>
-    const items = [
-      {
-        id: "can",
-        name: "Alüminyum içecek kutusu",
-        shortName: "İçecek kutusu",
-        category: "Günlük eşya",
-        limit: 85,
-        art: `<svg viewBox="0 0 160 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs><linearGradient id="canG" x1="0" x2="1"><stop stop-color="#b6c0bd"/><stop offset=".22" stop-color="#eef3ed"/><stop offset=".52" stop-color="#a4afac"/><stop offset=".8" stop-color="#e4e9e4"/><stop offset="1" stop-color="#88938f"/></linearGradient></defs>
-          <ellipse cx="80" cy="31" rx="39" ry="10" fill="#6c7773"/>
-          <path d="M41 31h78l-7 119c-.7 10-62.3 10-64 0z" fill="url(#canG)" stroke="#d9e0dc" stroke-width="2"/>
-          <ellipse cx="80" cy="150" rx="32" ry="7" fill="#919b97"/>
-          <path d="M43 38h74" stroke="#f5f7f3" stroke-width="3" opacity=".8"/>
-          <path d="M62 76h36v23H62z" fill="#d8e4d4" opacity=".8"/>
-          <path d="M66 82h28M66 89h20" stroke="#68766a" stroke-width="3" stroke-linecap="round"/>
-          <ellipse cx="80" cy="30" rx="25" ry="5" fill="#c9d0cc"/>
-          <path d="M70 29q10-8 20 0q-10 8-20 0" fill="none" stroke="#68716d" stroke-width="2"/>
-        </svg>`
-      },
-      {
-        id: "jar",
-        name: "Cam kavanoz",
-        shortName: "Cam kavanoz",
-        category: "Mutfak eşyası",
-        limit: 140,
-        art: `<svg viewBox="0 0 160 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs><linearGradient id="jarG" x1="0" x2="1"><stop stop-color="#7dba9b" stop-opacity=".45"/><stop offset=".3" stop-color="#c0efd0" stop-opacity=".76"/><stop offset=".7" stop-color="#75b78f" stop-opacity=".45"/><stop offset="1" stop-color="#d4f0d9" stop-opacity=".68"/></linearGradient></defs>
-          <path d="M54 36h52v14c0 8 13 14 13 27v61c0 12-8 18-19 18H60c-11 0-19-6-19-18V77c0-13 13-19 13-27z" fill="url(#jarG)" stroke="#c8e9d0" stroke-width="3"/>
-          <path d="M51 34h58v15H51z" fill="#a7b5a7" stroke="#d6ded5" stroke-width="2"/>
-          <path d="M52 77h56M50 130h60" stroke="#e0f4e3" stroke-width="2" opacity=".55"/>
-          <path d="M59 63v72" stroke="#f2fff3" stroke-width="5" stroke-linecap="round" opacity=".6"/>
-          <path d="M69 94h27" stroke="#e3c58b" stroke-width="8" stroke-linecap="round" opacity=".55"/>
-        </svg>`
-      },
-      {
-        id: "egg",
-        name: "Tavuk yumurtası",
-        shortName: "Yumurta",
-        category: "Mutfak eşyası",
-        limit: 3,
-        art: `<svg viewBox="0 0 160 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs><linearGradient id="eggG" x1="0" x2="1"><stop stop-color="#dfc49a"/><stop offset=".34" stop-color="#fff0d0"/><stop offset=".72" stop-color="#f4dfb8"/><stop offset="1" stop-color="#c8aa7e"/></linearGradient></defs>
-          <path d="M80 31c-25 0-48 48-48 82s18 47 48 47 48-13 48-47S105 31 80 31z" fill="url(#eggG)" stroke="#f7e6c7" stroke-width="2"/>
-          <ellipse cx="63" cy="80" rx="7" ry="17" fill="#fff8e9" opacity=".55"/>
-          <ellipse cx="80" cy="160" rx="27" ry="5" fill="#766348" opacity=".2"/>
-        </svg>`
-      },
-      {
-        id: "brick",
-        name: "Kırmızı tuğla",
-        shortName: "Tuğla",
-        category: "Yapı malzemesi",
-        limit: 320,
-        art: `<svg viewBox="0 0 160 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs><linearGradient id="brickG" x1="0" x2="1"><stop stop-color="#9e4433"/><stop offset=".35" stop-color="#d66a4d"/><stop offset=".7" stop-color="#bd503d"/><stop offset="1" stop-color="#873729"/></linearGradient></defs>
-          <path d="M29 54q0-8 9-8h84q9 0 9 8v91q0 9-9 9H38q-9 0-9-9z" fill="url(#brickG)" stroke="#ea8c6e" stroke-width="2"/>
-          <path d="M29 82h102M29 119h102" stroke="#7c332a" stroke-width="5" opacity=".65"/>
-          <path d="M57 47v35M101 47v35M77 83v36M47 120v31M113 120v31" stroke="#f09172" stroke-width="3" opacity=".55"/>
-          <path d="M37 58h12M105 67h16M35 101h19M96 101h18M73 138h20" stroke="#f3a082" stroke-width="2" opacity=".45"/>
-        </svg>`
-      },
-      {
-        id: "bottle",
-        name: "Boş plastik şişe",
-        shortName: "Plastik şişe",
-        category: "Günlük eşya",
-        limit: 28,
-        art: `<svg viewBox="0 0 160 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs><linearGradient id="bottleG" x1="0" x2="1"><stop stop-color="#8bd0df" stop-opacity=".6"/><stop offset=".3" stop-color="#d2f7fa" stop-opacity=".82"/><stop offset=".72" stop-color="#7ec6d7" stop-opacity=".58"/><stop offset="1" stop-color="#d7f8fa" stop-opacity=".7"/></linearGradient></defs>
-          <path d="M68 32h24v23c0 8 19 13 22 29l8 67c1 9-5 14-15 14H53c-10 0-16-5-15-14l8-67c3-16 22-21 22-29z" fill="url(#bottleG)" stroke="#c7f5fa" stroke-width="3"/>
-          <path d="M66 29h28v14H66z" fill="#72c1d0" stroke="#c4eef2" stroke-width="2"/>
-          <path d="M51 91q29 11 58 0M48 119q32 10 64 0" fill="none" stroke="#e4fcff" stroke-width="3" opacity=".65"/>
-          <path d="M59 68v75" stroke="#f0ffff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
-        </svg>`
-      }
+    /*
+      Tek kişilik mod Firebase olmadan çalışır.
+      Arkadaş odası için Firebase Console'dan aldığın ayarları buraya ekle.
+    */
+    const firebaseConfig = {
+      apiKey: "BURAYA_API_KEY",
+      authDomain: "BURAYA_PROJECT_ID.firebaseapp.com",
+      databaseURL: "BURAYA_DATABASE_URL",
+      projectId: "BURAYA_PROJECT_ID",
+      appId: "BURAYA_APP_ID"
+    };
+
+    /*
+      İstatistik için Google Analytics 4 kullanacaksan Measurement ID'ni yaz.
+      Örnek biçim: G-ABC1234567
+      Boş bırakırsan Analytics çalışmaz.
+    */
+    const GA_MEASUREMENT_ID = "";
+
+    const TOTAL_ROUNDS = 5;
+
+    /*
+      Her eşya: ad | kategori | uygun emoji | kurgusal oyun eşiği
+      Gruplar 15 x 10 = 150 eşya.
+    */
+    const itemGroups = [
+      `Su bardağı|Cam eşyalar|🥛|18
+Reçel kavanozu|Cam eşyalar|🫙|72
+Zeytin kavanozu|Cam eşyalar|🫙|95
+Cam şişe|Cam eşyalar|🍾|110
+Parfüm şişesi|Cam eşyalar|🧴|35
+Cam vazo|Cam eşyalar|🏺|64
+Cam kase|Cam eşyalar|🥣|48
+Cam küllük|Cam eşyalar|◉|42
+Ampul|Cam eşyalar|💡|8
+Cam mumluk|Cam eşyalar|🕯️|55`,
+
+      `Seramik kupa|Seramik eşyalar|☕|28
+Porselen tabak|Seramik eşyalar|🍽️|54
+Seramik kase|Seramik eşyalar|🥣|46
+Seramik saksı|Seramik eşyalar|🪴|70
+Seramik yer karosu|Seramik eşyalar|◻️|120
+Çatı kiremidi|Seramik eşyalar|🧱|145
+Seramik sabunluk|Seramik eşyalar|🧼|31
+Porselen biblo|Seramik eşyalar|🏺|24
+Seramik demlik|Seramik eşyalar|🫖|66
+Seramik şekerlik|Seramik eşyalar|🍬|38`,
+
+      `Kırmızı tuğla|Yapı malzemeleri|🧱|320
+Delikli tuğla|Yapı malzemeleri|🧱|260
+Beton briket|Yapı malzemeleri|🧱|620
+Kaldırım taşı|Yapı malzemeleri|🪨|450
+Gazbeton blok|Yapı malzemeleri|🧱|210
+Alçı blok|Yapı malzemeleri|◻️|95
+Tebeşir bloğu|Yapı malzemeleri|⬜|15
+Alçıpan parçası|Yapı malzemeleri|◻️|58
+Çimento karo|Yapı malzemeleri|◻️|180
+Taş levha|Yapı malzemeleri|🪨|350`,
+
+      `Tavuk yumurtası|Yiyecekler|🥚|3
+Domates|Yiyecekler|🍅|10
+Elma|Yiyecekler|🍎|15
+Portakal|Yiyecekler|🍊|14
+Armut|Yiyecekler|🍐|12
+Avokado|Yiyecekler|🥑|12
+Hindistan cevizi|Yiyecekler|🥥|48
+Karpuz|Yiyecekler|🍉|18
+Balkabağı|Yiyecekler|🎃|42
+Şeftali|Yiyecekler|🍑|9`,
+
+      `Muz|Yiyecekler|🍌|9
+Patates|Yiyecekler|🥔|24
+Kuru soğan|Yiyecekler|🧅|18
+Havuç|Yiyecekler|🥕|13
+Salatalık|Yiyecekler|🥒|11
+Dolmalık biber|Yiyecekler|🫑|9
+Kırmızı lahana|Yiyecekler|🥬|20
+Karnabahar|Yiyecekler|🥦|16
+Sarımsak başı|Yiyecekler|🧄|8
+Nektarin|Yiyecekler|🍑|10`,
+
+      `Alüminyum içecek kutusu|Ambalajlı eşyalar|🥫|85
+Çelik konserve kutusu|Ambalajlı eşyalar|🥫|105
+Teneke kutu|Ambalajlı eşyalar|🥫|78
+PET içecek şişesi|Ambalajlı eşyalar|🧴|28
+Deterjan şişesi|Ambalajlı eşyalar|🧴|42
+Şampuan şişesi|Ambalajlı eşyalar|🧴|24
+Plastik bidon|Ambalajlı eşyalar|🪣|110
+Plastik saklama kabı|Ambalajlı eşyalar|🥡|33
+Plastik öğle yemeği kutusu|Ambalajlı eşyalar|🍱|27
+Köpük ambalaj bloğu|Ambalajlı eşyalar|⬜|20`,
+
+      `Akıllı telefon|Elektronik eşyalar|📱|35
+Tablet|Elektronik eşyalar|📱|50
+Dizüstü bilgisayar|Elektronik eşyalar|💻|75
+Bilgisayar klavyesi|Elektronik eşyalar|⌨️|45
+Bilgisayar faresi|Elektronik eşyalar|🖱️|22
+Kulaklık|Elektronik eşyalar|🎧|18
+Oyun kumandası|Elektronik eşyalar|🎮|35
+Televizyon kumandası|Elektronik eşyalar|📺|20
+Hesap makinesi|Elektronik eşyalar|🧮|25
+Taşınabilir hoparlör|Elektronik eşyalar|🔊|55`,
+
+      `Masa tenisi raketi|Spor eşyaları|🏓|55
+Ahşap kaykay tahtası|Spor eşyaları|🛹|190
+Bisiklet kaskı|Spor eşyaları|⛑️|95
+Plastik düdük|Spor eşyaları|📣|13
+Plastik antrenman hunisi|Spor eşyaları|🔺|18
+Buz hokeyi diski|Spor eşyaları|⚫|110
+Ahşap bowling lobutu|Spor eşyaları|🎳|130
+Spor kupası|Spor eşyaları|🏆|44
+Plastik madalya|Spor eşyaları|🏅|8
+Badminton raketi|Spor eşyaları|🏸|48`,
+
+      `Ahşap tabure|Ev eşyaları|🪑|280
+Ahşap sandalye|Ev eşyaları|🪑|360
+Küçük ahşap sehpa|Ev eşyaları|🪑|260
+Ahşap çekmece|Ev eşyaları|🗄️|180
+Duvar rafı|Ev eşyaları|🪵|120
+Plastik çamaşır sepeti|Ev eşyaları|🧺|55
+Plastik kova|Ev eşyaları|🪣|75
+Ahşap fotoğraf çerçevesi|Ev eşyaları|🖼️|45
+Cam fotoğraf çerçevesi|Ev eşyaları|🖼️|34
+Plastik askı|Ev eşyaları|🪝|22`,
+
+      `Kaldırım bordürü|Yapı malzemeleri|🧱|540
+Beton döşeme taşı|Yapı malzemeleri|◻️|470
+Kireç taşı parçası|Yapı malzemeleri|🪨|300
+Arduvaz karo|Yapı malzemeleri|◻️|155
+Porselen karo|Yapı malzemeleri|◻️|175
+Kil çatı kiremidi|Yapı malzemeleri|🧱|135
+Alçı kalıp|Yapı malzemeleri|◻️|62
+Beton numune küpü|Yapı malzemeleri|🧱|700
+Tuğla parçası|Yapı malzemeleri|🧱|125
+Pişmiş kil saksı|Yapı malzemeleri|🪴|58`,
+
+      `Araba farı camı|Otomotiv parçaları|💡|65
+Stop lambası lensi|Otomotiv parçaları|🔴|48
+Ateşleme bujisi|Otomotiv parçaları|🔩|80
+Plastik ayna kapağı|Otomotiv parçaları|🚘|55
+Tampon plastik numunesi|Otomotiv parçaları|🚘|120
+Sigorta kutusu kapağı|Otomotiv parçaları|🔲|24
+Plastik trim klipsi|Otomotiv parçaları|📎|8
+Fren balatası numunesi|Otomotiv parçaları|◼️|240
+Otomobil jant kapağı|Otomotiv parçaları|🛞|75
+Kırık olmayan buji porseleni|Otomotiv parçaları|🔩|38`,
+
+      `Ahşap cetvel|Kırtasiye|📏|12
+Kurşun kalem|Kırtasiye|✏️|6
+Ahşap dübel|Ahşap eşyalar|🪵|32
+Dondurma çubuğu|Ahşap eşyalar|🪵|7
+Tahta kaşık|Ahşap eşyalar|🥄|18
+Bambu şiş|Ahşap eşyalar|🥢|8
+Ahşap spatula|Ahşap eşyalar|🥄|22
+Ahşap mandal|Ahşap eşyalar|🧷|12
+Ahşap blok|Ahşap eşyalar|🪵|360
+Kontrplak numunesi|Ahşap eşyalar|🪵|230`,
+
+      `Ciltli kitap|Kâğıt ve kırtasiye|📕|45
+Kalın defter|Kâğıt ve kırtasiye|📓|30
+Kalem kutusu|Kırtasiye|🖊️|28
+Plastik dosya|Kırtasiye|📁|18
+Halka klasör|Kırtasiye|📚|52
+Zımba makinesi|Kırtasiye|📎|55
+Masa düzenleyici|Kırtasiye|🗃️|40
+Cam kâğıt ağırlığı|Kırtasiye|🔮|34
+Plastik dosya kutusu|Kırtasiye|🗂️|48
+Ahşap kalemlik|Kırtasiye|🖉|38`,
+
+      `Plastik oyuncak araba|Oyuncaklar|🚗|20
+Yapı bloğu|Oyuncaklar|🧱|30
+Oyuncak kamyon|Oyuncaklar|🚚|65
+Plastik oyuncak bebek|Oyuncaklar|🪆|38
+Yapboz kutusu|Oyuncaklar|🧩|45
+Plastik top|Oyuncaklar|🔵|32
+Oyuncak kova|Oyuncaklar|🪣|60
+Ahşap oyuncak tren|Oyuncaklar|🚂|72
+Plastik oyuncak kürek|Oyuncaklar|🪏|25
+Plastik yapı parçası|Oyuncaklar|🧱|27`,
+
+      `Sabun kalıbı|Banyo eşyaları|🧼|16
+Şampuan şişesi|Banyo eşyaları|🧴|28
+Diş macunu tüpü|Banyo eşyaları|🪥|12
+Plastik diş fırçası|Banyo eşyaları|🪥|8
+Plastik sabunluk|Banyo eşyaları|🧼|24
+Deodorant kutusu|Banyo eşyaları|🧴|30
+Plastik tarak|Banyo eşyaları|🪮|20
+Banyo süngeri|Banyo eşyaları|🧽|15
+Küçük seramik fayans|Banyo eşyaları|◻️|80
+Plastik diş fırçası kabı|Banyo eşyaları|🪥|14`
     ];
 
-    let selectedItem = items[0];
-    let isLocked = false;
-    let isFinished = false;
-    let isRunning = false;
-    let currentLoad = 0;
-    let lastGuess = 0;
-    let player = "";
-    let toastTimer;
+    const items = itemGroups
+      .flatMap(group => group.split("\n"))
+      .map(line => {
+        const [name, category, icon, limit] = line.split("|");
+        return {
+          name: name.trim(),
+          category: category.trim(),
+          icon: icon.trim(),
+          limit: Number(limit),
+          note: `${category.trim()} eşyalarında malzeme, şekil, destek noktaları ve yükün temas alanı sonucu değiştirebilir. Bu eşik yalnızca oyun içindir.`
+        };
+      });
 
-    const itemList = document.getElementById("itemList");
-    const objectName = document.getElementById("objectName");
-    const categoryText = document.getElementById("categoryText");
-    const objectArt = document.getElementById("objectArt");
-    const visualPanel = document.getElementById("visualPanel");
-    const loadValue = document.getElementById("loadValue");
-    const loadStatus = document.getElementById("loadStatus");
-    const progressFill = document.getElementById("progressFill");
-    const weightStack = document.getElementById("weightStack");
-    const guessInput = document.getElementById("guessInput");
-    const playerName = document.getElementById("playerName");
-    const weightSelect = document.getElementById("weightSelect");
-    const addWeightButton = document.getElementById("addWeightButton");
-    const lockButton = document.getElementById("lockButton");
-    const resultCard = document.getElementById("resultCard");
-    const hintText = document.getElementById("hintText");
+    const $ = id => document.getElementById(id);
 
-    function formatNumber(number) {
-      return Number(number).toLocaleString("tr-TR", {
+    let mode = "home";
+    let selectedSoloItem = null;
+    let soloGame = null;
+    let soloSessionPoints = 0;
+    let soloSessionRounds = 0;
+    let soloPlayerName = "";
+
+    let app = null;
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let roomRef = null;
+    let roomData = null;
+    let roomId = "";
+    let playerName = "";
+    let dragState = null;
+    let toastTimer = null;
+
+    function formatNumber(value) {
+      return Number(value || 0).toLocaleString("tr-TR", {
         maximumFractionDigits: 1
       });
     }
 
-    function buildWeightOptions() {
-      for (let halfKilograms = 1; halfKilograms <= 100; halfKilograms++) {
-        const weight = halfKilograms / 2;
-        const option = document.createElement("option");
-        option.value = String(weight);
-        option.textContent = `${formatNumber(weight)} kg`;
-        weightSelect.appendChild(option);
-      }
-
-      weightSelect.value = "5";
+    function showToast(message) {
+      const toast = $("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
     }
 
-    function renderItems() {
-      itemList.innerHTML = items.map(item => `
-        <button
-          class="item-card ${item.id === selectedItem.id ? "active" : ""}"
-          type="button"
-          data-id="${item.id}"
-          aria-pressed="${item.id === selectedItem.id}"
-          ${isLocked ? "disabled" : ""}
-        >
-          <span class="mini-icon">${item.art}</span>
-          <span class="item-card-name">${item.shortName}</span>
-        </button>
-      `).join("");
-
-      itemList.querySelectorAll(".item-card").forEach(button => {
-        button.addEventListener("click", () => selectItem(button.dataset.id));
-      });
-    }
-
-    function selectItem(id) {
-      if (isLocked || isRunning) return;
-
-      selectedItem = items.find(item => item.id === id) || items[0];
-      objectName.textContent = selectedItem.name;
-      categoryText.textContent = selectedItem.category;
-      objectArt.innerHTML = selectedItem.art;
-
-      resetRound();
-      renderItems();
-    }
-
-    function resetRound() {
-      isLocked = false;
-      isFinished = false;
-      isRunning = false;
-      currentLoad = 0;
-      lastGuess = 0;
-
-      visualPanel.classList.remove("broken", "shaking");
-      objectArt.style.transform = "";
-      weightStack.innerHTML = "";
-
-      loadValue.textContent = "0";
-      loadStatus.textContent = "Tahmin bekleniyor";
-      progressFill.style.width = "0%";
-      progressFill.style.background = "var(--green)";
-
-      playerName.disabled = false;
-      guessInput.disabled = false;
-      weightSelect.disabled = false;
-      addWeightButton.disabled = true;
-      lockButton.disabled = false;
-
-      lockButton.innerHTML = 'Tahminimi kilitle <span aria-hidden="true">↗</span>';
-      hintText.textContent = "Tahminini kilitlemeden ağırlık ekleyemezsin.";
-      resultCard.classList.remove("show");
-      renderItems();
-    }
-
-    function lockGuess(event) {
-      event.preventDefault();
-
-      if (isLocked || isFinished) return;
-
-      const name = playerName.value.trim();
-      const guess = Number(guessInput.value);
-
-      if (!name) {
-        hintText.textContent = "Sıralamada görünmesi için önce bir oyuncu adı yaz.";
-        playerName.focus();
-        return;
-      }
-
-      if (!Number.isFinite(guess) || guess < 0.5 || guess > 5000) {
-        hintText.textContent = "Lütfen 0,5 ile 5000 kg arasında bir tahmin gir.";
-        guessInput.focus();
-        return;
-      }
-
-      player = name.slice(0, 20);
-      lastGuess = guess;
-      isLocked = true;
-
-      playerName.disabled = true;
-      guessInput.disabled = true;
-      lockButton.disabled = true;
-      lockButton.textContent = "Tahmin kilitlendi";
-      addWeightButton.disabled = false;
-
-      hintText.textContent = "Şimdi ağırlık seçip “Ağırlık ekle” düğmesine bas.";
-      loadStatus.textContent = "Yük eklemeye hazır";
-      renderItems();
-    }
-
-    function updateLoadDisplay() {
-      loadValue.textContent = formatNumber(currentLoad);
-
-      const percentage = Math.min(100, (currentLoad / selectedItem.limit) * 100);
-      progressFill.style.width = `${percentage}%`;
-      objectArt.style.transform = `scaleY(${Math.max(.86, 1 - percentage * .0013)})`;
-
-      if (percentage > 72) {
-        progressFill.style.background = "var(--orange)";
-        loadStatus.textContent = "Zorlanıyor";
-      } else {
-        progressFill.style.background = "var(--green)";
-        loadStatus.textContent = "Yükleniyor";
-      }
-
-      if (percentage > 35) visualPanel.classList.add("shaking");
-    }
-
-    function renderWeightStack(addedWeight) {
-      const plate = document.createElement("span");
-      plate.className = "weight-plate";
-      plate.textContent = `${formatNumber(addedWeight)} kg`;
-      weightStack.prepend(plate);
-
-      while (weightStack.children.length > 8) {
-        weightStack.removeChild(weightStack.lastElementChild);
-      }
-    }
-
-    function addWeight() {
-      if (!isLocked || isFinished || isRunning) return;
-
-      const addedWeight = Number(weightSelect.value);
-      if (!Number.isFinite(addedWeight) || addedWeight < 0.5 || addedWeight > 50) return;
-
-      isRunning = true;
-      addWeightButton.disabled = true;
-
-      renderWeightStack(addedWeight);
-      currentLoad = Math.round((currentLoad + addedWeight) * 10) / 10;
-      updateLoadDisplay();
-
-      const reachedLimit = currentLoad >= selectedItem.limit;
-
-      window.setTimeout(() => {
-        isRunning = false;
-
-        if (reachedLimit) {
-          finishTest();
-        } else {
-          addWeightButton.disabled = false;
-          hintText.textContent = `${formatNumber(addedWeight)} kg eklendi. İstersen yeni bir ağırlık ekle.`;
-        }
-      }, 260);
-    }
-
-    function getTodayKey() {
-      const now = new Date();
-      const year = now.getFullYear();
-      const month = String(now.getMonth() + 1).padStart(2, "0");
-      const day = String(now.getDate()).padStart(2, "0");
-      return `nkt-leaderboard-${year}-${month}-${day}`;
-    }
-
-    function getLeaderboard() {
-      try {
-        return JSON.parse(localStorage.getItem(getTodayKey()) || "[]");
-      } catch {
-        return [];
-      }
-    }
-
-    function saveScore(name, score) {
-      const leaderboard = getLeaderboard();
-      const normalizedName = name.trim().toLocaleLowerCase("tr-TR");
-      let entry = leaderboard.find(row => row.normalizedName === normalizedName);
-
-      if (!entry) {
-        entry = {
-          name: name.trim().slice(0, 20),
-          normalizedName,
-          points: 0,
-          rounds: 0
-        };
-        leaderboard.push(entry);
-      }
-
-      entry.points += score;
-      entry.rounds += 1;
-
-      try {
-        localStorage.setItem(getTodayKey(), JSON.stringify(leaderboard));
-      } catch {
-        showToast("Tarayıcı bu cihazda skor kaydına izin vermedi.");
-      }
-
-      renderLeaderboard();
-    }
-
-    function renderLeaderboard() {
-      const list = document.getElementById("leaderList");
-      const leaderboard = getLeaderboard();
-
-      leaderboard.sort((a, b) => {
-        if (b.points !== a.points) return b.points - a.points;
-        return b.rounds - a.rounds;
-      });
-
-      const topPlayers = leaderboard.slice(0, 5);
-
-      if (topPlayers.length === 0) {
-        list.innerHTML = `
-          <div class="empty-leaderboard">
-            Bugünün ilk skorunu sen oluştur!<br />
-            Bir tahmin yapıp eşyayı kırınca burada görüneceksin.
-          </div>`;
-        return;
-      }
-
-      list.innerHTML = topPlayers.map((entry, index) => `
-        <div class="leader-row">
-          <span class="leader-rank">${index + 1}</span>
-          <span class="leader-name">${escapeHTML(entry.name)}</span>
-          <span class="leader-rounds">${entry.rounds} tur</span>
-          <span class="leader-points">${entry.points} puan</span>
-        </div>
-      `).join("");
+    function cleanName(value) {
+      return String(value || "").trim().slice(0, 20);
     }
 
     function escapeHTML(text) {
@@ -1288,105 +1238,1098 @@
       })[character]);
     }
 
-    function finishTest() {
-      isFinished = true;
-      isRunning = false;
-      visualPanel.classList.remove("shaking");
-      visualPanel.classList.add("broken");
-
-      loadStatus.textContent = "Simülasyonda kırıldı";
-      progressFill.style.width = "100%";
-      progressFill.style.background = "var(--red)";
-      objectArt.style.transform = "";
-
-      addWeightButton.disabled = true;
-      weightSelect.disabled = true;
-      hintText.textContent = "Sonuç açıklandı! Yeni tur için “Yeni tahmin” düğmesine bas.";
-
-      const difference = Math.abs(lastGuess - selectedItem.limit);
-      const score = Math.max(
-        0,
-        Math.round(100 - (difference / selectedItem.limit) * 100)
-      );
-
-      const accuracyText = difference === 0
-        ? "Nokta atışı — tam isabet!"
-        : `Gerçek simülasyon değerinden ${formatNumber(difference)} kg uzaktaydın.`;
-
-      document.getElementById("resultTitle").textContent =
-        difference <= selectedItem.limit * 0.15
-          ? "Çok iyi tahmin!"
-          : "Sonuç açıklandı!";
-
-      document.getElementById("scoreBadge").textContent = `${score} puan`;
-      document.getElementById("resultText").textContent =
-        `${selectedItem.name}, bu simülasyonda ${formatNumber(selectedItem.limit)} kg sınırında kırıldı. ${accuracyText}`;
-
-      resultCard.classList.add("show");
-      saveScore(player, score);
+    function isFirebaseConfigured() {
+      return firebaseConfig.apiKey !== "BURAYA_API_KEY" &&
+        firebaseConfig.projectId !== "BURAYA_PROJECT_ID" &&
+        firebaseConfig.databaseURL !== "BURAYA_DATABASE_URL" &&
+        firebaseConfig.appId !== "BURAYA_APP_ID";
     }
 
-    function playAgain() {
-      resetRound();
-      playerName.value = player;
-      guessInput.value = "";
-      guessInput.focus();
+    function randomRoomCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "";
+      for (let i = 0; i < 6; i++) {
+        code += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return code;
     }
 
-    function showToast(message) {
-      const toast = document.getElementById("toast");
-      toast.textContent = message;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2300);
+    function getRoomCodeFromUrl() {
+      return new URLSearchParams(location.search).get("room")?.toUpperCase() || "";
     }
 
-    async function shareResult() {
-      const text =
-        `Ne Kadar Taşır? ${selectedItem.name}: Ben ${formatNumber(lastGuess)} kg tahmin ettim. ` +
-        `Simülasyonda ${formatNumber(selectedItem.limit)} kg'da kırıldı. Sen kaç tahmin edersin?`;
+    function randomItemIndex(used = {}) {
+      const available = items
+        .map((item, index) => index)
+        .filter(index => !used[index]);
 
+      const pool = available.length
+        ? available
+        : items.map((item, index) => index);
+
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function setVisibleView(view) {
+      $("homePanel").classList.toggle("hidden", view !== "home");
+      $("pickerPanel").classList.toggle("hidden", view !== "picker");
+      $("gameSection").classList.toggle("hidden", view !== "game");
+      $("homeButton").classList.toggle("hidden", view === "home");
+      $("hero").classList.toggle("hidden", view === "game");
+    }
+
+    function getTodayKey() {
+      const date = new Date();
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `nkt-solo-${year}-${month}-${day}`;
+    }
+
+    function readSoloScores() {
       try {
-        if (navigator.share) {
-          await navigator.share({ title: "Ne Kadar Taşır?", text });
-        } else if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(text);
-          showToast("Sonuç panoya kopyalandı!");
-        } else {
-          const textarea = document.createElement("textarea");
-          textarea.value = text;
-          textarea.style.position = "fixed";
-          textarea.style.opacity = "0";
-          document.body.appendChild(textarea);
-          textarea.select();
-          document.execCommand("copy");
-          textarea.remove();
-          showToast("Sonuç panoya kopyalandı!");
-        }
-      } catch (error) {
-        if (error.name !== "AbortError") {
-          showToast("Paylaşım yapılamadı, tekrar deneyebilirsin.");
-        }
+        return JSON.parse(localStorage.getItem(getTodayKey()) || "[]");
+      } catch {
+        return [];
       }
     }
 
-    document.getElementById("guessForm").addEventListener("submit", lockGuess);
-    document.getElementById("addWeightButton").addEventListener("click", addWeight);
-    document.getElementById("againButton").addEventListener("click", playAgain);
-    document.getElementById("shareButton").addEventListener("click", shareResult);
+    function saveSoloScore(name, points) {
+      const scores = readSoloScores();
+      const normalized = name.trim().toLocaleLowerCase("tr-TR");
 
-    document.getElementById("streamToggle").addEventListener("click", event => {
-      document.body.classList.toggle("stream-mode");
-      const active = document.body.classList.contains("stream-mode");
-      event.currentTarget.querySelector("span").textContent =
-        active ? "Normal görünüm" : "Yayın görünümü";
-      showToast(active ? "Yayın görünümü açıldı" : "Normal görünüme dönüldü");
+      let entry = scores.find(row => row.normalized === normalized);
+
+      if (!entry) {
+        entry = {
+          name: name.trim().slice(0, 20),
+          normalized,
+          points: 0,
+          rounds: 0
+        };
+        scores.push(entry);
+      }
+
+      entry.points += points;
+      entry.rounds += 1;
+
+      try {
+        localStorage.setItem(getTodayKey(), JSON.stringify(scores));
+      } catch {
+        showToast("Tarayıcı puanları kaydedemedi.");
+      }
+    }
+
+    function renderSoloLeaderboard() {
+      const scores = readSoloScores()
+        .sort((a, b) => b.points - a.points || b.rounds - a.rounds)
+        .slice(0, 5);
+
+      $("scoresHeading").textContent = "Bugün · bu tarayıcı";
+
+      if (!scores.length) {
+        $("scoreList").innerHTML =
+          `<div class="waiting-message">İlk puanını alınca burada görüneceksin.</div>`;
+        return;
+      }
+
+      $("scoreList").innerHTML = scores.map((person, index) => `
+        <div class="score-row">
+          <span class="score-rank">${index + 1}</span>
+          <span class="score-name">${escapeHTML(person.name)}</span>
+          <span class="score-points">${person.points} puan</span>
+        </div>
+      `).join("");
+    }
+
+    function renderItemPicker() {
+      const query = $("itemSearch").value.trim().toLocaleLowerCase("tr-TR");
+
+      const filtered = items
+        .map((item, index) => ({ item, index }))
+        .filter(({ item }) =>
+          `${item.name} ${item.category}`.toLocaleLowerCase("tr-TR").includes(query)
+        );
+
+      $("itemCount").textContent = `${filtered.length} / ${items.length}`;
+
+      if (!filtered.length) {
+        $("itemGrid").innerHTML =
+          `<div style="grid-column:1/-1;padding:20px;text-align:center;color:#74786f;font-size:12px">Bu aramayla eşleşen eşya bulunamadı.</div>`;
+        return;
+      }
+
+      $("itemGrid").innerHTML = filtered.map(({ item, index }) => `
+        <button class="item-choice ${selectedSoloItem === item ? "selected" : ""}"
+          type="button" data-index="${index}">
+          <span class="item-emoji">${item.icon}</span>
+          <span class="item-choice-name">${escapeHTML(item.name)}</span>
+        </button>
+      `).join("");
+
+      $("itemGrid").querySelectorAll(".item-choice").forEach(button => {
+        button.addEventListener("click", () => {
+          selectedSoloItem = items[Number(button.dataset.index)];
+          $("selectedItemName").textContent = selectedSoloItem.name;
+          $("startSelectedButton").disabled = false;
+          renderItemPicker();
+        });
+      });
+    }
+
+    function openSoloPicker() {
+      const name = cleanName($("nameInput").value);
+
+      if (!name) {
+        showToast("Önce oyuncu adını yaz.");
+        $("nameInput").focus();
+        return;
+      }
+
+      playerName = name;
+      soloPlayerName = name;
+      soloSessionPoints = 0;
+      soloSessionRounds = 0;
+      selectedSoloItem = null;
+
+      $("selectedItemName").textContent = "Henüz seçilmedi";
+      $("startSelectedButton").disabled = true;
+      $("itemSearch").value = "";
+
+      renderItemPicker();
+      setVisibleView("picker");
+    }
+
+    function startSoloGame() {
+      if (!selectedSoloItem) return;
+
+      mode = "solo";
+      soloGame = {
+        item: selectedSoloItem,
+        load: 0,
+        plates: [],
+        guess: null,
+        broken: false,
+        score: 0,
+        scoreApplied: false
+      };
+
+      $("modeTitle").textContent = `Tek kişilik oyun · ${soloPlayerName}`;
+      $("modeSubtitle").textContent =
+        "Tahminini yap, plakaları sürükle ve mümkün olduğunca çok puan kazan.";
+      $("copyLinkButton").classList.add("hidden");
+      $("chooseAnotherButton").classList.remove("hidden");
+      $("playersHeading").textContent = "Bu deneme ve toplam";
+
+      resetVisual();
+      setVisibleView("game");
+      renderSoloGame();
+    }
+
+    function resetVisual() {
+      $("stage").classList.remove("broken", "shaking", "drag-active");
+      $("weightStack").innerHTML = "";
+      $("loadValue").textContent = "0";
+      $("dragPlate").disabled = true;
+      $("weightSelect").disabled = true;
+      $("finalBanner").classList.add("hidden");
+    }
+
+    function setGameItem(item) {
+      $("gameItemName").textContent = item.name;
+      $("gameCategory").textContent = item.category;
+      $("objectArt").textContent = item.icon;
+      $("mechanicsNote").innerHTML =
+        `<strong>🔧 Mekanik notu:</strong> ${escapeHTML(item.note)} Gerçek test sonucu değildir.`;
+    }
+
+    function renderWeightStack(plates) {
+      const values = Array.isArray(plates) ? plates : Object.values(plates || {});
+      const stack = $("weightStack");
+      stack.innerHTML = "";
+
+      const plateHeight = values.length
+        ? Math.max(4, Math.min(17, Math.floor(105 / values.length)))
+        : 0;
+
+      values.forEach((amount, index) => {
+        const plate = document.createElement("div");
+        plate.className = "weight-plate";
+        plate.style.height = `${plateHeight}px`;
+
+        if (plateHeight >= 12) {
+          plate.textContent = `${formatNumber(amount)} kg`;
+        } else if (index === 0) {
+          plate.textContent = `${values.length} plaka`;
+        }
+
+        stack.appendChild(plate);
+      });
+
+      $("dropTarget").style.bottom = `${119 + stack.offsetHeight}px`;
+    }
+
+    function renderSoloGame() {
+      if (!soloGame) return;
+
+      const item = soloGame.item;
+      setGameItem(item);
+
+      $("roundLabel").textContent = "Tek kişilik deneme";
+      $("gameStatus").className = "status-label" + (soloGame.broken ? " done" : " active");
+      $("gameStatus").textContent = soloGame.broken
+        ? "Deneme tamamlandı"
+        : soloGame.guess === null
+          ? "Tahmin bekleniyor"
+          : "Ağırlık ekleniyor";
+
+      $("finalBanner").classList.add("hidden");
+      $("loadValue").textContent = formatNumber(soloGame.load);
+      renderWeightStack(soloGame.plates);
+
+      $("stage").classList.toggle("broken", soloGame.broken);
+      $("stage").classList.toggle(
+        "shaking",
+        soloGame.load >= item.limit * .35 && !soloGame.broken
+      );
+
+      $("dragPlate").disabled = soloGame.guess === null || soloGame.broken;
+      $("weightSelect").disabled = soloGame.guess === null || soloGame.broken;
+
+      $("roundMessage").textContent = soloGame.broken
+        ? "Puanın ve sonraki seçenekler aşağıda."
+        : soloGame.guess === null
+          ? "Önce tahminini gönder."
+          : "Plakayı eşyanın üstüne sürükle.";
+
+      renderSoloSide();
+      renderSoloLeaderboard();
+    }
+
+    function renderSoloSide() {
+      $("playersList").innerHTML = `
+        <div class="player-row">
+          <span class="player-icon">●</span>
+          <span class="player-name">${escapeHTML(soloPlayerName)}</span>
+          <span class="player-state">oyuncu</span>
+        </div>
+        <div class="result-box">
+          Bu deneme: <strong>${soloGame.scoreApplied ? soloGame.score : 0} puan</strong><br>
+          Toplam: <strong>${soloSessionPoints} puan</strong>
+          <span style="color:#74786f"> · ${soloSessionRounds} deneme</span>
+        </div>
+      `;
+
+      const action = $("actionArea");
+
+      if (soloGame.broken) {
+        action.innerHTML = `
+          <div class="result-box">
+            Simülasyon eşiği: <strong>${formatNumber(soloGame.item.limit)} kg</strong><br>
+            Tahminin: <strong>${formatNumber(soloGame.guess)} kg</strong><br>
+            Bu deneme: <strong>${soloGame.score} / 100 puan</strong><br>
+            Toplam puanın: <strong>${soloSessionPoints}</strong>
+          </div>
+          <button class="primary-button" id="randomItemButton" type="button">🎲 Rastgele eşya</button>
+          <button class="plain-button" id="chooseAnotherItemButton" type="button">Başka eşya seç</button>
+        `;
+
+        $("randomItemButton").addEventListener("click", startRandomSoloItem);
+        $("chooseAnotherItemButton").addEventListener("click", openPickerForAnother);
+        return;
+      }
+
+      if (soloGame.guess === null) {
+        action.innerHTML = `
+          <form class="round-form" id="soloGuessForm">
+            <label class="field-label" for="soloGuessInput">
+              ${escapeHTML(soloPlayerName)}, sence kaç kg taşır?
+            </label>
+            <input class="text-input" id="soloGuessInput" type="number"
+              min="0.5" max="5000" step="0.5" placeholder="Örn. 80" required>
+            <button class="primary-button" type="submit">Tahminimi kilitle</button>
+          </form>
+          <div class="drag-help">
+            <strong>Puan nasıl kazanılır?</strong>
+            Simülasyon eşiğine yaklaştıkça daha fazla puan alırsın. En yüksek puan 100'dür.
+          </div>
+        `;
+
+        $("soloGuessForm").addEventListener("submit", event => {
+          event.preventDefault();
+
+          const guess = Number($("soloGuessInput").value);
+          if (!Number.isFinite(guess) || guess < .5 || guess > 5000) {
+            showToast("0,5 ile 5000 kg arasında tahmin gir.");
+            return;
+          }
+
+          soloGame.guess = guess;
+          renderSoloGame();
+        });
+        return;
+      }
+
+      action.innerHTML = `
+        <div class="result-box">
+          Tahminin kilitlendi: <strong>${formatNumber(soloGame.guess)} kg</strong>.
+          Şimdi ağırlık ekleyebilirsin.
+        </div>
+        <div class="drag-help">
+          <strong>Plakayı sürükle</strong>
+          Yanındaki ağırlığı tutup eşyanın üstündeki hedef alana bırak.
+        </div>
+      `;
+    }
+
+    function startRandomSoloItem() {
+      const choices = items.filter(item => item.name !== soloGame.item.name);
+      const nextItem = choices[Math.floor(Math.random() * choices.length)];
+
+      selectedSoloItem = nextItem;
+      soloGame = {
+        item: nextItem,
+        load: 0,
+        plates: [],
+        guess: null,
+        broken: false,
+        score: 0,
+        scoreApplied: false
+      };
+
+      $("modeTitle").textContent = `Tek kişilik oyun · ${soloPlayerName}`;
+      resetVisual();
+      renderSoloGame();
+      showToast(`Rastgele eşya: ${nextItem.name}`);
+    }
+
+    function openPickerForAnother() {
+      selectedSoloItem = null;
+      $("selectedItemName").textContent = "Henüz seçilmedi";
+      $("startSelectedButton").disabled = true;
+      $("itemSearch").value = "";
+      renderItemPicker();
+      setVisibleView("picker");
+    }
+
+    function finishSoloAttempt() {
+      if (soloGame.scoreApplied) return;
+
+      soloGame.broken = true;
+      soloGame.scoreApplied = true;
+
+      const difference = Math.abs(soloGame.guess - soloGame.item.limit);
+      soloGame.score = Math.max(
+        0,
+        Math.round(100 - difference / soloGame.item.limit * 100)
+      );
+
+      soloSessionPoints += soloGame.score;
+      soloSessionRounds += 1;
+      saveSoloScore(soloPlayerName, soloGame.score);
+
+      $("stage").classList.remove("shaking");
+      $("stage").classList.add("broken");
+
+      renderSoloGame();
+      showToast(`Bu denemede ${soloGame.score} puan aldın.`);
+    }
+
+    function addSoloWeight(amount) {
+      if (!soloGame || soloGame.guess === null || soloGame.broken) return;
+
+      soloGame.plates.unshift(amount);
+      soloGame.load = Math.round((soloGame.load + amount) * 10) / 10;
+
+      $("loadValue").textContent = formatNumber(soloGame.load);
+      renderWeightStack(soloGame.plates);
+
+      if (soloGame.load >= soloGame.item.limit * .35) {
+        $("stage").classList.add("shaking");
+      }
+
+      if (soloGame.load >= soloGame.item.limit) {
+        finishSoloAttempt();
+      } else {
+        $("roundMessage").textContent = "Plaka eklendi. Bir tane daha sürükleyebilirsin.";
+      }
+    }
+
+    function roomIsHost() {
+      return !!(roomData && currentUser && roomData.hostUid === currentUser.uid);
+    }
+
+    function roomItem() {
+      const index = roomData?.game?.itemIndex;
+      return Number.isInteger(index) ? items[index] : null;
+    }
+
+    function renderRoom() {
+      if (!roomData) return;
+
+      const game = roomData.game || {};
+      const item = roomItem();
+      const host = roomIsHost();
+      const lobby = roomData.status === "lobby";
+      const finished = roomData.status === "finished";
+      const broken = !!game.broken;
+
+      $("modeTitle").textContent = `Arkadaş odası · ${roomId}`;
+      $("modeSubtitle").textContent = host
+        ? "Sen oda sahibisin. Davet linkini arkadaşlarına gönder."
+        : "Her turda herkese aynı rastgele eşya geliyor.";
+
+      $("roundLabel").textContent = game.round
+        ? `Tur ${game.round} / ${TOTAL_ROUNDS}`
+        : "5 turluk oyun";
+
+      $("gameStatus").className = "status-label" +
+        (finished || broken ? " done" : roomData.status === "playing" ? " active" : "");
+
+      $("gameStatus").textContent = finished
+        ? "Oyun tamamlandı"
+        : broken
+          ? "Tur tamamlandı"
+          : lobby
+            ? "Oyuncular bekleniyor"
+            : game.guessesLocked
+              ? "Yükleme başladı"
+              : "Tahminler bekleniyor";
+
+      $("finalBanner").classList.toggle("hidden", !finished);
+
+      if (finished) {
+        const winner = Object.values(roomData.players || {})
+          .sort((a, b) => (b.score || 0) - (a.score || 0))[0];
+
+        $("finalBanner").textContent = winner
+          ? `Kazanan: ${winner.name} · ${winner.score || 0} puan`
+          : "Oyun tamamlandı.";
+      }
+
+      if (item) {
+        setGameItem(item);
+      } else {
+        $("gameItemName").textContent = "Oda sahibi oyunu başlatacak";
+        $("gameCategory").textContent = "Oyun başlayınca eşya rastgele seçilir.";
+        $("objectArt").textContent = "🎁";
+        $("mechanicsNote").innerHTML =
+          "<strong>Bilgi:</strong> Oda oyununda her turda farklı bir eşya rastgele seçilir.";
+      }
+
+      $("loadValue").textContent = formatNumber(game.load || 0);
+      renderWeightStack(game.plates || {});
+      $("stage").classList.toggle("broken", broken);
+      $("stage").classList.toggle("shaking", !!game.load && !broken);
+
+      const canHostDrag =
+        host &&
+        roomData.status === "playing" &&
+        !!game.guessesLocked &&
+        !broken &&
+        !finished;
+
+      $("dragPlate").disabled = !canHostDrag;
+      $("weightSelect").disabled = !canHostDrag;
+
+      $("roundMessage").textContent = lobby
+        ? "Oda sahibi oyunu başlatınca başlayacak."
+        : finished
+          ? "Beş turun tamamı oynandı."
+          : broken
+            ? "Tur tamamlandı. Oda sahibi sonraki turu başlatabilir."
+            : !game.guessesLocked
+              ? "Oyuncular tahminlerini girsin."
+              : host
+                ? "Plakayı eşyanın üstüne sürükle."
+                : "Oda sahibi ağırlık ekliyor.";
+
+      renderRoomPlayers();
+      renderRoomScores();
+      renderRoomActions();
+    }
+
+    function renderRoomPlayers() {
+      const players = Object.entries(roomData.players || {});
+      $("playersHeading").textContent = "Oyuncular";
+
+      $("playersList").innerHTML = players.map(([uid, person]) => `
+        <div class="player-row">
+          <span class="player-icon">${uid === roomData.hostUid ? "★" : "•"}</span>
+          <span class="player-name">${escapeHTML(person.name || "Oyuncu")}${uid === currentUser.uid ? " (sen)" : ""}</span>
+          <span class="player-state">${uid === roomData.hostUid ? "Oda sahibi" : "Katıldı"}</span>
+        </div>
+      `).join("") || `<div class="waiting-message">Henüz oyuncu yok.</div>`;
+    }
+
+    function renderRoomScores() {
+      const players = Object.entries(roomData.players || {})
+        .sort((a, b) => (b[1].score || 0) - (a[1].score || 0));
+
+      $("scoresHeading").textContent = "Oda puanları";
+
+      $("scoreList").innerHTML = players.map(([uid, person], index) => `
+        <div class="score-row">
+          <span class="score-rank">${index + 1}</span>
+          <span class="score-name">${escapeHTML(person.name || "Oyuncu")}</span>
+          <span class="score-points">${person.score || 0} puan</span>
+        </div>
+      `).join("") || `<div class="waiting-message">Puanlar oyun başlayınca görünür.</div>`;
+    }
+
+    function renderRoomActions() {
+      const action = $("actionArea");
+      const game = roomData.game || {};
+      const host = roomIsHost();
+      const lobby = roomData.status === "lobby";
+      const finished = roomData.status === "finished";
+      const broken = !!game.broken;
+
+      if (lobby) {
+        action.innerHTML = host
+          ? `<div class="waiting-message">Arkadaşların katılınca 5 turluk oyunu başlat.</div>
+             <button class="primary-button" id="startRoomButton" type="button">Oyunu başlat</button>`
+          : `<div class="waiting-message">Oda sahibinin oyunu başlatması bekleniyor.</div>`;
+
+        if (host) $("startRoomButton").addEventListener("click", startRoomGame);
+        return;
+      }
+
+      if (finished) {
+        action.innerHTML =
+          `<div class="result-box">Oyun tamamlandı. Kazanan puan tablosunun üstünde.</div>`;
+        return;
+      }
+
+      if (broken) {
+        action.innerHTML = host
+          ? `<div class="result-box">Tur tamamlandı. Puanlar güncellendi.</div>
+             <button class="primary-button" id="nextRoomRoundButton" type="button">
+               ${game.round >= TOTAL_ROUNDS ? "Sonuçları göster" : "Sonraki tur"}
+             </button>`
+          : `<div class="waiting-message">Tur tamamlandı. Oda sahibi sonraki turu başlatacak.</div>`;
+
+        if (host) $("nextRoomRoundButton").addEventListener("click", advanceRoomRound);
+        return;
+      }
+
+      const guesses = game.guesses || {};
+      const ownGuess = guesses[currentUser.uid];
+
+      if (!game.guessesLocked) {
+        if (ownGuess) {
+          action.innerHTML = `
+            <div class="result-box">Tahminin kaydedildi: <strong>${formatNumber(ownGuess.guess)} kg</strong></div>
+            ${host ? `<button class="primary-button" id="lockGuessesButton" type="button">Tahminleri kilitle</button>` : ""}
+          `;
+
+          if (host) $("lockGuessesButton").addEventListener("click", lockRoomGuesses);
+          return;
+        }
+
+        action.innerHTML = `
+          <form class="round-form" id="roomGuessForm">
+            <label class="field-label" for="roomGuessInput">Sence kaç kg taşır?</label>
+            <input class="text-input" id="roomGuessInput" type="number"
+              min="0.5" max="5000" step="0.5" placeholder="Örn. 80" required>
+            <button class="primary-button" type="submit">Tahminimi gönder</button>
+          </form>
+          ${host ? `<button class="plain-button" id="lockGuessesButton" type="button">Tahminleri kilitle ve yükle</button>` : ""}
+        `;
+
+        $("roomGuessForm").addEventListener("submit", sendRoomGuess);
+        if (host) $("lockGuessesButton").addEventListener("click", lockRoomGuesses);
+        return;
+      }
+
+      action.innerHTML = host
+        ? `<div class="drag-help"><strong>Oda sahibi sensin</strong>Plakayı eşyanın üstüne bırak; herkes yükü canlı görür.</div>`
+        : `<div class="waiting-message">Oda sahibi ağırlık ekliyor. Sen de sonucu canlı izle.</div>`;
+    }
+
+    function firebaseReady() {
+      return isFirebaseConfigured() && db && currentUser;
+    }
+
+    async function initializeFirebase() {
+      if (!isFirebaseConfigured()) return;
+
+      try {
+        app = firebase.initializeApp(firebaseConfig);
+        auth = firebase.auth();
+        db = firebase.database();
+
+        const credential = await auth.signInAnonymously();
+        currentUser = credential.user;
+      } catch (error) {
+        console.error("Firebase bağlantısı kurulamadı:", error);
+      }
+    }
+
+    async function createRoom() {
+      if (!firebaseReady()) {
+        showToast("Arkadaş odası henüz ayarlanmamış. Tek kişilik oyun kullanılabilir.");
+        return;
+      }
+
+      const name = cleanName($("nameInput").value);
+      if (!name) {
+        showToast("Önce oyuncu adını yaz.");
+        $("nameInput").focus();
+        return;
+      }
+
+      playerName = name;
+
+      try {
+        let code = randomRoomCode();
+
+        while ((await db.ref("rooms/" + code).once("value")).exists()) {
+          code = randomRoomCode();
+        }
+
+        await db.ref("rooms/" + code).set({
+          hostUid: currentUser.uid,
+          status: "lobby",
+          totalRounds: TOTAL_ROUNDS,
+          players: {
+            [currentUser.uid]: {
+              name: playerName,
+              score: 0,
+              joinedAt: Date.now()
+            }
+          },
+          game: {
+            round: 0,
+            itemIndex: null,
+            usedItems: {},
+            load: 0,
+            plates: {},
+            guesses: {},
+            guessesLocked: false,
+            broken: false,
+            scoreApplied: false
+          }
+        });
+
+        connectToRoom(code);
+      } catch (error) {
+        console.error(error);
+        showToast("Oda oluşturulamadı. Firebase ayarlarını kontrol et.");
+      }
+    }
+
+    async function joinRoom() {
+      if (!firebaseReady()) {
+        showToast("Arkadaş odası henüz ayarlanmamış. Tek kişilik oyun kullanılabilir.");
+        return;
+      }
+
+      const name = cleanName($("nameInput").value);
+      if (!name) {
+        showToast("Önce oyuncu adını yaz.");
+        $("nameInput").focus();
+        return;
+      }
+
+      const code = (
+        getRoomCodeFromUrl() ||
+        window.prompt("Arkadaşının oda kodunu gir:") ||
+        ""
+      ).trim().toUpperCase();
+
+      if (!code) return;
+
+      try {
+        const snapshot = await db.ref("rooms/" + code).once("value");
+        const room = snapshot.val();
+
+        if (!room) {
+          showToast("Oda bulunamadı. Davet linkini veya kodu kontrol et.");
+          return;
+        }
+
+        if (room.status === "finished") {
+          showToast("Bu odada oyun tamamlanmış.");
+          return;
+        }
+
+        playerName = name;
+
+        await db.ref(`rooms/${code}/players/${currentUser.uid}`).transaction(existing => ({
+          ...(existing || {}),
+          name: playerName,
+          score: existing?.score || 0,
+          joinedAt: existing?.joinedAt || Date.now()
+        }));
+
+        connectToRoom(code);
+      } catch (error) {
+        console.error(error);
+        showToast("Odaya katılınamadı. Bağlantıyı kontrol et.");
+      }
+    }
+
+    function connectToRoom(code) {
+      mode = "room";
+      roomId = code;
+      roomRef = db.ref("rooms/" + code);
+
+      const url = new URL(location.href);
+      url.searchParams.set("room", code);
+      history.replaceState({}, "", url);
+
+      $("modeTitle").textContent = `Arkadaş odası · ${roomId}`;
+      $("copyLinkButton").classList.remove("hidden");
+      $("chooseAnotherButton").classList.add("hidden");
+      setVisibleView("game");
+
+      roomRef.off();
+      roomRef.on("value", snapshot => {
+        roomData = snapshot.val();
+
+        if (!roomData) {
+          showToast("Bu oda artık mevcut değil.");
+          goHome();
+          return;
+        }
+
+        renderRoom();
+      }, error => {
+        console.error(error);
+        showToast("Oda güncellenemedi. Bağlantıyı kontrol et.");
+      });
+    }
+
+    async function startRoomGame() {
+      if (!roomIsHost()) return;
+
+      const itemIndex = randomItemIndex({});
+      const usedItems = { [itemIndex]: true };
+
+      try {
+        await roomRef.update({
+          status: "playing",
+          game: {
+            round: 1,
+            itemIndex,
+            usedItems,
+            load: 0,
+            plates: {},
+            guesses: {},
+            guessesLocked: false,
+            broken: false,
+            scoreApplied: false
+          }
+        });
+      } catch {
+        showToast("Oyun başlatılamadı.");
+      }
+    }
+
+    async function lockRoomGuesses() {
+      if (!roomIsHost()) return;
+
+      try {
+        await roomRef.child("game/guessesLocked").set(true);
+      } catch {
+        showToast("Tahminler kilitlenemedi.");
+      }
+    }
+
+    async function sendRoomGuess(event) {
+      event.preventDefault();
+
+      const guess = Number($("roomGuessInput").value);
+
+      if (!Number.isFinite(guess) || guess < .5 || guess > 5000) {
+        showToast("0,5 ile 5000 kg arasında tahmin gir.");
+        return;
+      }
+
+      try {
+        await roomRef.child(`game/guesses/${currentUser.uid}`).transaction(existing => {
+          if (existing || roomData.game.guessesLocked || roomData.game.broken) return;
+          return { guess, name: playerName };
+        });
+
+        showToast("Tahminin kaydedildi.");
+      } catch {
+        showToast("Tahmin gönderilemedi.");
+      }
+    }
+
+    async function advanceRoomRound() {
+      if (!roomIsHost() || !roomData?.game?.broken) return;
+
+      if (roomData.game.round >= TOTAL_ROUNDS) {
+        await roomRef.child("status").set("finished");
+        return;
+      }
+
+      const used = roomData.game.usedItems || {};
+      const itemIndex = randomItemIndex(used);
+      const nextUsed = { ...used, [itemIndex]: true };
+
+      try {
+        await roomRef.update({
+          "game/round": roomData.game.round + 1,
+          "game/itemIndex": itemIndex,
+          "game/usedItems": nextUsed,
+          "game/load": 0,
+          "game/plates": {},
+          "game/guesses": {},
+          "game/guessesLocked": false,
+          "game/broken": false,
+          "game/scoreApplied": false
+        });
+      } catch {
+        showToast("Sonraki tur başlatılamadı.");
+      }
+    }
+
+    async function settleRoomScores() {
+      if (!roomIsHost()) return;
+
+      try {
+        await roomRef.transaction(room => {
+          if (!room?.game?.broken || room.game.scoreApplied) return;
+
+          const item = items[room.game.itemIndex];
+          const guesses = room.game.guesses || {};
+          room.players = room.players || {};
+
+          Object.entries(room.players).forEach(([uid, person]) => {
+            const entry = guesses[uid];
+            if (!entry) return;
+
+            const difference = Math.abs(Number(entry.guess) - item.limit);
+            const points = Math.max(
+              0,
+              Math.round(100 - difference / item.limit * 100)
+            );
+
+            person.score = (person.score || 0) + points;
+          });
+
+          room.game.scoreApplied = true;
+          return room;
+        });
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    async function addRoomWeight(amount) {
+      if (!roomIsHost() || !roomData?.game?.guessesLocked || roomData.game.broken) return;
+
+      const item = roomItem();
+      const plateKey = db.ref().push().key;
+
+      try {
+        const result = await roomRef.child("game").transaction(game => {
+          if (!game || game.broken || !game.guessesLocked) return;
+
+          game.load = Math.round(((game.load || 0) + amount) * 10) / 10;
+          game.plates = game.plates || {};
+          game.plates[plateKey] = amount;
+
+          if (item && game.load >= item.limit) {
+            game.broken = true;
+          }
+
+          return game;
+        });
+
+        if (result.committed && result.snapshot.val()?.broken) {
+          await settleRoomScores();
+        }
+      } catch (error) {
+        console.error(error);
+        showToast("Ağırlık eklenemedi.");
+      }
+    }
+
+    function currentUserCanDrag() {
+      if (mode === "solo") {
+        return !!soloGame && soloGame.guess !== null && !soloGame.broken;
+      }
+
+      return mode === "room" &&
+        roomIsHost() &&
+        !!roomData?.game?.guessesLocked &&
+        !roomData.game.broken &&
+        roomData.status === "playing";
+    }
+
+    function startDrag(event) {
+      if (!currentUserCanDrag()) return;
+      if (event.button !== undefined && event.button !== 0) return;
+
+      event.preventDefault();
+
+      const amount = Number($("weightSelect").value);
+      const ghost = document.createElement("div");
+      ghost.className = "drag-ghost";
+      ghost.textContent = `${formatNumber(amount)} kg`;
+      ghost.style.left = `${event.clientX}px`;
+      ghost.style.top = `${event.clientY}px`;
+      document.body.appendChild(ghost);
+
+      dragState = { amount, ghost };
+      $("stage").classList.add("drag-active");
+    }
+
+    function moveDrag(event) {
+      if (!dragState) return;
+      event.preventDefault();
+      dragState.ghost.style.left = `${event.clientX}px`;
+      dragState.ghost.style.top = `${event.clientY}px`;
+    }
+
+    function endDrag(event) {
+      if (!dragState) return;
+
+      const amount = dragState.amount;
+      const rect = $("dropTarget").getBoundingClientRect();
+      const droppedOnItem =
+        event.clientX >= rect.left &&
+        event.clientX <= rect.right &&
+        event.clientY >= rect.top &&
+        event.clientY <= rect.bottom;
+
+      dragState.ghost.remove();
+      dragState = null;
+      $("stage").classList.remove("drag-active");
+
+      if (!droppedOnItem) {
+        showToast("Ağırlığı eşyanın üstündeki hedef alana bırak.");
+        return;
+      }
+
+      if (mode === "solo") addSoloWeight(amount);
+      if (mode === "room") addRoomWeight(amount);
+    }
+
+    async function copyRoomLink() {
+      const url = new URL(location.href);
+      url.searchParams.set("room", roomId);
+
+      try {
+        await navigator.clipboard.writeText(url.toString());
+        showToast("Davet linki kopyalandı.");
+      } catch {
+        window.prompt("Bu davet linkini arkadaşlarına gönder:", url.toString());
+      }
+    }
+
+    function goHome() {
+      if (roomRef) roomRef.off();
+
+      roomRef = null;
+      roomData = null;
+      roomId = "";
+      soloGame = null;
+      mode = "home";
+
+      const url = new URL(location.href);
+      url.searchParams.delete("room");
+      history.replaceState({}, "", url);
+
+      setVisibleView("home");
+      $("copyLinkButton").classList.add("hidden");
+      $("chooseAnotherButton").classList.add("hidden");
+    }
+
+    function installAnalytics() {
+      if (!/^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID)) return;
+
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+      document.head.appendChild(script);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag("js", new Date());
+      gtag("config", GA_MEASUREMENT_ID);
+    }
+
+    $("soloButton").addEventListener("click", openSoloPicker);
+    $("createRoomButton").addEventListener("click", createRoom);
+    $("joinRoomButton").addEventListener("click", joinRoom);
+
+    $("itemSearch").addEventListener("input", renderItemPicker);
+    $("startSelectedButton").addEventListener("click", startSoloGame);
+
+    $("backHomeButton").addEventListener("click", () => {
+      selectedSoloItem = null;
+      setVisibleView("home");
     });
 
-    buildWeightOptions();
-    renderItems();
-    objectArt.innerHTML = selectedItem.art;
-    renderLeaderboard();
+    $("chooseAnotherButton").addEventListener("click", openPickerForAnother);
+    $("copyLinkButton").addEventListener("click", copyRoomLink);
+    $("exitButton").addEventListener("click", goHome);
+    $("homeButton").addEventListener("click", goHome);
+
+    $("dragPlate").addEventListener("pointerdown", startDrag);
+    window.addEventListener("pointermove", moveDrag, { passive: false });
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+
+    $("weightSelect").addEventListener("change", () => {
+      $("dragPlateAmount").textContent =
+        `${formatNumber(Number($("weightSelect").value))} kg`;
+    });
+
+    $("streamButton").addEventListener("click", event => {
+      document.body.classList.toggle("stream-mode");
+      event.currentTarget.textContent =
+        document.body.classList.contains("stream-mode")
+          ? "Normal görünüm"
+          : "Yayın görünümü";
+    });
+
+    $("nameInput").addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        openSoloPicker();
+      }
+    });
+
+    for (let halfKg = 1; halfKg <= 100; halfKg++) {
+      const weight = halfKg / 2;
+      const option = document.createElement("option");
+      option.value = String(weight);
+      option.textContent = `${formatNumber(weight)} kg`;
+      $("weightSelect").appendChild(option);
+    }
+
+    $("weightSelect").value = "5";
+    $("dragPlateAmount").textContent = "5 kg";
+
+    async function initializeFirebase() {
+      if (!isFirebaseConfigured()) return;
+
+      try {
+        app = firebase.initializeApp(firebaseConfig);
+        auth = firebase.auth();
+        db = firebase.database();
+
+        const credential = await auth.signInAnonymously();
+        currentUser = credential.user;
+
+        if (getRoomCodeFromUrl()) {
+          showToast("Davet linki bulundu. Adını yazıp odaya katıl.");
+        }
+      } catch (error) {
+        console.error("Firebase bağlantısı kurulamadı:", error);
+      }
+    }
+
+    installAnalytics();
+    initializeFirebase();
   </script>
 </body>
 </html>
