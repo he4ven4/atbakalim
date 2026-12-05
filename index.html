@@ -358,7 +358,6 @@
     .selection-label strong { color: var(--ink); }
     .picker-bottom-actions { display: flex; gap: 7px; }
 
-    /* Admin Panel Styles */
     .admin-stats {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1009,7 +1008,6 @@
       </div>
     </section>
 
-    <!-- ADMIN PANELI -->
     <section class="panel admin-panel hidden" id="adminPanel">
       <div class="picker-top">
         <div>
@@ -1156,12 +1154,13 @@
     };
 
     const GA_MEASUREMENT_ID = "G-9SHNB2NGX5";
-    const ADMIN_HASH = "e0f3d28070268562b2b68c604968f8892b6d970091f0d31542611c0c5c7506d6";
+    const ADMIN_HASH = "e5f1e6b3f07978f3376926c40b24833037c0da63bc5787729098f1ea3a6d5672";
 
-async function sha256Hex(text) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-}
+    async function sha256Hex(text) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
     const TOTAL_ROUNDS = 5;
 
     const itemGroups = [
@@ -2386,7 +2385,6 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|14`
       $("chooseAnotherButton").classList.add("hidden");
     }
 
-    /* ADMIN PANEL FONKSİYONLARI */
     function unlockAdmin(openImmediately = false) {
       isAdminUnlocked = true;
       sessionStorage.setItem("nkt_admin", "1");
@@ -2395,20 +2393,20 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|14`
     }
 
     async function promptAdminAccess() {
-  if (isAdminUnlocked) {
-    openAdminPanel();
-    return;
-  }
-  const pass = window.prompt("Admin şifresini gir:");
-  if (pass === null) return;
-  const hash = await sha256Hex(pass);
-  if (hash === ADMIN_HASH) {
-    unlockAdmin(true);
-    showToast("Admin paneli açıldı.");
-  } else {
-    showToast("Hatalı şifre.");
-  }
-}
+      if (isAdminUnlocked) {
+        openAdminPanel();
+        return;
+      }
+      const pass = window.prompt("Admin şifresini gir:");
+      if (pass === null) return;
+      const hash = await sha256Hex(pass);
+      if (hash === ADMIN_HASH) {
+        unlockAdmin(true);
+        showToast("Admin paneli açıldı.");
+      } else {
+        showToast("Hatalı şifre.");
+      }
+    }
 
     function renderAdminItems() {
       const q = ($("adminItemSearch").value || "").trim().toLocaleLowerCase("tr-TR");
@@ -2625,8 +2623,11 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|14`
       $("adminOpenButton").classList.remove("hidden");
     }
 
-    if (new URLSearchParams(location.search).get("admin") === ADMIN_SECRET) {
-      unlockAdmin(true);
+    const adminParam = new URLSearchParams(location.search).get("admin");
+    if (adminParam) {
+      sha256Hex(adminParam).then(hash => {
+        if (hash === ADMIN_HASH) unlockAdmin(true);
+      });
     }
 
     installAnalytics();
