@@ -1156,7 +1156,12 @@
     };
 
     const GA_MEASUREMENT_ID = "G-9SHNB2NGX5";
-    const ADMIN_SECRET = "sandalye4664";
+    const ADMIN_HASH = "e0f3d28070268562b2b68c604968f8892b6d970091f0d31542611c0c5c7506d6";
+
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
     const TOTAL_ROUNDS = 5;
 
     const itemGroups = [
@@ -2389,19 +2394,21 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|14`
       if (openImmediately) openAdminPanel();
     }
 
-    function promptAdminAccess() {
-      if (isAdminUnlocked) {
-        openAdminPanel();
-        return;
-      }
-      const pass = window.prompt("Admin şifresini gir:");
-      if (pass === ADMIN_SECRET) {
-        unlockAdmin(true);
-        showToast("Admin paneli açıldı.");
-      } else if (pass !== null) {
-        showToast("Hatalı şifre.");
-      }
-    }
+    async function promptAdminAccess() {
+  if (isAdminUnlocked) {
+    openAdminPanel();
+    return;
+  }
+  const pass = window.prompt("Admin şifresini gir:");
+  if (pass === null) return;
+  const hash = await sha256Hex(pass);
+  if (hash === ADMIN_HASH) {
+    unlockAdmin(true);
+    showToast("Admin paneli açıldı.");
+  } else {
+    showToast("Hatalı şifre.");
+  }
+}
 
     function renderAdminItems() {
       const q = ($("adminItemSearch").value || "").trim().toLocaleLowerCase("tr-TR");
