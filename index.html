@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f1f0e8">
+  <meta name="theme-color" content="#f2f1e9">
   <title>Ne Kadar Taşır?</title>
 
   <style>
     :root {
       color-scheme: light;
-      --paper: #f1f0e8;
-      --white: #fbfaf5;
-      --ink: #20241f;
-      --muted: #74786f;
-      --line: #d9d8cf;
-      --green: #b9dc69;
-      --green-dark: #25311a;
-      --orange: #d78545;
+      --paper: #f2f1e9;
+      --card: #fffefa;
+      --ink: #252922;
+      --muted: #777b71;
+      --line: #deddd3;
+      --green: #bfdc78;
+      --green-dark: #33451e;
+      --green-strong: #617b36;
+      --orange: #d88a51;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
@@ -27,28 +28,27 @@
       min-height: 100vh;
       color: var(--ink);
       background:
-        linear-gradient(rgba(54,59,46,.025) 1px, transparent 1px),
+        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.74), transparent 62%),
         var(--paper);
-      background-size: 100% 28px;
     }
 
     button, input, select { font: inherit; }
     button { color: inherit; }
 
     button:focus-visible, input:focus-visible, select:focus-visible {
-      outline: 2px solid #68883b;
+      outline: 2px solid var(--green-strong);
       outline-offset: 3px;
     }
 
     .site-header {
       width: min(1160px, calc(100% - 36px));
-      min-height: 68px;
+      min-height: 70px;
       margin: 0 auto;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid rgba(37,41,34,.12);
     }
 
     .brand {
@@ -63,8 +63,8 @@
     }
 
     .brand-mark {
-      width: 31px;
-      height: 31px;
+      width: 32px;
+      height: 32px;
       display: grid;
       place-items: center;
       border: 2px solid var(--ink);
@@ -73,46 +73,50 @@
       font-weight: 950;
     }
 
-    .header-actions, .button-row {
+    .header-actions {
       display: flex;
       align-items: center;
       gap: 7px;
     }
 
     .header-button, .small-button {
-      min-height: 35px;
-      padding: 0 10px;
+      min-height: 36px;
+      padding: 0 11px;
       border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--white);
+      border-radius: 9px;
+      background: rgba(255,254,250,.82);
       color: var(--ink);
       font-size: 10px;
       font-weight: 800;
       cursor: pointer;
-      transition: .15s;
+      transition: border-color .15s, background .15s, transform .15s;
     }
 
-    .header-button:hover, .small-button:hover { border-color: #a3a397; }
+    .header-button:hover, .small-button:hover {
+      border-color: #a8aa9d;
+      transform: translateY(-1px);
+    }
 
     .header-button.accent {
       border-color: var(--ink);
       background: var(--ink);
-      color: var(--white);
+      color: white;
     }
 
     .page {
       width: min(1160px, calc(100% - 36px));
       margin: 0 auto;
-      padding: 30px 0 28px;
+      padding: 31px 0 30px;
     }
 
     .hero {
-      margin-bottom: 23px;
+      max-width: 720px;
+      margin: 0 auto 23px;
       text-align: center;
     }
 
     .eyebrow {
-      color: #657c3f;
+      color: var(--green-strong);
       font-size: 10px;
       font-weight: 900;
       letter-spacing: 1.8px;
@@ -120,9 +124,9 @@
     }
 
     h1 {
-      margin: 8px 0;
-      font-size: clamp(35px, 6vw, 58px);
-      line-height: .98;
+      margin: 9px 0 10px;
+      font-size: clamp(36px, 6vw, 59px);
+      line-height: .97;
       letter-spacing: -3px;
     }
 
@@ -130,30 +134,30 @@
       margin: 0;
       color: var(--muted);
       font-size: 13px;
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
     .panel {
       border: 1px solid var(--line);
-      border-radius: 13px;
-      background: var(--white);
-      box-shadow: 0 5px 20px rgba(44,43,35,.035);
+      border-radius: 15px;
+      background: var(--card);
+      box-shadow: 0 7px 25px rgba(47,47,37,.045);
     }
 
     .home-panel {
-      max-width: 650px;
+      max-width: 680px;
       margin: 0 auto;
-      padding: 23px;
+      padding: 25px;
     }
 
     .home-panel h2 {
-      margin: 0 0 6px;
-      font-size: 20px;
+      margin: 0 0 5px;
+      font-size: 21px;
       letter-spacing: -.6px;
     }
 
     .home-panel > p {
-      margin: 0 0 17px;
+      margin: 0 0 18px;
       color: var(--muted);
       font-size: 12px;
       line-height: 1.55;
@@ -168,89 +172,95 @@
 
     .text-input, .search-input {
       width: 100%;
-      height: 43px;
-      padding: 0 11px;
+      height: 44px;
+      padding: 0 12px;
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 9px;
       outline: none;
       background: #fffefa;
       color: var(--ink);
     }
 
-    .text-input:focus, .search-input:focus { border-color: #7d9853; }
+    .text-input:focus, .search-input:focus {
+      border-color: #819852;
+      box-shadow: 0 0 0 3px rgba(191,220,120,.18);
+    }
+
     .text-input::placeholder, .search-input::placeholder { color: #9a9b91; }
 
     .mode-buttons {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin-top: 14px;
+      gap: 10px;
+      margin-top: 15px;
     }
 
     .primary-button, .secondary-button {
-      min-height: 43px;
-      padding: 0 12px;
+      min-height: 44px;
+      padding: 0 13px;
       border: 1px solid var(--ink);
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 11px;
       font-weight: 850;
       cursor: pointer;
-      transition: .15s;
+      transition: transform .15s, filter .15s, background .15s;
     }
 
     .primary-button {
+      border-color: #9db85b;
       background: var(--green);
       color: var(--green-dark);
-      border-color: #8daa4e;
     }
 
-    .primary-button:hover:not(:disabled) { filter: brightness(.97); }
+    .primary-button:hover:not(:disabled) {
+      filter: brightness(.97);
+      transform: translateY(-1px);
+    }
 
     .secondary-button {
       background: var(--ink);
-      color: var(--white);
+      color: white;
     }
 
-    .secondary-button:hover:not(:disabled) { background: #343a32; }
+    .secondary-button:hover:not(:disabled) {
+      background: #3b4138;
+      transform: translateY(-1px);
+    }
 
     .plain-button {
       min-height: 39px;
       padding: 0 12px;
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 9px;
       background: transparent;
       font-size: 10px;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .plain-button:hover { background: rgba(0,0,0,.04); }
+    .plain-button:hover { background: rgba(0,0,0,.035); }
     button:disabled { opacity: .48; cursor: not-allowed; }
 
-    .home-note, .setup-note {
-      margin-top: 12px;
-      padding: 10px 11px;
-      border-left: 3px solid #9cae74;
-      background: #f3f4ed;
-      color: #656a60;
+    .home-note {
+      margin-top: 14px;
+      padding: 11px 12px;
+      border-left: 3px solid #a5bb73;
+      border-radius: 0 8px 8px 0;
+      background: #f5f6ef;
+      color: #666b61;
       font-size: 10px;
       line-height: 1.55;
     }
 
-    .setup-note {
-      border-color: var(--orange);
-      background: #faf1e8;
-    }
-
     .hidden { display: none !important; }
 
-    .picker-panel { padding: 20px; }
+    .picker-panel { padding: 21px; }
 
     .picker-top {
       display: flex;
       justify-content: space-between;
       align-items: end;
-      gap: 15px;
+      gap: 14px;
       margin-bottom: 14px;
     }
 
@@ -269,10 +279,10 @@
     .picker-tools {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
 
-    .search-input { width: 210px; height: 37px; font-size: 11px; }
+    .search-input { width: 220px; height: 38px; font-size: 11px; }
 
     .count-label {
       color: var(--muted);
@@ -283,39 +293,40 @@
     .item-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 7px;
-      max-height: 445px;
+      gap: 8px;
+      max-height: 460px;
       overflow: auto;
       padding: 1px 4px 4px 1px;
     }
 
     .item-choice {
-      min-height: 58px;
+      min-height: 60px;
       padding: 8px;
       display: flex;
       align-items: center;
       gap: 8px;
       text-align: left;
-      border: 1px solid #e2e1d8;
-      border-radius: 8px;
+      border: 1px solid #e4e3db;
+      border-radius: 9px;
       background: #fffefa;
       cursor: pointer;
-      transition: .14s;
+      transition: border-color .15s, background .15s, transform .15s;
     }
 
     .item-choice:hover {
-      border-color: #9aab72;
-      background: #f6f7ef;
+      border-color: #a6b67e;
+      background: #f8f9f3;
+      transform: translateY(-1px);
     }
 
     .item-choice.selected {
-      border-color: #627e36;
-      background: #eff4e3;
-      box-shadow: inset 0 0 0 1px #a7bd7a;
+      border-color: #728d42;
+      background: #eff4e4;
+      box-shadow: inset 0 0 0 1px #afc487;
     }
 
     .item-emoji { font-size: 20px; line-height: 1; }
-    .item-choice-name { font-size: 10px; font-weight: 800; line-height: 1.25; }
+    .item-choice-name { font-size: 10px; font-weight: 800; line-height: 1.3; }
 
     .picker-bottom {
       display: flex;
@@ -324,15 +335,12 @@
       gap: 12px;
       margin-top: 14px;
       padding-top: 13px;
-      border-top: 1px solid #e5e4dc;
+      border-top: 1px solid #e7e6de;
     }
 
-    .selection-label {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
+    .selection-label { color: var(--muted); font-size: 11px; }
     .selection-label strong { color: var(--ink); }
+
     .picker-bottom-actions { display: flex; gap: 7px; }
 
     .game-bar {
@@ -341,7 +349,7 @@
       align-items: center;
       gap: 12px;
       margin-bottom: 12px;
-      padding: 11px 13px;
+      padding: 12px 14px;
     }
 
     .game-bar-title {
@@ -350,10 +358,7 @@
       font-weight: 900;
     }
 
-    .game-bar-subtitle {
-      color: var(--muted);
-      font-size: 10px;
-    }
+    .game-bar-subtitle { color: var(--muted); font-size: 10px; }
 
     .bar-actions {
       display: flex;
@@ -364,14 +369,14 @@
 
     .game-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 300px;
-      gap: 12px;
+      grid-template-columns: minmax(0, 1fr) 305px;
+      gap: 13px;
       align-items: start;
     }
 
     .game-card {
-      padding: 15px;
-      background: #faf9f3;
+      padding: 16px;
+      background: #faf9f4;
     }
 
     .game-meta {
@@ -382,7 +387,7 @@
     }
 
     .round-label, .status-label {
-      padding: 6px 8px;
+      padding: 6px 9px;
       border: 1px solid var(--line);
       border-radius: 999px;
       color: var(--muted);
@@ -391,27 +396,27 @@
     }
 
     .round-label {
-      border-color: #c8d4a5;
+      border-color: #ccd8ad;
       background: #f1f5e9;
-      color: #5c7435;
+      color: #5b713a;
     }
 
     .status-label.active {
-      border-color: #e5c8ac;
-      background: #fbf2e9;
-      color: #94613c;
+      border-color: #e9d0b8;
+      background: #fbf3eb;
+      color: #986a43;
     }
 
     .status-label.done {
-      border-color: #c8d4a5;
+      border-color: #ccd8ad;
       background: #f1f5e9;
-      color: #5c7435;
+      color: #5b713a;
     }
 
     .game-item {
       margin: 15px 0 0;
       text-align: center;
-      font-size: 19px;
+      font-size: 20px;
       letter-spacing: -.45px;
     }
 
@@ -424,11 +429,11 @@
 
     .final-banner {
       margin: 10px 0 2px;
-      padding: 10px;
-      border: 1px solid #c4d395;
-      border-radius: 8px;
-      background: #f0f4e5;
-      color: #536c2c;
+      padding: 11px;
+      border: 1px solid #c7d79e;
+      border-radius: 9px;
+      background: #f1f5e7;
+      color: #536b30;
       font-size: 12px;
       font-weight: 900;
       text-align: center;
@@ -436,14 +441,14 @@
 
     .stage {
       position: relative;
-      height: 258px;
-      margin-top: 8px;
+      height: 275px;
+      margin-top: 9px;
       overflow: hidden;
       border: 1px solid #e4e3db;
-      border-radius: 10px;
+      border-radius: 11px;
       background:
-        linear-gradient(rgba(60,66,54,.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(60,66,54,.045) 1px, transparent 1px),
+        linear-gradient(rgba(60,66,54,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(60,66,54,.04) 1px, transparent 1px),
         #f1f0e9;
       background-size: 25px 25px;
     }
@@ -453,11 +458,11 @@
       z-index: 3;
       bottom: 18px;
       left: 38%;
-      width: 106px;
-      height: 112px;
+      width: 108px;
+      height: 116px;
       display: grid;
       place-items: center;
-      font-size: 78px;
+      font-size: 79px;
       transform: translateX(-50%);
       transform-origin: bottom center;
       filter: drop-shadow(0 8px 6px rgba(41,41,33,.16));
@@ -468,7 +473,7 @@
       position: absolute;
       bottom: 9px;
       left: 38%;
-      width: min(58%, 265px);
+      width: min(58%, 270px);
       height: 14px;
       border: 1px solid #82847b;
       border-radius: 50%;
@@ -490,7 +495,7 @@
     }
 
     .weight-plate {
-      width: 110px;
+      width: 112px;
       height: 16px;
       flex: 0 0 auto;
       display: grid;
@@ -506,7 +511,7 @@
       white-space: nowrap;
     }
 
-    .weight-plate:nth-child(even) { width: 124px; }
+    .weight-plate:nth-child(even) { width: 126px; }
 
     .drop-target {
       position: absolute;
@@ -541,15 +546,15 @@
       position: absolute;
       z-index: 7;
       right: 1.5%;
-      bottom: 24px;
-      width: 111px;
+      bottom: 23px;
+      width: 116px;
       display: grid;
       gap: 6px;
-      padding: 7px;
-      border: 1px solid #d4d3ca;
-      border-radius: 9px;
-      background: rgba(251,250,245,.94);
-      box-shadow: 0 4px 12px rgba(40,40,30,.08);
+      padding: 8px;
+      border: 1px solid #d7d6cd;
+      border-radius: 10px;
+      background: rgba(255,254,250,.95);
+      box-shadow: 0 5px 13px rgba(40,40,30,.09);
     }
 
     .rack-label {
@@ -563,17 +568,17 @@
 
     .select-input {
       width: 100%;
-      height: 31px;
-      padding: 0 6px;
+      height: 33px;
+      padding: 0 7px;
       border: 1px solid var(--line);
       border-radius: 7px;
       background: #fffefa;
       color: var(--ink);
-      font-size: 9px;
+      font-size: 10px;
     }
 
     .drag-plate {
-      min-height: 51px;
+      min-height: 52px;
       display: grid;
       place-items: center;
       align-content: center;
@@ -588,7 +593,7 @@
     }
 
     .drag-plate:active { cursor: grabbing; }
-    .drag-plate strong { font-size: 13px; }
+    .drag-plate strong { font-size: 14px; }
     .drag-plate small { color: #e3e5df; font-size: 7px; font-weight: 850; }
 
     .game-bottom {
@@ -603,7 +608,7 @@
 
     .load-value {
       color: #536c2c;
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 950;
     }
 
@@ -621,9 +626,9 @@
 
     .mechanics-note {
       margin-top: 10px;
-      padding: 9px 10px;
+      padding: 10px 11px;
       border: 1px solid #e4e3db;
-      border-radius: 8px;
+      border-radius: 9px;
       background: #f5f4ed;
       color: #71746c;
       font-size: 9px;
@@ -633,24 +638,24 @@
     .mechanics-note strong { color: var(--ink); }
 
     .side-column { display: grid; gap: 12px; }
-    .side-card { padding: 14px; }
+    .side-card { padding: 15px; }
 
     .side-card h2 {
       margin: 0 0 10px;
       font-size: 13px;
     }
 
-    .players-list, .score-list, .action-area { display: grid; gap: 6px; }
+    .players-list, .score-list, .action-area { display: grid; gap: 7px; }
 
     .player-row, .score-row {
-      min-height: 35px;
+      min-height: 36px;
       display: grid;
       grid-template-columns: 24px 1fr auto;
       align-items: center;
       gap: 7px;
       padding: 5px 7px;
       border: 1px solid #e7e6de;
-      border-radius: 7px;
+      border-radius: 8px;
       background: #fffefa;
     }
 
@@ -693,35 +698,35 @@
     }
 
     .waiting-message {
-      padding: 9px;
+      padding: 10px;
       border: 1px dashed #d9d8cf;
       border-radius: 8px;
       color: var(--muted);
       font-size: 9px;
-      line-height: 1.45;
+      line-height: 1.5;
       text-align: center;
     }
 
     .round-form { display: grid; gap: 7px; }
     .round-form .field-label { margin-top: 2px; }
-    .round-form .text-input { height: 38px; }
-    .round-form .primary-button { min-height: 39px; }
+    .round-form .text-input { height: 39px; }
+    .round-form .primary-button { min-height: 40px; }
 
     .result-box {
-      padding: 10px;
+      padding: 11px;
       border: 1px solid #d9e1c5;
-      border-radius: 8px;
+      border-radius: 9px;
       background: #f2f5e9;
       font-size: 10px;
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
     .result-box strong { color: #587332; }
 
     .drag-help {
-      padding: 9px;
+      padding: 10px;
       border: 1px solid #d9e1c5;
-      border-radius: 8px;
+      border-radius: 9px;
       background: #f2f5e9;
       color: #6f7664;
       font-size: 9px;
@@ -816,7 +821,7 @@
       .mode-buttons { grid-template-columns: 1fr; }
       .picker-top { align-items: stretch; flex-direction: column; }
       .picker-tools { width: 100%; }
-      .search-input { width: 100%; }
+      .search-input { flex: 1; width: auto; }
       .item-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 390px; }
       .picker-bottom { align-items: stretch; flex-direction: column; }
       .picker-bottom-actions { justify-content: flex-end; }
@@ -847,6 +852,7 @@
       <span class="brand-mark">N</span>
       <span>ne kadar taşır?</span>
     </a>
+
     <div class="header-actions">
       <button class="header-button" id="streamButton" type="button">Yayın görünümü</button>
       <button class="header-button accent hidden" id="homeButton" type="button">Ana menü</button>
@@ -855,14 +861,14 @@
 
   <main class="page">
     <section class="hero" id="hero">
-      <div class="eyebrow">Küçük bir dayanım tahmin oyunu</div>
-      <h1>Ne kadar <span style="text-decoration:underline;text-decoration-color:#9fbe5a;text-decoration-thickness:5px;text-underline-offset:5px">taşır?</span></h1>
-      <p>Tek başına istediğin eşyayı seç veya arkadaşlarınla beş turluk oda kur.</p>
+      <div class="eyebrow">Bir tahmin oyunu</div>
+      <h1>Ne kadar <span style="text-decoration:underline;text-decoration-color:#a9c766;text-decoration-thickness:5px;text-underline-offset:5px">taşır?</span></h1>
+      <p>Tek başına bir eşya seç ya da arkadaşlarını çağır.<br>Sonra tahmin et, plakaları sürükle ve sonucu gör.</p>
     </section>
 
     <section class="panel home-panel" id="homePanel">
-      <h2>Nasıl oynamak istersin?</h2>
-      <p>Adını yaz, sonra tek kişilik oyunu veya arkadaş odasını seç.</p>
+      <h2>Oyuna nasıl başlayalım?</h2>
+      <p>Adını yazıp tek başına oynayabilir veya arkadaşlarınla bir oda kurabilirsin.</p>
 
       <label class="field-label" for="nameInput">Oyuncu adı</label>
       <input class="text-input" id="nameInput" maxlength="20" placeholder="Örn. Demir">
@@ -877,12 +883,8 @@
       </button>
 
       <div class="home-note">
-        Tek kişilikte 150 eşya arasından seçim yaparsın. Deneme bitince rastgele eşya seçebilir
-        veya listeye dönüp başka bir eşya seçebilirsin. Arkadaş odasında eşyalar rastgele gelir.
-      </div>
-
-      <div class="setup-note" id="setupNote">
-        Tek kişilik mod Firebase olmadan çalışır. Arkadaş odası için çevrimiçi veritabanı ayarı gerekir.
+        Tek kişilik modda 150 eşya arasından seçebilirsin. Deneme sonunda rastgele bir eşya
+        seçebilir veya listeye dönüp başka bir eşya deneyebilirsin.
       </div>
     </section>
 
@@ -890,7 +892,7 @@
       <div class="picker-top">
         <div>
           <h2>Bir eşya seç</h2>
-          <p>Adını aratabilir veya listeden seçebilirsin.</p>
+          <p>İstersen arama alanına eşyanın adını yaz.</p>
         </div>
         <div class="picker-tools">
           <input class="search-input" id="itemSearch" type="search" placeholder="Eşya ara..." aria-label="Eşya ara">
@@ -901,7 +903,9 @@
       <div class="item-grid" id="itemGrid"></div>
 
       <div class="picker-bottom">
-        <div class="selection-label">Seçilen eşya: <strong id="selectedItemName">Henüz seçilmedi</strong></div>
+        <div class="selection-label">
+          Seçilen eşya: <strong id="selectedItemName">Henüz seçilmedi</strong>
+        </div>
         <div class="picker-bottom-actions">
           <button class="plain-button" id="backHomeButton" type="button">Geri</button>
           <button class="primary-button" id="startSelectedButton" type="button" disabled>Bu eşyayla başla</button>
@@ -943,14 +947,17 @@
               <div class="rack-label">Ağırlık plakası</div>
               <select class="select-input" id="weightSelect" aria-label="Ağırlık seç"></select>
               <button class="drag-plate" id="dragPlate" type="button" disabled>
-                <strong id="dragPlateAmount">5 kg</strong>
+                <strong id="dragPlateAmount">10 kg</strong>
                 <small>TUT VE SÜRÜKLE</small>
               </button>
             </div>
           </div>
 
           <div class="game-bottom">
-            <div><span class="load-value" id="loadValue">0</span><span class="load-label">kg toplam yük</span></div>
+            <div>
+              <span class="load-value" id="loadValue">0</span>
+              <span class="load-label">kg toplam yük</span>
+            </div>
             <div class="round-message" id="roundMessage"></div>
           </div>
 
@@ -973,7 +980,7 @@
     </section>
 
     <p class="footer-note">
-      Gösterilen kırılma eşikleri gerçek ölçüm değildir; yalnızca prototip oyunu için kurgulanmıştır.
+      Eşya ikonları temsili simgelerdir. Kırılma değerleri gerçek test sonucu değil, oyun için kurgusal eşiklerdir.
       Gerçek nesneleri ağırlık altında denemeyin.
     </p>
   </main>
@@ -986,8 +993,8 @@
 
   <script>
     /*
-      Tek kişilik mod Firebase olmadan çalışır.
-      Arkadaş odası için Firebase Console'dan aldığın ayarları buraya ekle.
+      Tek kişilik oyun Firebase ayarı olmadan çalışır.
+      Arkadaş odaları için Firebase ayarlarını buraya ekle.
     */
     const firebaseConfig = {
       apiKey: "BURAYA_API_KEY",
@@ -997,18 +1004,11 @@
       appId: "BURAYA_APP_ID"
     };
 
-    /*
-      İstatistik için Google Analytics 4 kullanacaksan Measurement ID'ni yaz.
-      Örnek biçim: G-ABC1234567
-      Boş bırakırsan Analytics çalışmaz.
-    */
-    const GA_MEASUREMENT_ID = "";
-
     const TOTAL_ROUNDS = 5;
 
     /*
-      Her eşya: ad | kategori | uygun emoji | kurgusal oyun eşiği
-      Gruplar 15 x 10 = 150 eşya.
+      Format: ad|kategori|emoji|oyun için kurgusal dayanım eşiği
+      15 grup x 10 eşya = 150 eşya.
     */
     const itemGroups = [
       `Su bardağı|Cam eşyalar|🥛|18
@@ -1041,8 +1041,8 @@ Gazbeton blok|Yapı malzemeleri|🧱|210
 Alçı blok|Yapı malzemeleri|◻️|95
 Tebeşir bloğu|Yapı malzemeleri|⬜|15
 Alçıpan parçası|Yapı malzemeleri|◻️|58
-Çimento karo|Yapı malzemeleri|◻️|180
-Taş levha|Yapı malzemeleri|🪨|350`,
+Seramik karo|Yapı malzemeleri|◻️|180
+Kil çatı kiremidi|Yapı malzemeleri|🧱|135`,
 
       `Tavuk yumurtası|Yiyecekler|🥚|3
 Domates|Yiyecekler|🍅|10
@@ -1074,7 +1074,7 @@ Deterjan şişesi|Ambalajlı eşyalar|🧴|42
 Şampuan şişesi|Ambalajlı eşyalar|🧴|24
 Plastik bidon|Ambalajlı eşyalar|🪣|110
 Plastik saklama kabı|Ambalajlı eşyalar|🥡|33
-Plastik öğle yemeği kutusu|Ambalajlı eşyalar|🍱|27
+Plastik yemek kutusu|Ambalajlı eşyalar|🍱|27
 Köpük ambalaj bloğu|Ambalajlı eşyalar|⬜|20`,
 
       `Akıllı telefon|Elektronik eşyalar|📱|35
@@ -1130,9 +1130,9 @@ Sigorta kutusu kapağı|Otomotiv parçaları|🔲|24
 Plastik trim klipsi|Otomotiv parçaları|📎|8
 Fren balatası numunesi|Otomotiv parçaları|◼️|240
 Otomobil jant kapağı|Otomotiv parçaları|🛞|75
-Kırık olmayan buji porseleni|Otomotiv parçaları|🔩|38`,
+Buji porseleni|Otomotiv parçaları|🔩|38`,
 
-      `Ahşap cetvel|Kırtasiye|📏|12
+      `Ahşap cetvel|Ahşap eşyalar|📏|12
 Kurşun kalem|Kırtasiye|✏️|6
 Ahşap dübel|Ahşap eşyalar|🪵|32
 Dondurma çubuğu|Ahşap eşyalar|🪵|7
@@ -1143,16 +1143,16 @@ Ahşap mandal|Ahşap eşyalar|🧷|12
 Ahşap blok|Ahşap eşyalar|🪵|360
 Kontrplak numunesi|Ahşap eşyalar|🪵|230`,
 
-      `Ciltli kitap|Kâğıt ve kırtasiye|📕|45
-Kalın defter|Kâğıt ve kırtasiye|📓|30
+      `Ciltli kitap|Kâğıt eşyalar|📕|45
+Kalın defter|Kâğıt eşyalar|📓|30
+Kâğıt destesi|Kâğıt eşyalar|📄|28
 Kalem kutusu|Kırtasiye|🖊️|28
 Plastik dosya|Kırtasiye|📁|18
 Halka klasör|Kırtasiye|📚|52
 Zımba makinesi|Kırtasiye|📎|55
 Masa düzenleyici|Kırtasiye|🗃️|40
 Cam kâğıt ağırlığı|Kırtasiye|🔮|34
-Plastik dosya kutusu|Kırtasiye|🗂️|48
-Ahşap kalemlik|Kırtasiye|🖉|38`,
+Plastik dosya kutusu|Kırtasiye|🗂️|48`,
 
       `Plastik oyuncak araba|Oyuncaklar|🚗|20
 Yapı bloğu|Oyuncaklar|🧱|30
@@ -1174,21 +1174,21 @@ Deodorant kutusu|Banyo eşyaları|🧴|30
 Plastik tarak|Banyo eşyaları|🪮|20
 Banyo süngeri|Banyo eşyaları|🧽|15
 Küçük seramik fayans|Banyo eşyaları|◻️|80
-Plastik diş fırçası kabı|Banyo eşyaları|🪥|14`
+Diş fırçası kabı|Banyo eşyaları|🪥|14`
     ];
 
-    const items = itemGroups
-      .flatMap(group => group.split("\n"))
-      .map(line => {
+    const items = itemGroups.flatMap(group =>
+      group.split("\n").map(line => {
         const [name, category, icon, limit] = line.split("|");
         return {
           name: name.trim(),
           category: category.trim(),
           icon: icon.trim(),
           limit: Number(limit),
-          note: `${category.trim()} eşyalarında malzeme, şekil, destek noktaları ve yükün temas alanı sonucu değiştirebilir. Bu eşik yalnızca oyun içindir.`
+          note: `${category.trim()} eşyalarında malzeme, biçim, destek noktaları ve yükün temas alanı sonucu değiştirebilir. Bu değer yalnızca oyun içindir.`
         };
-      });
+      })
+    );
 
     const $ = id => document.getElementById(id);
 
@@ -1211,9 +1211,7 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|14`
     let toastTimer = null;
 
     function formatNumber(value) {
-      return Number(value || 0).toLocaleString("tr-TR", {
-        maximumFractionDigits: 1
-      });
+      return Number(value || 0).toLocaleString("tr-TR", { maximumFractionDigits: 1 });
     }
 
     function showToast(message) {
@@ -1325,11 +1323,11 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|14`
         .sort((a, b) => b.points - a.points || b.rounds - a.rounds)
         .slice(0, 5);
 
-      $("scoresHeading").textContent = "Bugün · bu tarayıcı";
+      $("scoresHeading").textContent = "Bugünün sıralaması";
 
       if (!scores.length) {
         $("scoreList").innerHTML =
-          `<div class="waiting-message">İlk puanını alınca burada görüneceksin.</div>`;
+          `<div class="waiting-message">İlk puanını alınca sıralamada görüneceksin.</div>`;
         return;
       }
 
@@ -1416,7 +1414,7 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|14`
 
       $("modeTitle").textContent = `Tek kişilik oyun · ${soloPlayerName}`;
       $("modeSubtitle").textContent =
-        "Tahminini yap, plakaları sürükle ve mümkün olduğunca çok puan kazan.";
+        "Tahmin et, plakaları sürükle ve mümkün olduğunca çok puan kazan.";
       $("copyLinkButton").classList.add("hidden");
       $("chooseAnotherButton").classList.remove("hidden");
       $("playersHeading").textContent = "Bu deneme ve toplam";
@@ -1559,7 +1557,7 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|14`
           event.preventDefault();
 
           const guess = Number($("soloGuessInput").value);
-          if (!Number.isFinite(guess) || guess < .5 || guess > 5000) {
+          if (!Number.isFinite(guess) || guess < 0.5 || guess > 5000) {
             showToast("0,5 ile 5000 kg arasında tahmin gir.");
             return;
           }
@@ -1714,7 +1712,7 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|14`
         $("gameCategory").textContent = "Oyun başlayınca eşya rastgele seçilir.";
         $("objectArt").textContent = "🎁";
         $("mechanicsNote").innerHTML =
-          "<strong>Bilgi:</strong> Oda oyununda her turda farklı bir eşya rastgele seçilir.";
+          "<strong>Bilgi:</strong> Arkadaş odasında her tur farklı bir eşya seçilir.";
       }
 
       $("loadValue").textContent = formatNumber(game.load || 0);
@@ -1787,7 +1785,7 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|14`
 
       if (lobby) {
         action.innerHTML = host
-          ? `<div class="waiting-message">Arkadaşların katılınca 5 turluk oyunu başlat.</div>
+          ? `<div class="waiting-message">Arkadaşların katılınca beş turluk oyunu başlat.</div>
              <button class="primary-button" id="startRoomButton" type="button">Oyunu başlat</button>`
           : `<div class="waiting-message">Oda sahibinin oyunu başlatması bekleniyor.</div>`;
 
@@ -1861,6 +1859,10 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|14`
 
         const credential = await auth.signInAnonymously();
         currentUser = credential.user;
+
+        if (getRoomCodeFromUrl()) {
+          showToast("Davet linki bulundu. Adını yazıp odaya katıl.");
+        }
       } catch (error) {
         console.error("Firebase bağlantısı kurulamadı:", error);
       }
@@ -1868,11 +1870,12 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|14`
 
     async function createRoom() {
       if (!firebaseReady()) {
-        showToast("Arkadaş odası henüz ayarlanmamış. Tek kişilik oyun kullanılabilir.");
+        showToast("Arkadaş odası şu anda kullanılamıyor.");
         return;
       }
 
       const name = cleanName($("nameInput").value);
+
       if (!name) {
         showToast("Önce oyuncu adını yaz.");
         $("nameInput").focus();
@@ -1915,17 +1918,18 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|14`
         connectToRoom(code);
       } catch (error) {
         console.error(error);
-        showToast("Oda oluşturulamadı. Firebase ayarlarını kontrol et.");
+        showToast("Oda oluşturulamadı.");
       }
     }
 
     async function joinRoom() {
       if (!firebaseReady()) {
-        showToast("Arkadaş odası henüz ayarlanmamış. Tek kişilik oyun kullanılabilir.");
+        showToast("Arkadaş odası şu anda kullanılamıyor.");
         return;
       }
 
       const name = cleanName($("nameInput").value);
+
       if (!name) {
         showToast("Önce oyuncu adını yaz.");
         $("nameInput").focus();
@@ -1985,6 +1989,7 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|14`
       setVisibleView("game");
 
       roomRef.off();
+
       roomRef.on("value", snapshot => {
         roomData = snapshot.val();
 
@@ -2241,21 +2246,6 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|14`
       $("chooseAnotherButton").classList.add("hidden");
     }
 
-    function installAnalytics() {
-      if (!/^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID)) return;
-
-      const script = document.createElement("script");
-      script.async = true;
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
-      document.head.appendChild(script);
-
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { window.dataLayer.push(arguments); }
-      window.gtag = gtag;
-      gtag("js", new Date());
-      gtag("config", GA_MEASUREMENT_ID);
-    }
-
     $("soloButton").addEventListener("click", openSoloPicker);
     $("createRoomButton").addEventListener("click", createRoom);
     $("joinRoomButton").addEventListener("click", joinRoom);
@@ -2306,8 +2296,9 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|14`
       $("weightSelect").appendChild(option);
     }
 
-    $("weightSelect").value = "5";
-    $("dragPlateAmount").textContent = "5 kg";
+    // Ağırlık seçiminin başlangıç değeri 10 kg.
+    $("weightSelect").value = "10";
+    $("dragPlateAmount").textContent = "10 kg";
 
     async function initializeFirebase() {
       if (!isFirebaseConfigured()) return;
@@ -2328,7 +2319,6 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|14`
       }
     }
 
-    installAnalytics();
     initializeFirebase();
   </script>
 </body>
