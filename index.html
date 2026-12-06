@@ -601,7 +601,7 @@
 
     /* ADMİN PANELİ */
     .admin-panel {
-      max-width: 1150px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 24px;
     }
@@ -634,9 +634,9 @@
       color: var(--green);
     }
 
-    .admin-grid {
+    .admin-grid-3 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
     }
 
@@ -649,7 +649,7 @@
 
     .admin-card h3 {
       margin: 0 0 12px;
-      font-size: 15.5px;
+      font-size: 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -657,7 +657,7 @@
     }
 
     .admin-list {
-      max-height: 360px;
+      max-height: 380px;
       overflow-y: auto;
       display: grid;
       gap: 8px;
@@ -681,8 +681,10 @@
     }
 
     .admin-row-info span {
+      display: block;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11.5px;
+      margin-top: 2px;
     }
 
     .danger-button {
@@ -1770,12 +1772,16 @@
 
     body.stream-mode .hero { display: none; }
 
+    @media (max-width: 1080px) {
+      .admin-grid-3 { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 1020px) {
       .hub-grid, .geo-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 880px) {
-      .game-layout, .admin-grid { grid-template-columns: 1fr; }
+      .game-layout { grid-template-columns: 1fr; }
       .side-column { grid-template-columns: 1fr 1fr; }
       .item-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2054,7 +2060,7 @@
       <div class="picker-top">
         <div>
           <h2>At Bakalım · Yönetim Paneli</h2>
-          <p>Canlı odaları, eşya kırılma eşiklerini ve oturum istatistiklerini buradan yönetebilirsin.</p>
+          <p>Giren oyuncuları isimleriyle, bugünkü puanlarını, canlı odaları ve eşya eşiklerini buradan görebilirsin.</p>
         </div>
         <div class="picker-tools">
           <button class="small-button" id="refreshAdminButton" type="button">Verileri yenile</button>
@@ -2076,12 +2082,22 @@
           <strong id="statRoomPlayers">0</strong>
         </div>
         <div class="stat-box">
-          <small>Bugün Aktif Oyuncu</small>
+          <small>Bugün Giren Oyuncu</small>
           <strong id="statSoloRounds">0</strong>
         </div>
       </div>
 
-      <div class="admin-grid">
+      <div class="admin-grid-3">
+        <div class="admin-card">
+          <h3>
+            <span>Giren Oyuncular &amp; Puanlar</span>
+            <span class="count-label" id="adminPlayersCount">0 kişi</span>
+          </h3>
+          <div class="admin-list" id="adminPlayersList">
+            <div class="waiting-message">Oyuncular yükleniyor...</div>
+          </div>
+        </div>
+
         <div class="admin-card">
           <h3>
             <span>Canlı Arkadaş Odaları</span>
@@ -2094,8 +2110,8 @@
 
         <div class="admin-card">
           <h3>
-            <span>Eşya Kırılma Eşikleri (100 Eşya)</span>
-            <input class="search-input" id="adminItemSearch" type="search" placeholder="Eşya ara..." style="width:165px;height:34px;font-size:12.5px">
+            <span>Eşya Eşiği (100 Eşya)</span>
+            <input class="search-input" id="adminItemSearch" type="search" placeholder="Eşya ara..." style="width:140px;height:34px;font-size:12.5px">
           </h3>
           <div class="admin-list" id="adminItemsList"></div>
         </div>
@@ -2451,7 +2467,6 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         };
       });
 
-    // [Ad, Kod, Enlem, Boylam, Zorluk: "easy" | "medium" | "hard"]
     const countries = [
       ["Türkiye", "tr", 39.9, 32.8, "easy"],
       ["Almanya", "de", 52.5, 13.4, "easy"],
@@ -2570,6 +2585,9 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
     let logoClicks = 0;
     let logoClickTimer = null;
 
+    let latestRemoteBoardRows = null;
+    let latestPresenceMap = {};
+
     let globeScene = null;
     let globeCamera = null;
     let globeRenderer = null;
@@ -2586,6 +2604,18 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       return Number(value || 0).toLocaleString("tr-TR", {
         maximumFractionDigits: 1
       });
+    }
+
+    function formatClockTime(ts) {
+      if (!ts) return "";
+      try {
+        return new Date(Number(ts)).toLocaleTimeString("tr-TR", {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      } catch {
+        return "";
+      }
     }
 
     function showToast(message) {
@@ -2750,56 +2780,139 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       } catch {}
     }
 
+    async function touchPlayerPresence(customName, customMode) {
+      const clean = cleanName(customName || $("nameInput").value || playerName);
+      playerName = clean;
+      if (!firebaseReady()) return;
+
+      const activeMode = customMode || mode || "home";
+      try {
+        await db.ref(`presence/${getDayString()}/${currentUser.uid}`).set({
+          uid: currentUser.uid,
+          name: clean,
+          mode: activeMode,
+          roomId: roomId || "",
+          lastSeen: Date.now()
+        });
+      } catch {}
+    }
+
+    function mergeBoardRows(remoteRows, localRows) {
+      const map = new Map();
+
+      (remoteRows || []).forEach(row => {
+        if (!row || !row.name) return;
+        const key = String(row.name).trim().toLocaleLowerCase("tr-TR");
+        map.set(key, {
+          name: String(row.name).trim(),
+          score: Number(row.score || 0),
+          updatedAt: Number(row.updatedAt || 0),
+          lastMode: row.lastMode || ""
+        });
+      });
+
+      (localRows || []).forEach(row => {
+        if (!row || !row.name) return;
+        const key = String(row.name).trim().toLocaleLowerCase("tr-TR");
+        const existing = map.get(key);
+        const localScore = Number(row.score || 0);
+        if (!existing) {
+          map.set(key, {
+            name: String(row.name).trim(),
+            score: localScore,
+            updatedAt: Number(row.updatedAt || 0),
+            lastMode: row.lastMode || ""
+          });
+        } else if (localScore > existing.score) {
+          existing.score = localScore;
+          if (row.updatedAt && row.updatedAt > existing.updatedAt) {
+            existing.updatedAt = Number(row.updatedAt);
+          }
+        }
+      });
+
+      return Array.from(map.values()).sort((a, b) => b.score - a.score);
+    }
+
     async function recordDailyPoints(name, addedPoints) {
       const clean = cleanName(name);
       const pts = Math.max(0, Math.round(Number(addedPoints) || 0));
       if (pts <= 0) return;
 
       const norm = clean.toLocaleLowerCase("tr-TR");
+      const nowTs = Date.now();
       const localList = readLocalDailyBoard();
       let found = localList.find(x => x.norm === norm);
       if (!found) {
-        found = { name: clean, norm, score: 0 };
+        found = { name: clean, norm, score: 0, updatedAt: nowTs, lastMode: mode };
         localList.push(found);
       }
       found.score += pts;
+      found.updatedAt = nowTs;
+      found.lastMode = mode;
       writeLocalDailyBoard(localList);
 
       if (firebaseReady()) {
         try {
-          const ref = db.ref(`dailyLeaderboard/${getDayString()}/${encodeURIComponent(norm)}`);
-          await ref.transaction(curr => ({
+          const safeKey = encodeURIComponent(norm);
+          const ref = db.ref(`dailyLeaderboard/${getDayString()}/${safeKey}`);
+          const txResult = await ref.transaction(curr => ({
             name: clean,
-            score: (curr?.score || 0) + pts,
-            updatedAt: Date.now()
+            score: (Number(curr?.score) || 0) + pts,
+            lastMode: mode,
+            updatedAt: nowTs
           }));
+          if (txResult?.committed && txResult.snapshot?.val()) {
+            const updatedVal = txResult.snapshot.val();
+            const currentRemote = Array.isArray(latestRemoteBoardRows) ? [...latestRemoteBoardRows] : [];
+            const idx = currentRemote.findIndex(
+              r => String(r.name || "").trim().toLocaleLowerCase("tr-TR") === norm
+            );
+            const itemObj = {
+              name: updatedVal.name || clean,
+              score: Number(updatedVal.score || 0),
+              updatedAt: Number(updatedVal.updatedAt || nowTs),
+              lastMode: updatedVal.lastMode || mode
+            };
+            if (idx >= 0) currentRemote[idx] = itemObj;
+            else currentRemote.push(itemObj);
+            latestRemoteBoardRows = currentRemote;
+          }
         } catch (err) {
           console.error(err);
         }
       }
 
+      await touchPlayerPresence(clean, mode);
       refreshDailyLeaderboardUI();
     }
 
     async function refreshDailyLeaderboardUI() {
-      let rows = readLocalDailyBoard().map(x => ({ name: x.name, score: x.score || 0 }));
+      const localRows = readLocalDailyBoard().map(x => ({
+        name: x.name,
+        score: Number(x.score || 0),
+        updatedAt: Number(x.updatedAt || 0),
+        lastMode: x.lastMode || ""
+      }));
 
-      if (firebaseReady()) {
+      if (firebaseReady() && latestRemoteBoardRows === null) {
         try {
           const snap = await db.ref(`dailyLeaderboard/${getDayString()}`).once("value");
           const val = snap.val();
           if (val && typeof val === "object") {
-            rows = Object.values(val).map(x => ({
+            latestRemoteBoardRows = Object.values(val).map(x => ({
               name: x.name || "Oyuncu",
-              score: Number(x.score || 0)
+              score: Number(x.score || 0),
+              updatedAt: Number(x.updatedAt || 0),
+              lastMode: x.lastMode || ""
             }));
+          } else {
+            latestRemoteBoardRows = [];
           }
         } catch {}
       }
 
-      const sorted = rows
-        .sort((a, b) => b.score - a.score)
-        .slice(0, 10);
+      const sorted = mergeBoardRows(latestRemoteBoardRows, localRows).slice(0, 12);
 
       const html = sorted.length
         ? sorted.map((p, idx) => `
@@ -2896,6 +3009,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       playerName = name;
       soloPlayerName = name;
       mode = "odd";
+      touchPlayerPresence(name, "odd");
 
       const firstLevel = generateOddLevel(4);
       oddGame = {
@@ -3152,6 +3266,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       playerName = name;
       soloPlayerName = name;
       mode = "slots";
+      touchPlayerPresence(name, "slots");
 
       slotsGame = createSlotsRound(poolMax);
 
@@ -3708,6 +3823,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       playerName = name;
       soloPlayerName = name;
       mode = "geo-solo";
+      touchPlayerPresence(name, "geo-solo");
 
       const questions = buildGeoQuestions(GEO_TOTAL_QUESTIONS, selectedGeoDifficulty);
       geoSoloGame = {
@@ -3996,6 +4112,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       const name = cleanName($("nameInput").value);
       $("nameInput").value = name;
       playerName = name;
+      touchPlayerPresence(name, "geo-room");
 
       try {
         let code = randomRoomCode();
@@ -4037,6 +4154,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
     function connectToGeoRoom(code) {
       mode = "geo-room";
       roomId = code;
+      touchPlayerPresence(playerName, "geo-room");
       roomRef = db.ref("rooms/" + code);
 
       const url = new URL(location.href);
@@ -4383,6 +4501,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       soloSessionPoints = 0;
       soloSessionRounds = 0;
       selectedSoloItem = null;
+      touchPlayerPresence(name, "picker");
 
       $("selectedItemName").textContent = "Henüz seçilmedi";
       $("startSelectedButton").disabled = true;
@@ -4396,6 +4515,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       if (!selectedSoloItem) return;
 
       mode = "solo";
+      touchPlayerPresence(soloPlayerName, "solo");
       soloGame = {
         item: selectedSoloItem,
         load: 0,
@@ -5010,6 +5130,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       const name = cleanName($("nameInput").value);
       $("nameInput").value = name;
       playerName = name;
+      touchPlayerPresence(name, "room");
 
       try {
         let code = randomRoomCode();
@@ -5084,6 +5205,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         }
 
         playerName = name;
+        touchPlayerPresence(name, room.roomType === "geo" ? "geo-room" : "room");
 
         await db.ref(`rooms/${code}/players/${currentUser.uid}`).transaction(existing => ({
           ...(existing || {}),
@@ -5108,6 +5230,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       roomId = code;
       lastRoomBrokenState = false;
       roomRef = db.ref("rooms/" + code);
+      touchPlayerPresence(playerName, "room");
 
       const url = new URL(location.href);
       url.searchParams.set("room", code);
@@ -5377,6 +5500,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       geoSoloGame = null;
       oddGame = null;
       mode = "home";
+      touchPlayerPresence(playerName, "home");
 
       const url = new URL(location.href);
       url.searchParams.delete("room");
@@ -5429,42 +5553,107 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
     }
 
     async function loadAdminData() {
-      const dailyList = readLocalDailyBoard();
-      $("statSoloRounds").textContent = String(dailyList.length);
+      const localRows = readLocalDailyBoard().map(x => ({
+        name: x.name,
+        score: Number(x.score || 0),
+        updatedAt: Number(x.updatedAt || 0),
+        lastMode: x.lastMode || ""
+      }));
+
       $("statTotalItems").textContent = String(items.length);
       renderAdminItems();
 
-      if (!firebaseReady()) {
-        $("adminRoomsList").innerHTML = `<div class="waiting-message">Firebase bağlantısı henüz hazır değil.</div>`;
-        return;
+      let roomsObj = {};
+      if (firebaseReady()) {
+        try {
+          const [boardSnap, presSnap, roomsSnap] = await Promise.all([
+            db.ref(`dailyLeaderboard/${getDayString()}`).once("value"),
+            db.ref(`presence/${getDayString()}`).once("value"),
+            db.ref("rooms").once("value")
+          ]);
+
+          const boardVal = boardSnap.val();
+          if (boardVal && typeof boardVal === "object") {
+            latestRemoteBoardRows = Object.values(boardVal).map(x => ({
+              name: x.name || "Oyuncu",
+              score: Number(x.score || 0),
+              updatedAt: Number(x.updatedAt || 0),
+              lastMode: x.lastMode || ""
+            }));
+          }
+
+          latestPresenceMap = presSnap.val() || {};
+          roomsObj = roomsSnap.val() || {};
+        } catch (err) {
+          console.error(err);
+        }
       }
 
-      try {
-        const snap = await db.ref("rooms").once("value");
-        const roomsObj = snap.val() || {};
-        const entries = Object.entries(roomsObj);
+      const mergedPlayers = mergeBoardRows(latestRemoteBoardRows, localRows);
+      const presenceEntries = Object.values(latestPresenceMap || {});
 
-        let totalPlayers = 0;
-        entries.forEach(([, r]) => {
-          totalPlayers += Object.keys(r.players || {}).length;
-        });
-
-        $("statActiveRooms").textContent = String(entries.length);
-        $("statRoomPlayers").textContent = String(totalPlayers);
-
-        if (!entries.length) {
-          $("adminRoomsList").innerHTML = `<div class="waiting-message">Şu an veritabanında kayıtlı oda yok.</div>`;
-          return;
+      presenceEntries.forEach(p => {
+        if (!p || !p.name) return;
+        const key = String(p.name).trim().toLocaleLowerCase("tr-TR");
+        const existing = mergedPlayers.find(m => m.name.trim().toLocaleLowerCase("tr-TR") === key);
+        if (existing) {
+          if (!existing.updatedAt || (p.lastSeen && p.lastSeen > existing.updatedAt)) {
+            existing.updatedAt = p.lastSeen;
+          }
+          if (p.mode) existing.lastMode = p.mode;
+        } else {
+          mergedPlayers.push({
+            name: String(p.name).trim(),
+            score: 0,
+            updatedAt: Number(p.lastSeen || 0),
+            lastMode: p.mode || "home"
+          });
         }
+      });
 
+      mergedPlayers.sort((a, b) => (b.score - a.score) || ((b.updatedAt || 0) - (a.updatedAt || 0)));
+
+      $("statSoloRounds").textContent = String(mergedPlayers.length);
+      $("adminPlayersCount").textContent = `${mergedPlayers.length} kişi`;
+
+      $("adminPlayersList").innerHTML = mergedPlayers.length
+        ? mergedPlayers.map((p, idx) => {
+          const timeStr = formatClockTime(p.updatedAt);
+          const metaParts = [];
+          if (p.lastMode) metaParts.push(`Mod: ${p.lastMode}`);
+          if (timeStr) metaParts.push(`Saat: ${timeStr}`);
+          return `
+            <div class="admin-row">
+              <div class="admin-row-info">
+                <strong>#${idx + 1} ${escapeHTML(p.name)}</strong>
+                <span>${escapeHTML(metaParts.join(" · ") || "Bugün aktif")}</span>
+              </div>
+              <span class="score-points">${p.score || 0} p</span>
+            </div>
+          `;
+        }).join("")
+        : `<div class="waiting-message">Bugün henüz giren oyuncu kaydı yok.</div>`;
+
+      const entries = Object.entries(roomsObj);
+      let totalPlayers = 0;
+      entries.forEach(([, r]) => {
+        totalPlayers += Object.keys(r.players || {}).length;
+      });
+
+      $("statActiveRooms").textContent = String(entries.length);
+      $("statRoomPlayers").textContent = String(totalPlayers);
+
+      if (!entries.length) {
+        $("adminRoomsList").innerHTML = `<div class="waiting-message">Şu an kayıtlı oda yok.</div>`;
+      } else {
         $("adminRoomsList").innerHTML = entries.map(([code, r]) => {
-          const pCount = Object.keys(r.players || {}).length;
+          const pNames = Object.values(r.players || {}).map(pl => pl.name || "Oyuncu").join(", ");
           const statusText = r.status === "finished" ? "Tamamlandı" : r.status === "playing" ? `Tur ${r.game?.round || r.geoGame?.round || 1}` : "Lobide";
           return `
             <div class="admin-row">
               <div class="admin-row-info">
                 <strong>Oda: ${escapeHTML(code)} (${statusText})</strong>
-                <span>${pCount} oyuncu</span>
+                <span>${escapeHTML(pNames || `${Object.keys(r.players || {}).length} oyuncu`)}</span>
               </div>
               <button class="danger-button" type="button" data-del-room="${escapeHTML(code)}">Sil</button>
             </div>
@@ -5479,9 +5668,6 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
             loadAdminData();
           });
         });
-      } catch (err) {
-        console.error(err);
-        $("adminRoomsList").innerHTML = `<div class="waiting-message">Odalar okunamadı. Veritabanı kurallarını kontrol et.</div>`;
       }
     }
 
@@ -5506,6 +5692,13 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       gtag("js", new Date());
       gtag("config", GA_MEASUREMENT_ID);
     }
+
+    $("nameInput").addEventListener("change", () => {
+      const cleaned = cleanName($("nameInput").value);
+      $("nameInput").value = cleaned;
+      playerName = cleaned;
+      touchPlayerPresence(cleaned, mode);
+    });
 
     $("soloButton").addEventListener("click", openSoloPicker);
     $("createRoomButton").addEventListener("click", createRoom);
@@ -5629,6 +5822,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
 
     $("resetLocalScoresButton").addEventListener("click", () => {
       localStorage.removeItem(getTodayKey("nkt-daily"));
+      latestRemoteBoardRows = [];
       showToast("Bu tarayıcıdaki günlük skorlar sıfırlandı.");
       refreshDailyLeaderboardUI();
       loadAdminData();
@@ -5661,76 +5855,101 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         const it = roomItem();
         renderWeightStack(g.plates || {}, !!g.broken);
         renderForceChart(g.plates || {}, g.load || 0, it ? it.limit : 100, !!g.broken);
-      } else if ((mode === "geo-solo" || mode === "geo-room") && globeRenderer) {
+      } else if (mode === "geo-solo" || mode === "geo-room") {
         initGlobe3D();
       }
     });
 
-    const weightOptions = [0.5];
-    for (let kg = 1; kg <= 50; kg++) {
-      weightOptions.push(kg);
-    }
-    [75, 100, 250, 500, 1000, 2500].forEach(extra => weightOptions.push(extra));
+    (function init() {
+      let savedTheme = "dark";
+      try {
+        savedTheme = localStorage.getItem("nkt_theme") || "dark";
+      } catch {}
+      applyTheme(savedTheme === "light");
 
-    weightOptions.forEach(weight => {
-      const option = document.createElement("option");
-      option.value = String(weight);
-      option.textContent = `${formatNumber(weight)} kg`;
-      $("weightSelect").appendChild(option);
-    });
+      const plateWeights = [
+        0.5, 1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000
+      ];
 
-    $("weightSelect").value = "10";
-    $("dragPlateAmount").textContent = "10 kg";
+      $("weightSelect").innerHTML = plateWeights
+        .map(w => `<option value="${w}" ${w === 10 ? "selected" : ""}>${formatNumber(w)} kg</option>`)
+        .join("");
 
-    async function initializeFirebase() {
-      if (!isFirebaseConfigured()) {
-        refreshDailyLeaderboardUI();
-        return;
+      $("dragPlateAmount").textContent = "10 kg";
+
+      if (new URLSearchParams(location.search).get("admin") === "1") {
+        unlockAdmin(false);
+      } else if (isAdminUnlocked) {
+        $("adminOpenButton").classList.remove("hidden");
       }
 
-      try {
-        app = firebase.initializeApp(firebaseConfig);
-        auth = firebase.auth();
-        db = firebase.database();
+      installAnalytics();
+      refreshDailyLeaderboardUI();
 
-        const credential = await auth.signInAnonymously();
-        currentUser = credential.user;
+      if (!isFirebaseConfigured()) return;
 
-        db.ref(`dailyLeaderboard/${getDayString()}`).on("value", () => {
+      app = firebase.initializeApp(firebaseConfig);
+      auth = firebase.auth();
+      db = firebase.database();
+
+      auth.onAuthStateChanged(user => {
+        if (!user) return;
+        currentUser = user;
+        touchPlayerPresence(playerName, mode);
+
+        const boardRef = db.ref(`dailyLeaderboard/${getDayString()}`);
+        boardRef.off();
+        boardRef.on("value", snap => {
+          const val = snap.val();
+          if (val && typeof val === "object") {
+            latestRemoteBoardRows = Object.values(val).map(x => ({
+              name: x.name || "Oyuncu",
+              score: Number(x.score || 0),
+              updatedAt: Number(x.updatedAt || 0),
+              lastMode: x.lastMode || ""
+            }));
+          } else {
+            latestRemoteBoardRows = [];
+          }
           refreshDailyLeaderboardUI();
+          if (mode === "admin") loadAdminData();
         });
 
-        if (getRoomCodeFromUrl()) {
-          showToast("Davet linki bulundu. Adını yazıp odaya katıl.");
-        }
+        const presRef = db.ref(`presence/${getDayString()}`);
+        presRef.off();
+        presRef.on("value", snap => {
+          latestPresenceMap = snap.val() || {};
+          if (mode === "admin") loadAdminData();
+        });
 
-        if (mode === "admin") {
-          loadAdminData();
+        const roomCode = getRoomCodeFromUrl();
+        if (roomCode) {
+          db.ref("rooms/" + roomCode).once("value").then(snap => {
+            const room = snap.val();
+            if (!room) return;
+            playerName = cleanName($("nameInput").value);
+            $("nameInput").value = playerName;
+            touchPlayerPresence(playerName, room.roomType === "geo" ? "geo-room" : "room");
+            db.ref(`rooms/${roomCode}/players/${currentUser.uid}`).transaction(existing => ({
+              ...(existing || {}),
+              name: playerName,
+              score: existing?.score || 0,
+              joinedAt: existing?.joinedAt || Date.now()
+            }));
+            if (room.roomType === "geo") {
+              connectToGeoRoom(roomCode);
+            } else {
+              connectToRoom(roomCode);
+            }
+          });
         }
-      } catch (error) {
-        console.error("Firebase bağlantısı kurulamadı:", error);
-        refreshDailyLeaderboardUI();
-      }
-    }
+      });
 
-    const savedTheme = (() => {
-      try { return localStorage.getItem("nkt_theme"); } catch { return null; }
+      auth.signInAnonymously().catch(error => {
+        console.error(error);
+        showToast("Bağlantı kurulamadı. Firebase'de Anonymous girişi aç.");
+      });
     })();
-    applyTheme(savedTheme === "light");
-    syncGeoAutoToggleUI();
-
-    if (isAdminUnlocked) {
-      $("adminOpenButton").classList.remove("hidden");
-    }
-
-    const adminParam = new URLSearchParams(location.search).get("admin");
-    if (adminParam === "sandalye4664") {
-      unlockAdmin(true);
-    }
-
-    refreshDailyLeaderboardUI();
-    installAnalytics();
-    initializeFirebase();
   </script>
 </body>
 </html>
