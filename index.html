@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>At Bakalım</title>
 <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0C0903E0D4"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XMZQ8PED1Q"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-0C0903E0D4');
+  gtag('config', 'G-XMZQ8PED1Q');
 </script>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
@@ -493,6 +493,7 @@
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
 
@@ -543,32 +544,32 @@ function getCapital(c) {
 }
 
 const firebaseConfig = {
-  apiKey: "AIzaSyA2uY1kL9v8x7Q6z5P4o3N2m1L0k9J8h7G",
-  authDomain: "at-bakalim-demo.firebaseapp.com",
-  databaseURL: "https://at-bakalim-demo-default-rtdb.firebaseio.com",
-  projectId: "at-bakalim-demo",
-  storageBucket: "at-bakalim-demo.appspot.com",
-  messagingSenderId: "102938475610",
-  appId: "1:102938475610:web:a1b2c3d4e5f60718293a4b"
+  apiKey: "AIzaSyBceq_nsc_FSC-ozUC8YypA9Qdpi6-g8ho",
+  authDomain: "atbakalim.firebaseapp.com",
+  databaseURL: "https://atbakalim-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "atbakalim",
+  storageBucket: "atbakalim.firebasestorage.app",
+  messagingSenderId: "304487256379",
+  appId: "1:304487256379:web:757fa2f19ec2b2b7e8e71e",
+  measurementId: "G-XMZQ8PED1Q"
 };
 
 let db = null;
 let firebaseReady = false;
+const fbStatusEl = document.getElementById("fbStatus");
+
 try {
-  if (typeof firebase !== "undefined" && firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("A2uY1kL9v8x7Q6z5P4o3N2m1L0k9J8h7G")) {
+  if (typeof firebase !== "undefined" && firebaseConfig.apiKey) {
     firebase.initializeApp(firebaseConfig);
     db = firebase.database();
     firebaseReady = true;
-  }
-} catch (err) {
-  console.warn("Firebase başlatılamadı, yerel mod aktif:", err);
-}
+    fbStatusEl.textContent = "Firebase Bağlı";
+    fbStatusEl.className = "pill live";
 
-const fbStatusEl = document.getElementById("fbStatus");
-if (firebaseReady && db) {
-  fbStatusEl.textContent = "Firebase Bağlı";
-  fbStatusEl.className = "pill live";
-  try {
+    if (firebase.auth) {
+      firebase.auth().signInAnonymously().catch(() => {});
+    }
+
     db.ref(".info/connected").on("value", (snap) => {
       if (snap.val() === true) {
         fbStatusEl.textContent = "Firebase Canlı";
@@ -578,8 +579,12 @@ if (firebaseReady && db) {
         fbStatusEl.className = "pill warn";
       }
     });
-  } catch (_) {}
-} else {
+  } else {
+    fbStatusEl.textContent = "Yerel Mod";
+    fbStatusEl.className = "pill warn";
+  }
+} catch (err) {
+  console.warn("Firebase başlatılamadı, yerel mod aktif:", err);
   fbStatusEl.textContent = "Yerel Mod";
   fbStatusEl.className = "pill warn";
 }
