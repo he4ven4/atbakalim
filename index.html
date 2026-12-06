@@ -436,7 +436,7 @@
         <span class="pill live">ODA AKTİF</span>
         <strong id="roomCodeLabel">-</strong>
         <span id="roomJoinCodeBadge" class="pill">Kod: -</span>
-        <span id="roomRoundLabel" class="pill">Tur 1/5</span>
+        <span id="roomRoundLabel" class="pill">Tur 1/10</span>
         <button id="copyRoomInviteBtn" class="btn sm soft">🔗 Davet Linki</button>
       </div>
       <div class="row">
@@ -487,7 +487,7 @@
             <div class="hub-icon">🌍</div>
             <div>
               <h3 class="hub-title">Bayrak Bilmece</h3>
-              <p class="hub-desc">Kolay, Orta, Zor veya Rastgele modda 10 saniyede bayrağı bil.</p>
+              <p class="hub-desc">10 turluk seride 10 saniyede bayrağı bil.</p>
             </div>
           </div>
         </div>
@@ -685,7 +685,7 @@
         </div>
         <div class="flag-stage">
           <img id="flagImg" class="flag-img" alt="Bayrak" />
-          <div id="flagDiffTag" class="muted" style="margin-top:8px; font-weight:800;">Kolay • 10 sn</div>
+          <div id="flagDiffTag" class="muted" style="margin-top:8px; font-weight:800;">Kolay • 10 sn • Tur 1/10</div>
         </div>
         <div id="flagOptions" class="options"></div>
         <div id="globeBox" style="margin-top:12px; border:1px solid #243049; border-radius:12px; padding:10px; background:#111827; color:#f8fafc;">
@@ -737,7 +737,7 @@
       <input id="newRoomName" class="input" style="flex:1; min-width:130px;" maxlength="28" placeholder="Oda adı" />
       <select id="newRoomMode" class="select">
         <option value="weight">1. Ne Kadar Taşır?</option>
-        <option value="flag">3. Bayrak Bilmece</option>
+        <option value="flag">3. Bayrak Bilmece (10 Tur)</option>
       </select>
       <select id="newRoomFlagDiff" class="select">
         <option value="random">Bayrak: Rastgele</option>
@@ -828,6 +828,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
+const FLAG_MAX_ROUNDS = 10;
+
 const themeToggleBtn = document.getElementById("themeToggleBtn");
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
@@ -1118,7 +1120,13 @@ function updateStatsUI(timerText = "-") {
   document.getElementById("scoreVal").textContent = state.score;
   document.getElementById("correctVal").textContent = state.correct;
   document.getElementById("streakVal").textContent = state.streak;
-  document.getElementById("roundPill").textContent = `Tur ${state.round}`;
+  if (state.mode === "flag") {
+    const maxR = state.roomId ? (state.roomData?.maxRounds || FLAG_MAX_ROUNDS) : FLAG_MAX_ROUNDS;
+    const shownR = Math.min(state.round, maxR);
+    document.getElementById("roundPill").textContent = `Tur ${shownR}/${maxR}`;
+  } else {
+    document.getElementById("roundPill").textContent = `Tur ${state.round}`;
+  }
   document.getElementById("timerVal").textContent = timerText;
   document.getElementById("sideTotalSummary").textContent = `${state.score} puan • ${state.attempts} deneme`;
 }
@@ -1177,7 +1185,13 @@ function openGameMode(newMode, fromRoom = false) {
   else if (newMode === "blind") startBlindGame();
   else if (newMode === "flag") {
     if (typeof window.kureyiBaslat === "function") window.kureyiBaslat();
-    nextFlagQuestion();
+    if (!fromRoom) {
+      state.round = 1;
+      flagState.roundScore = 0;
+      flagState.roundCorrect = 0;
+      flagState.finishedSeries = false;
+    }
+    nextFlagQuestion(fromRoom && state.roomData ? state.roomData.flagCode : null);
   }
   else if (newMode === "oddone") startOddOneGame(true);
 }
@@ -1546,19 +1560,56 @@ function handleBlindSlotClick(idx) {
   drawNextBlindNumber(); renderBlindSlots();
 }
 
-const flagState = { difficulty: "easy", target: null, options: [], answered: false };
+const flagState = {
+  difficulty: "easy",
+  target: null,
+  options: [],
+  answered: false,
+  roundScore: 0,
+  roundCorrect: 0,
+  finishedSeries: false
+};
+
+function getFlagMaxRounds() {
+  return state.roomId ? (state.roomData?.maxRounds || FLAG_MAX_ROUNDS) : FLAG_MAX_ROUNDS;
+}
+
+function startNewFlagSeries() {
+  clearAllTimers();
+  state.round = 1;
+  flagState.roundScore = 0;
+  flagState.roundCorrect = 0;
+  flagState.finishedSeries = false;
+  nextFlagQuestion();
+}
 
 document.querySelectorAll(".flag-diff-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     if (state.roomId && !state.isRoomHost) return;
     flagState.difficulty = btn.dataset.diff;
     document.querySelectorAll(".flag-diff-btn").forEach(b => b.classList.toggle("active-chip", b === btn));
-    nextFlagQuestion();
+    startNewFlagSeries();
   });
 });
+
 document.getElementById("flagManualNextBtn").addEventListener("click", () => {
-  if (state.roomId && !state.isRoomHost) return;
-  state.round += 1; nextFlagQuestion();
+  const maxR = getFlagMaxRounds();
+  if (flagState.finishedSeries || state.round >= maxR) {
+    if (!state.roomId) startNewFlagSeries();
+    else if (state.isRoomHost) resetRoomFlagSeries();
+    return;
+  }
+  if (!flagState.answered) {
+    clearInterval(state.timerId);
+    handleFlagTimeout();
+    return;
+  }
+  if (state.roomId) {
+    if (state.isRoomHost) advanceRoomRound();
+  } else {
+    state.round += 1;
+    nextFlagQuestion();
+  }
 });
 
 function getFlagPoolByDifficulty(diff) {
@@ -1568,9 +1619,33 @@ function getFlagPoolByDifficulty(diff) {
   return ALL_FLAGS;
 }
 
+function finishFlagSeries() {
+  clearAllTimers();
+  flagState.finishedSeries = true;
+  const maxR = getFlagMaxRounds();
+  const nextBtn = document.getElementById("flagManualNextBtn");
+  if (!state.roomId || state.isRoomHost) {
+    nextBtn.disabled = false;
+    nextBtn.textContent = "Yeni 10 Tur";
+  } else {
+    nextBtn.disabled = true;
+    nextBtn.textContent = "Sonraki";
+  }
+  updateStatsUI("Bitti");
+  showFeedback(
+    `10 turluk Bayrak Bilmece serisi bitti! Doğru: ${flagState.roundCorrect}/${maxR} • Seri puanı: ${flagState.roundScore}p`,
+    "info"
+  );
+}
+
 function nextFlagQuestion(forcedCode = null) {
   clearAllTimers(); clearFeedback(); flagState.answered = false;
   if (typeof window.kureyiSifirlaDon === "function") window.kureyiSifirlaDon();
+
+  const maxR = getFlagMaxRounds();
+  const nextBtn = document.getElementById("flagManualNextBtn");
+  nextBtn.disabled = Boolean(state.roomId && !state.isRoomHost);
+  nextBtn.textContent = state.round >= maxR ? "Seriyi Bitir" : "Sonraki";
 
   const pool = getFlagPoolByDifficulty(flagState.difficulty);
   let target = forcedCode ? ALL_FLAGS.find(f => f.code === forcedCode) : null;
@@ -1582,7 +1657,7 @@ function nextFlagQuestion(forcedCode = null) {
   flagState.options = shuffle([target, ...shuffle(pool.filter(f => f.code !== target.code)).slice(0, 3)]);
 
   const diffNames = { easy: "Kolay", medium: "Orta", hard: "Zor", random: "Rastgele" };
-  document.getElementById("flagDiffTag").textContent = `${diffNames[flagState.difficulty]} • 10 sn`;
+  document.getElementById("flagDiffTag").textContent = `${diffNames[flagState.difficulty]} • 10 sn • Tur ${state.round}/${maxR}`;
   document.getElementById("flagImg").src = `https://flagcdn.com/w320/${target.code.toLowerCase()}.png`;
 
   const optBox = document.getElementById("flagOptions"); optBox.innerHTML = "";
@@ -1607,7 +1682,8 @@ function handleFlagTimeout() {
   document.querySelectorAll("#flagOptions .opt-btn").forEach(b => { b.disabled = true; if (b.dataset.code === flagState.target.code) b.classList.add("correct"); });
   if (typeof window.ulkeyiKuredeGoster === "function") window.ulkeyiKuredeGoster(flagState.target.code, flagState.target.name);
   showFeedback(`Süre doldu! Doğru: ${flagState.target.name}`, "bad");
-  addPoints(0, 0, false, "flag"); scheduleFlagAutoAdvance();
+  addPoints(0, 0, false, "flag");
+  scheduleFlagAutoAdvance();
 }
 
 function evaluateFlagAnswer(isCorrect, clickedBtn) {
@@ -1619,8 +1695,11 @@ function evaluateFlagAnswer(isCorrect, clickedBtn) {
   if (isCorrect) {
     const pts = Math.min(100, 60 + state.timeLeft * 4);
     const extra = flagState.difficulty === "hard" ? 50 : (flagState.difficulty === "medium" ? 25 : 0);
+    const gained = Math.max(0, Math.min(100, Math.round(pts))) + Math.max(0, Math.min(100, Math.round(extra)));
+    flagState.roundScore += gained;
+    flagState.roundCorrect += 1;
     clickedBtn.classList.add("correct");
-    showFeedback(`Doğru! ${flagState.target.name} (+${pts + extra}p)`, "ok");
+    showFeedback(`Doğru! ${flagState.target.name} (+${gained}p)`, "ok");
     addPoints(pts, extra, true, "flag");
   } else {
     clickedBtn.classList.add("wrong");
@@ -1631,8 +1710,16 @@ function evaluateFlagAnswer(isCorrect, clickedBtn) {
 }
 
 function scheduleFlagAutoAdvance() {
+  const maxR = getFlagMaxRounds();
+  if (state.round >= maxR) {
+    state.autoNextTimer = setTimeout(() => finishFlagSeries(), 2500);
+    return;
+  }
   if (!state.roomId && document.getElementById("flagAutoNextChk").checked) {
-    state.autoNextTimer = setTimeout(() => { state.round += 1; nextFlagQuestion(); }, 2500);
+    state.autoNextTimer = setTimeout(() => {
+      state.round += 1;
+      nextFlagQuestion();
+    }, 2500);
   }
 }
 
@@ -1799,9 +1886,10 @@ function renderRoomsList(roomsObj) {
   listEl.innerHTML = "";
   entries.reverse().forEach(([id, room]) => {
     const lockTag = room.password ? "🔒 Şifreli" : "🌐 Açık";
-    const mText = room.mode === "flag" ? "Bayrak" : "Ne Kadar Taşır?";
+    const maxR = room.mode === "flag" ? (room.maxRounds || FLAG_MAX_ROUNDS) : (room.maxRounds || 5);
+    const mText = room.mode === "flag" ? `Bayrak (${maxR} Tur)` : "Ne Kadar Taşır?";
     const div = document.createElement("div"); div.className = "room-item";
-    div.innerHTML = `<div><strong>${escapeHtml(room.name || id)}</strong> <span class="pill">${lockTag}</span> <span class="pill">Kod: ${escapeHtml(room.joinCode || id)}</span><div class="muted">${mText} • Tur ${room.round || 1}/${room.maxRounds || 5}</div></div><button class="btn lime sm join-room-id-btn" data-room-id="${escapeHtml(id)}">Katıl</button>`;
+    div.innerHTML = `<div><strong>${escapeHtml(room.name || id)}</strong> <span class="pill">${lockTag}</span> <span class="pill">Kod: ${escapeHtml(room.joinCode || id)}</span><div class="muted">${mText} • Tur ${room.round || 1}/${maxR}</div></div><button class="btn lime sm join-room-id-btn" data-room-id="${escapeHtml(id)}">Katıl</button>`;
     listEl.appendChild(div);
   });
   listEl.querySelectorAll(".join-room-id-btn").forEach(b => b.addEventListener("click", () => attemptJoinRoom(b.dataset.roomId)));
@@ -1812,15 +1900,16 @@ async function createRoomWithOptions({ name, mode, flagDiff, visibility, passwor
   const cleanName = (name || "").trim() || `${me} Odası`;
   const joinCode = generateJoinCode(); const roomId = `room_${joinCode}`;
   const firstMat = MATERIALS[Math.floor(Math.random() * MATERIALS.length)].id;
+  const isFlagMode = mode === "flag";
   const pool = getFlagPoolByDifficulty(flagDiff);
   const firstFlag = pool[Math.floor(Math.random() * pool.length)].code;
   const passHash = (password || "").trim() ? await sha256Hex((password || "").trim()) : "";
 
   const payload = {
     id: roomId, joinCode, name: cleanName,
-    mode: (mode === "flag" ? "flag" : "weight"),
+    mode: (isFlagMode ? "flag" : "weight"),
     flagDiff: flagDiff || "random", visibility: visibility || "public",
-    passHash, host: me, round: 1, maxRounds: 5,
+    passHash, host: me, round: 1, maxRounds: isFlagMode ? FLAG_MAX_ROUNDS : 5,
     matId: firstMat, flagCode: firstFlag, createdAt: Date.now(),
     players: { [safeKey(me)]: { name: me, score: 0 } }
   };
@@ -1893,28 +1982,83 @@ async function joinRoom(roomId, asHost = false) {
 function syncRoomState(data) {
   const prevRound = state.roomData?.round, prevMode = state.roomData?.mode;
   state.roomData = data;
+  const maxR = data.mode === "flag" ? (data.maxRounds || FLAG_MAX_ROUNDS) : (data.maxRounds || 5);
   document.getElementById("roomCodeLabel").textContent = data.name || state.roomId;
   document.getElementById("roomJoinCodeBadge").textContent = `Kod: ${data.joinCode || state.roomId}`;
-  document.getElementById("roomRoundLabel").textContent = `Tur ${data.round || 1}/${data.maxRounds || 5}`;
+  document.getElementById("roomRoundLabel").textContent = `Tur ${data.round || 1}/${maxR}`;
   document.getElementById("roomPlayersLive").textContent = Object.values(data.players || {}).filter(Boolean).map(p => `${p.name}:${p.score || 0}p`).join(" | ");
-  if (data.mode && (state.view !== "game" || data.mode !== prevMode)) openGameMode(data.mode, true);
+
+  if (data.mode && (state.view !== "game" || data.mode !== prevMode)) {
+    if (data.mode === "flag") {
+      state.round = data.round || 1;
+      flagState.difficulty = data.flagDiff || "random";
+      flagState.roundScore = 0;
+      flagState.roundCorrect = 0;
+      flagState.finishedSeries = false;
+      document.querySelectorAll(".flag-diff-btn").forEach(b => b.classList.toggle("active-chip", b.dataset.diff === flagState.difficulty));
+    }
+    openGameMode(data.mode, true);
+    return;
+  }
+
   if (!prevRound || data.round !== prevRound) {
     state.round = data.round || 1;
-    if (data.mode === "flag") { flagState.difficulty = data.flagDiff || "random"; nextFlagQuestion(data.flagCode); }
-    else initWeightGame(data.matId, true);
+    if (data.mode === "flag") {
+      flagState.difficulty = data.flagDiff || "random";
+      flagState.finishedSeries = false;
+      if (state.round === 1) {
+        flagState.roundScore = 0;
+        flagState.roundCorrect = 0;
+      }
+      nextFlagQuestion(data.flagCode);
+    } else {
+      initWeightGame(data.matId, true);
+    }
   }
 }
 
-document.getElementById("roomNextBtn").addEventListener("click", async () => {
+async function advanceRoomRound() {
   if (!state.roomId || !state.roomData) return;
+  const maxR = state.roomData.mode === "flag" ? (state.roomData.maxRounds || FLAG_MAX_ROUNDS) : (state.roomData.maxRounds || 5);
   const nextR = (state.roomData.round || 1) + 1;
-  if (nextR > (state.roomData.maxRounds || 5)) { showFeedback("Tüm turlar tamamlandı!", "info"); return; }
+  if (nextR > maxR) {
+    if (state.roomData.mode === "flag") finishFlagSeries();
+    else showFeedback("Tüm turlar tamamlandı!", "info");
+    return;
+  }
   const nextMat = MATERIALS[Math.floor(Math.random() * MATERIALS.length)].id;
   const pool = getFlagPoolByDifficulty(state.roomData.flagDiff || "random");
   const nextFlag = pool[Math.floor(Math.random() * pool.length)].code;
   await ensureAuth();
   if (firebaseReady && db) db.ref(`rooms/${state.roomId}`).update({ round: nextR, matId: nextMat, flagCode: nextFlag });
-});
+  else {
+    const r = getLocalRooms();
+    if (r[state.roomId]) {
+      r[state.roomId].round = nextR; r[state.roomId].matId = nextMat; r[state.roomId].flagCode = nextFlag;
+      saveLocalRooms(r); syncRoomState(r[state.roomId]);
+    }
+  }
+}
+
+async function resetRoomFlagSeries() {
+  if (!state.roomId || !state.roomData) return;
+  const pool = getFlagPoolByDifficulty(state.roomData.flagDiff || "random");
+  const firstFlag = pool[Math.floor(Math.random() * pool.length)].code;
+  flagState.roundScore = 0;
+  flagState.roundCorrect = 0;
+  flagState.finishedSeries = false;
+  await ensureAuth();
+  if (firebaseReady && db) db.ref(`rooms/${state.roomId}`).update({ round: 1, maxRounds: FLAG_MAX_ROUNDS, flagCode: firstFlag });
+  else {
+    const r = getLocalRooms();
+    if (r[state.roomId]) {
+      r[state.roomId].round = 1; r[state.roomId].maxRounds = FLAG_MAX_ROUNDS; r[state.roomId].flagCode = firstFlag;
+      saveLocalRooms(r); syncRoomState(r[state.roomId]);
+    }
+  }
+}
+
+document.getElementById("roomNextBtn").addEventListener("click", advanceRoomRound);
 
 async function submitRoomScore(earned, isCorrect) {
   if (!state.roomId) return;
@@ -1929,6 +2073,9 @@ function leaveRoom() {
   state.roomId = null; state.roomData = null; state.isRoomHost = false;
   document.getElementById("roomBanner").classList.add("hidden");
   document.getElementById("roomNextBtn").classList.add("hidden");
+  if (state.mode === "flag") {
+    document.getElementById("flagManualNextBtn").disabled = false;
+  }
 }
 
 const adminModal = document.getElementById("adminModal");
@@ -2129,9 +2276,9 @@ function enlemBoylamNokta(lat, lon, r = KURE_YARICAP) {
   const latRad = THREE.MathUtils.degToRad(lat);
   const lonRad = THREE.MathUtils.degToRad(lon);
   return new THREE.Vector3(
-    r * Math.cos(latRad) * Math.cos(lonRad),
+    r * Math.cos(latRad) * Math.sin(lonRad),
     r * Math.sin(latRad),
-    -r * Math.cos(latRad) * Math.sin(lonRad)
+    r * Math.cos(latRad) * Math.cos(lonRad)
   );
 }
 
@@ -2242,7 +2389,7 @@ window.kureyiBaslat = async function kureyiBaslat() {
     suAnEnlem += (hedefEnlem - suAnEnlem) * 0.1;
 
     dunyaGrubu.rotation.order = "YXZ";
-    dunyaGrubu.rotation.y = THREE.MathUtils.degToRad(suAnBoylam) - Math.PI / 2;
+    dunyaGrubu.rotation.y = -THREE.MathUtils.degToRad(suAnBoylam);
     dunyaGrubu.rotation.x = THREE.MathUtils.degToRad(suAnEnlem);
     kureRender.render(kureSahne, kureKamera);
   })();
