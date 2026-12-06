@@ -15,191 +15,303 @@
   *, *::before, *::after { box-sizing: border-box; }
   :root {
     --bg: #eef2f6;
+    --bg-grad: radial-gradient(circle at 12% 0%, #dbeafe 0%, #eef2f6 45%);
     --card: #ffffff;
+    --card-soft: #f8fafc;
     --text: #0f172a;
     --muted: #64748b;
     --line: #e2e8f0;
+    --line-strong: #cbd5e1;
     --accent: #2563eb;
+    --accent-hover: #1d4ed8;
     --accent-soft: #eff6ff;
+    --accent-border: #bfdbfe;
     --ok: #16a34a;
     --ok-soft: #f0fdf4;
+    --ok-border: #86efac;
+    --ok-text: #14532d;
     --warn: #d97706;
     --warn-soft: #fffbeb;
     --bad: #dc2626;
     --bad-soft: #fef2f2;
-    --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    --bad-border: #fca5a5;
+    --bad-text: #7f1d1d;
+    --shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
     --radius: 18px;
   }
+
+  [data-theme="dark"] {
+    --bg: #090e1a;
+    --bg-grad: radial-gradient(circle at 15% 0%, #172554 0%, #090e1a 50%);
+    --card: #111827;
+    --card-soft: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --line: #1f2937;
+    --line-strong: #334155;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-soft: rgba(59, 130, 246, 0.16);
+    --accent-border: rgba(59, 130, 246, 0.42);
+    --ok: #22c55e;
+    --ok-soft: rgba(34, 197, 94, 0.14);
+    --ok-border: rgba(34, 197, 94, 0.42);
+    --ok-text: #86efac;
+    --warn: #f59e0b;
+    --warn-soft: rgba(245, 158, 11, 0.14);
+    --bad: #ef4444;
+    --bad-soft: rgba(239, 68, 68, 0.15);
+    --bad-border: rgba(239, 68, 68, 0.45);
+    --bad-text: #fca5a5;
+    --shadow: 0 16px 38px rgba(0, 0, 0, 0.42);
+  }
+
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     background: var(--bg);
+    background-image: var(--bg-grad);
+    background-attachment: fixed;
     color: var(--text);
     line-height: 1.45;
+    transition: background-color .2s ease, color .2s ease;
   }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 16px 48px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 16px 52px; }
   .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
   .logo {
-    width: 38px; height: 38px; border-radius: 12px;
-    background: linear-gradient(135deg, #2563eb, #1d4ed8);
-    color: #fff; font-weight: 800; font-size: 18px;
-    display: grid; place-items: center; box-shadow: 0 6px 16px rgba(37, 99, 235, .25);
+    width: 42px; height: 42px; border-radius: 13px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #fff; font-weight: 900; font-size: 20px;
+    display: grid; place-items: center; box-shadow: 0 8px 20px rgba(37, 99, 235, .3);
   }
-  .title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .title { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
   .subtitle { font-size: 12px; color: var(--muted); }
   .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
   .modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
-  @media (max-width: 720px) { .modes { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 780px) { .modes { grid-template-columns: repeat(2, 1fr); } }
   .mode-btn {
     border: 1px solid var(--line); background: var(--card); color: var(--text);
-    padding: 12px 14px; border-radius: 14px; cursor: pointer; text-align: left;
+    padding: 12px 14px; border-radius: 15px; cursor: pointer; text-align: left;
     transition: all .15s ease; box-shadow: 0 2px 8px rgba(15,23,42,.03);
   }
-  .mode-btn:hover { border-color: #cbd5e1; transform: translateY(-1px); }
-  .mode-btn.active { background: var(--accent-soft); border-color: var(--accent); box-shadow: 0 0 0 2px rgba(37,99,235,.12); }
-  .mode-btn .m-title { font-weight: 700; font-size: 14px; display: block; }
+  .mode-btn:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+  .mode-btn.active {
+    background: var(--accent-soft); border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(37,99,235,.15);
+  }
+  .mode-btn .m-title { font-weight: 800; font-size: 14px; display: block; }
   .mode-btn .m-desc { font-size: 12px; color: var(--muted); display: block; margin-top: 2px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px;
+  }
   .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
   .card-title { font-size: 16px; font-weight: 800; margin: 0; }
   .muted { color: var(--muted); font-size: 13px; }
+
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
   @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-  .stat { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .stat { background: var(--card-soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
   .stat .k { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 700; }
   .stat .v { font-size: 18px; font-weight: 800; margin-top: 2px; }
+
   .btn {
-    border: 1px solid var(--line); background: #fff; color: var(--text);
+    border: 1px solid var(--line-strong); background: var(--card); color: var(--text);
     padding: 9px 14px; border-radius: 11px; font-weight: 700; font-size: 13px;
     cursor: pointer; transition: all .14s ease;
   }
-  .btn:hover:not(:disabled) { background: #f8fafc; }
+  .btn:hover:not(:disabled) { background: var(--card-soft); }
   .btn:disabled { opacity: .45; cursor: not-allowed; }
   .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .btn.primary:hover:not(:disabled) { background: #1d4ed8; }
+  .btn.primary:hover:not(:disabled) { background: var(--accent-hover); }
   .btn.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
   .btn.warn { background: var(--warn); color: #fff; border-color: var(--warn); }
   .btn.danger { background: var(--bad); color: #fff; border-color: var(--bad); }
-  .btn.soft { background: var(--accent-soft); color: var(--accent); border-color: #bfdbfe; }
+  .btn.soft { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
   .btn.sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+  .btn.active-chip { background: var(--accent); color: #fff; border-color: var(--accent); }
+
   .input, .select {
-    border: 1px solid #cbd5e1; border-radius: 11px; padding: 9px 12px;
-    font-size: 13px; background: #fff; color: var(--text); outline: none;
+    border: 1px solid var(--line-strong); border-radius: 11px; padding: 9px 12px;
+    font-size: 13px; background: var(--card-soft); color: var(--text); outline: none;
   }
-  .input:focus, .select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
-  .prompt-box { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
-  .prompt-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-  .prompt-main { font-size: 22px; font-weight: 800; margin-top: 4px; }
-  .prompt-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .input:focus, .select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+
+  .grid-2 { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 14px; align-items: start; }
+  @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  /* 1. OYUN: NE KADAR TAŞIR */
+  .mat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .mat-card {
+    border: 1px solid var(--line-strong); background: var(--card-soft); color: var(--text);
+    padding: 10px 12px; border-radius: 12px; cursor: pointer; text-align: left;
+    transition: all .14s ease;
+  }
+  .mat-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .mat-card.selected { background: var(--accent-soft); border-color: var(--accent); box-shadow: 0 0 0 2px rgba(37,99,235,.16); }
+  .mat-name { font-weight: 800; font-size: 13px; display: block; }
+  .mat-meta { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
+
+  .drop-arena {
+    border: 2px dashed var(--line-strong); background: var(--card-soft);
+    border-radius: 16px; padding: 18px; text-align: center;
+    transition: all .18s ease; position: relative; min-height: 210px;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  }
+  .drop-arena.drag-over { border-color: var(--accent); background: var(--accent-soft); transform: scale(1.01); }
+  .drop-arena.broken { border-color: var(--bad); background: var(--bad-soft); }
+  .stacked-plates {
+    display: flex; flex-direction: column-reverse; align-items: center; gap: 4px;
+    min-height: 76px; justify-content: flex-start; width: 100%; margin-bottom: 8px;
+  }
+  .placed-plate {
+    background: linear-gradient(135deg, #334155, #0f172a); color: #f8fafc;
+    font-size: 11.5px; font-weight: 800; padding: 4px 14px; border-radius: 7px;
+    border: 1px solid rgba(255,255,255,.18); box-shadow: 0 3px 8px rgba(0,0,0,.2);
+    animation: dropPop .16s ease;
+  }
+  @keyframes dropPop { from { transform: translateY(-14px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .specimen-plank {
+    width: 82%; max-width: 420px; padding: 12px 16px; border-radius: 10px;
+    background: linear-gradient(90deg, #475569, #64748b, #475569); color: #fff;
+    font-weight: 800; font-size: 14px; transition: transform .18s ease;
+  }
+  .specimen-plank.cracked {
+    background: linear-gradient(90deg, #dc2626 48%, transparent 48%, transparent 52%, #dc2626 52%);
+    transform: translateY(8px) rotate(4deg);
+  }
+  .plate-rack { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+  .weight-plate {
+    user-select: none; touch-action: none; cursor: grab;
+    background: linear-gradient(135deg, #1e293b, #334155); color: #f8fafc;
+    border: 1px solid #475569; border-radius: 11px; padding: 9px 13px;
+    font-weight: 800; font-size: 13px; box-shadow: 0 4px 10px rgba(15,23,42,.15);
+    transition: transform .12s ease;
+  }
+  .weight-plate:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .weight-plate:active { cursor: grabbing; }
+
+  /* 2. OYUN: KÖR SIRALAMA */
+  .blind-current-box {
+    background: var(--accent-soft); border: 1px solid var(--accent-border);
+    border-radius: 15px; padding: 16px; text-align: center; margin-bottom: 14px;
+  }
+  .blind-num { font-size: 38px; font-weight: 900; color: var(--accent); line-height: 1.1; margin-top: 4px; }
+  .slots-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  @media (max-width: 560px) { .slots-grid { grid-template-columns: repeat(2, 1fr); } }
+  .slot-btn {
+    border: 1px solid var(--line-strong); background: var(--card-soft); color: var(--text);
+    border-radius: 13px; padding: 12px 10px; cursor: pointer; text-align: center;
+    transition: all .14s ease; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .slot-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+  .slot-btn:disabled { cursor: default; }
+  .slot-btn.filled { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok-text); }
+  .slot-btn.bad-slot { background: var(--bad-soft); border-color: var(--bad-border); color: var(--bad-text); }
+  .slot-idx { font-size: 11px; font-weight: 800; color: var(--muted); }
+  .slot-val { font-size: 19px; font-weight: 900; }
+
+  /* 3. OYUN: BAYRAK BİLMECE */
+  .flag-stage {
+    background: var(--card-soft); border: 1px solid var(--line); border-radius: 15px;
+    padding: 18px; text-align: center; margin-bottom: 14px;
+  }
   .flag-img {
-    width: 120px; height: 80px; object-fit: cover; border-radius: 10px;
-    border: 1px solid var(--line); box-shadow: 0 4px 12px rgba(15,23,42,.08);
-    display: block; margin-top: 10px; background: #f1f5f9;
+    width: 190px; height: 126px; object-fit: cover; border-radius: 12px;
+    border: 1px solid var(--line-strong); box-shadow: 0 8px 22px rgba(15,23,42,.15);
+    display: inline-block; background: var(--card);
   }
-  .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; align-items: start; }
-  @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
-  .map-stage {
-    position: relative; width: 100%; height: 400px; border-radius: 14px;
-    overflow: hidden; border: 1px solid #cbd5e1; background: #dbeafe;
-    user-select: none; touch-action: none;
-  }
-  @media (max-width: 640px) { .map-stage { height: 320px; } }
-  .map-stage svg { width: 100%; height: 100%; display: block; }
-  .country-path { fill: #ffffff; stroke: #64748b; stroke-width: 0.9; cursor: pointer; transition: fill .12s ease; }
-  .country-path:hover { fill: #bfdbfe; }
-  .country-path.picked { fill: #93c5fd; stroke: #1d4ed8; stroke-width: 1.6; }
-  .country-path.correct { fill: #86efac !important; stroke: #15803d !important; stroke-width: 1.8; }
-  .country-path.wrong { fill: #fca5a5 !important; stroke: #b91c1c !important; stroke-width: 1.8; }
-  .map-zoom { position: absolute; right: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 6px; z-index: 5; }
-  .map-zoom button {
-    width: 32px; height: 32px; border-radius: 9px; border: 1px solid #cbd5e1;
-    background: rgba(255,255,255,.94); font-weight: 800; cursor: pointer; color: var(--text);
-  }
-  .map-tip {
-    position: absolute; left: 10px; top: 10px; z-index: 5;
-    background: rgba(15,23,42,.86); color: #fff; font-size: 12px; font-weight: 700;
-    padding: 5px 10px; border-radius: 8px; pointer-events: none;
-  }
-  .globe-wrap {
-    position: relative; width: 100%; height: 390px; border-radius: 14px;
-    overflow: hidden; border: 1px solid #1e293b;
-    background: radial-gradient(circle at 30% 25%, #1e3a8a, #090d16 72%);
-    touch-action: none;
-  }
-  #globeCanvas { width: 100%; height: 100%; display: block; cursor: grab; }
-  #globeCanvas:active { cursor: grabbing; }
-  .globe-hud {
-    position: absolute; left: 10px; top: 10px; right: 10px;
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    pointer-events: none; z-index: 4;
-  }
-  .globe-badge {
-    background: rgba(15, 23, 42, .78); color: #f8fafc; border: 1px solid rgba(255,255,255,.14);
-    font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 8px;
-  }
-  .globe-actions { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; z-index: 4; }
   .options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   @media (max-width: 520px) { .options { grid-template-columns: 1fr; } }
   .opt-btn {
-    border: 1px solid var(--line); background: #fff; border-radius: 12px;
-    padding: 11px 12px; text-align: left; font-weight: 700; font-size: 13px;
+    border: 1px solid var(--line-strong); background: var(--card); border-radius: 12px;
+    padding: 12px 14px; text-align: left; font-weight: 700; font-size: 13.5px;
     cursor: pointer; transition: all .12s ease; color: var(--text);
   }
   .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
-  .opt-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: #14532d; }
-  .opt-btn.wrong { background: var(--bad-soft); border-color: var(--bad); color: #7f1d1d; }
-  .feedback { margin-top: 12px; padding: 11px 13px; border-radius: 12px; font-size: 13px; font-weight: 600; display: none; }
+  .opt-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
+  .opt-btn.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad-text); }
+
+  /* 4. OYUN: FARKLI SAYIYI BULMACA (4x4 -> 25x25) */
+  .odd-board-wrap {
+    width: 100%; overflow: auto; border: 1px solid var(--line);
+    background: var(--card-soft); border-radius: 14px; padding: 10px;
+    max-height: 540px;
+  }
+  .odd-grid {
+    display: grid; gap: 3px; width: 100%; min-width: 300px;
+  }
+  .odd-cell {
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 6px; font-weight: 800; cursor: pointer;
+    display: grid; place-items: center; aspect-ratio: 1 / 1; padding: 0;
+    transition: background .1s ease, transform .08s ease;
+    user-select: none;
+  }
+  .odd-cell:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+  .odd-cell.found-ok { background: var(--ok) !important; color: #fff !important; border-color: var(--ok) !important; }
+  .odd-cell.found-bad { background: var(--bad) !important; color: #fff !important; border-color: var(--bad) !important; }
+
+  .feedback { margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; display: none; }
   .feedback.show { display: block; }
-  .feedback.ok { background: var(--ok-soft); color: #14532d; border: 1px solid #86efac; }
-  .feedback.bad { background: var(--bad-soft); color: #7f1d1d; border: 1px solid #fca5a5; }
-  .feedback.info { background: var(--accent-soft); color: #1e3a8a; border: 1px solid #bfdbfe; }
+  .feedback.ok { background: var(--ok-soft); color: var(--ok-text); border: 1px solid var(--ok-border); }
+  .feedback.bad { background: var(--bad-soft); color: var(--bad-text); border: 1px solid var(--bad-border); }
+  .feedback.info { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+
   .ranking { display: flex; flex-direction: column; gap: 7px; }
   .rank-row {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); background: #f8fafc; font-size: 13px;
+    padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card-soft); font-size: 13px;
   }
-  .rank-row.me { background: var(--accent-soft); border-color: #93c5fd; }
+  .rank-row.me { background: var(--accent-soft); border-color: var(--accent-border); }
   .rank-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
   .pos {
-    width: 24px; height: 24px; border-radius: 8px; background: #e2e8f0;
+    width: 24px; height: 24px; border-radius: 8px; background: var(--line);
     display: grid; place-items: center; font-weight: 800; font-size: 12px; flex-shrink: 0;
   }
   .rank-row:nth-child(1) .pos { background: #fde047; color: #713f12; }
-  .rank-row:nth-child(2) .pos { background: #e2e8f0; color: #1e293b; }
+  .rank-row:nth-child(2) .pos { background: #cbd5e1; color: #1e293b; }
   .rank-row:nth-child(3) .pos { background: #fed7aa; color: #7c2d12; }
   .r-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .r-sub { font-size: 11px; color: var(--muted); }
   .r-score { font-weight: 800; font-size: 14px; color: var(--accent); flex-shrink: 0; }
+
   .pill {
     display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
-    border-radius: 999px; font-size: 12px; font-weight: 700; background: #f1f5f9; color: #334155;
+    border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--card-soft); color: var(--text);
+    border: 1px solid var(--line);
   }
-  .pill.live { background: #dcfce7; color: #166534; }
-  .pill.warn { background: #fef3c7; color: #92400e; }
-  .pill.bad { background: #fee2e2; color: #991b1b; }
+  .pill.live { background: var(--ok-soft); color: var(--ok-text); border-color: var(--ok-border); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); }
+  .pill.bad { background: var(--bad-soft); color: var(--bad-text); border-color: var(--bad-border); }
+
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(15, 23, 42, .48);
+    position: fixed; inset: 0; background: rgba(2, 6, 23, .6); backdrop-filter: blur(3px);
     display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
   }
   .modal-backdrop.open { display: flex; }
   .modal {
     width: 100%; max-width: 760px; max-height: 88vh; overflow: auto;
-    background: #fff; border-radius: 18px; padding: 20px; box-shadow: 0 24px 60px rgba(15,23,42,.25);
+    background: var(--card); color: var(--text); border: 1px solid var(--line);
+    border-radius: 18px; padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.35);
   }
   .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
   .room-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
   .room-item {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-    padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #f8fafc;
+    padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card-soft);
   }
   .ban-banner {
-    background: var(--bad-soft); border: 1px solid #fca5a5; color: #7f1d1d;
+    background: var(--bad-soft); border: 1px solid var(--bad-border); color: var(--bad-text);
     border-radius: 14px; padding: 12px 16px; margin-bottom: 14px; font-size: 13px; font-weight: 600;
   }
   .divider { height: 1px; background: var(--line); margin: 14px 0; }
   .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .hidden { display: none !important; }
+  .switch-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -209,13 +321,14 @@
       <div class="logo">A</div>
       <div>
         <div class="title">At Bakalım</div>
-        <div class="subtitle">Tekli &amp; Çok Oyunculu Ülke, Başkent ve Bayrak Yarışı</div>
+        <div class="subtitle">Ne Kadar Taşır • Kör Sıralama • Bayrak Bilmece • Farklı Sayıyı Bul</div>
       </div>
     </div>
 
     <div class="top-actions">
       <span id="fbStatus" class="pill warn">Firebase bağlanıyor...</span>
-      <input id="playerNameInput" class="input" style="width:155px" maxlength="20" placeholder="Oyuncu adın" />
+      <input id="playerNameInput" class="input" style="width:150px" maxlength="20" placeholder="Oyuncu adın" />
+      <button id="themeToggleBtn" class="btn sm">🌙 Koyu Mod</button>
       <button id="openRoomsBtn" class="btn soft">Odalar</button>
       <button id="openAdminBtn" class="btn">Admin</button>
     </div>
@@ -226,25 +339,25 @@
   </div>
 
   <div class="modes">
-    <button class="mode-btn active" data-mode="country">
-      <span class="m-title">1. Ülke Bulma</span>
-      <span class="m-desc">İpucu ve haritadan ülkeyi bul</span>
+    <button class="mode-btn active" data-mode="weight">
+      <span class="m-title">1. Ne Kadar Taşır?</span>
+      <span class="m-desc">Tahmin et, plakayı sürükle &amp; test et</span>
     </button>
-    <button class="mode-btn" data-mode="capital">
-      <span class="m-title">2. Başkent Bulma</span>
-      <span class="m-desc">Ülkenin başkentini seç</span>
+    <button class="mode-btn" data-mode="blind">
+      <span class="m-title">2. Kör Sıralama</span>
+      <span class="m-desc">1-50 / 1-100 sayıları 10 kutuya diz</span>
     </button>
     <button class="mode-btn" data-mode="flag">
-      <span class="m-title">3. Bayrak Bulma</span>
-      <span class="m-desc">Bayrağa bakıp ülkeyi bil</span>
+      <span class="m-title">3. Bayrak Bilmece</span>
+      <span class="m-desc">Kolay, Orta, Zor &amp; Rastgele (10sn)</span>
     </button>
-    <button class="mode-btn" data-mode="globe3d">
-      <span class="m-title">4. 3D Küre Modu</span>
-      <span class="m-desc">3D dünyayı çevir ve ülkeyi seç</span>
+    <button class="mode-btn" data-mode="oddone">
+      <span class="m-title">4. Farklı Sayıyı Bul</span>
+      <span class="m-desc">4×4'ten 25×25'e farklı sayıyı yakala</span>
     </button>
   </div>
 
-  <div id="roomBanner" class="card hidden" style="padding:12px 16px; background:#eff6ff; border-color:#bfdbfe;">
+  <div id="roomBanner" class="card hidden" style="padding:12px 16px; background:var(--accent-soft); border-color:var(--accent-border);">
     <div class="row" style="justify-content:space-between;">
       <div class="row">
         <span class="pill live">ODA AKTİF</span>
@@ -253,6 +366,7 @@
         <span id="roomRoundLabel" class="pill">Tur 1/5</span>
       </div>
       <div class="row">
+        <span id="roomPlayersLive" class="muted"></span>
         <button id="roomNextBtn" class="btn primary sm hidden">Sonraki Tur</button>
         <button id="leaveRoomBtn" class="btn danger sm">Odadan Ayrıl</button>
       </div>
@@ -262,115 +376,141 @@
   <div class="grid-2">
     <div class="card">
       <div class="card-head">
-        <h2 id="gameHeading" class="card-title">Ülke Bulma</h2>
+        <h2 id="gameHeading" class="card-title">Ne Kadar Taşır?</h2>
         <div class="row">
-          <span id="roundPill" class="pill">Soru 1</span>
-          <button id="nextBtn" class="btn primary sm">Yeni Soru</button>
+          <span id="roundPill" class="pill">Tur 1</span>
+          <span id="modeScopePill" class="pill">Tek &amp; Arkadaşlarla</span>
         </div>
       </div>
 
       <div class="stats">
-        <div class="stat"><div class="k">Puan</div><div id="scoreVal" class="v">0</div></div>
-        <div class="stat"><div class="k">Doğru</div><div id="correctVal" class="v">0</div></div>
+        <div class="stat"><div class="k">Toplam Puan</div><div id="scoreVal" class="v">0</div></div>
+        <div class="stat"><div class="k">Doğru / Başarı</div><div id="correctVal" class="v">0</div></div>
         <div class="stat"><div class="k">Seri</div><div id="streakVal" class="v">0</div></div>
-        <div class="stat"><div class="k">Süre</div><div id="timerVal" class="v">20s</div></div>
+        <div class="stat"><div class="k">Süre / Durum</div><div id="timerVal" class="v">-</div></div>
       </div>
 
-      <div class="prompt-box">
-        <div id="promptTag" class="prompt-label">HEDEF ÜLKE</div>
-        <div id="promptMain" class="prompt-main">-</div>
-        <div id="promptSub" class="prompt-sub">-</div>
-        <img id="flagPreview" class="flag-img hidden" alt="Ülke bayrağı" />
-      </div>
-
-      <div id="mapContainer" class="hidden">
-        <div id="mapStage" class="map-stage">
-          <div id="mapTip" class="map-tip">Haritadan bir ülke seç</div>
-          <div class="map-zoom">
-            <button id="zoomInBtn" title="Yakınlaştır">+</button>
-            <button id="zoomOutBtn" title="Uzaklaştır">−</button>
-            <button id="zoomResetBtn" title="Sıfırla">↺</button>
-          </div>
-          <svg id="worldSvg" viewBox="0 0 1000 500" aria-label="Dünya Haritası">
-            <g id="mapViewport">
-              <path id="c-TR" class="country-path" data-code="TR" d="M558,188 L595,184 L615,192 L610,206 L572,208 L552,198 Z" />
-              <path id="c-DE" class="country-path" data-code="DE" d="M505,142 L526,138 L532,162 L512,168 L500,155 Z" />
-              <path id="c-FR" class="country-path" data-code="FR" d="M476,154 L502,152 L505,178 L478,182 L468,168 Z" />
-              <path id="c-IT" class="country-path" data-code="IT" d="M512,172 L528,174 L542,204 L532,210 L516,186 Z" />
-              <path id="c-ES" class="country-path" data-code="ES" d="M454,178 L480,178 L478,202 L452,200 Z" />
-              <path id="c-GB" class="country-path" data-code="GB" d="M466,126 L480,126 L482,148 L466,148 Z" />
-              <path id="c-SE" class="country-path" data-code="SE" d="M522,86 L540,82 L534,124 L518,122 Z" />
-              <path id="c-NO" class="country-path" data-code="NO" d="M502,84 L520,86 L512,124 L496,118 Z" />
-              <path id="c-PL" class="country-path" data-code="PL" d="M532,138 L558,138 L558,158 L532,158 Z" />
-              <path id="c-UA" class="country-path" data-code="UA" d="M560,144 L602,144 L598,168 L558,166 Z" />
-              <path id="c-GR" class="country-path" data-code="GR" d="M542,194 L556,194 L554,214 L540,212 Z" />
-              <path id="c-NL" class="country-path" data-code="NL" d="M494,140 L505,140 L505,152 L494,152 Z" />
-              <path id="c-CH" class="country-path" data-code="CH" d="M502,166 L516,166 L516,175 L502,175 Z" />
-              <path id="c-EG" class="country-path" data-code="EG" d="M556,222 L582,222 L582,250 L556,250 Z" />
-              <path id="c-MA" class="country-path" data-code="MA" d="M450,212 L474,210 L472,230 L448,228 Z" />
-              <path id="c-NG" class="country-path" data-code="NG" d="M494,256 L520,256 L520,280 L494,280 Z" />
-              <path id="c-KE" class="country-path" data-code="KE" d="M566,278 L586,278 L586,304 L566,304 Z" />
-              <path id="c-ZA" class="country-path" data-code="ZA" d="M536,346 L568,346 L562,378 L534,374 Z" />
-              <path id="c-JP" class="country-path" data-code="JP" d="M796,184 L814,178 L810,206 L792,206 Z" />
-              <path id="c-CN" class="country-path" data-code="CN" d="M680,174 L764,172 L758,226 L684,224 Z" />
-              <path id="c-IN" class="country-path" data-code="IN" d="M666,228 L704,228 L686,282 L672,282 Z" />
-              <path id="c-KR" class="country-path" data-code="KR" d="M774,192 L786,192 L784,208 L772,208 Z" />
-              <path id="c-SA" class="country-path" data-code="SA" d="M594,224 L628,226 L622,258 L590,250 Z" />
-              <path id="c-ID" class="country-path" data-code="ID" d="M736,298 L786,302 L782,318 L732,314 Z" />
-              <path id="c-TH" class="country-path" data-code="TH" d="M726,254 L744,254 L740,284 L724,282 Z" />
-              <path id="c-US" class="country-path" data-code="US" d="M148,156 L268,156 L262,208 L156,204 Z" />
-              <path id="c-CA" class="country-path" data-code="CA" d="M138,88 L284,88 L272,150 L146,150 Z" />
-              <path id="c-MX" class="country-path" data-code="MX" d="M164,210 L206,212 L214,244 L184,242 Z" />
-              <path id="c-BR" class="country-path" data-code="BR" d="M268,264 L334,268 L322,334 L262,324 Z" />
-              <path id="c-AR" class="country-path" data-code="AR" d="M256,334 L282,334 L268,412 L248,408 Z" />
-              <path id="c-CL" class="country-path" data-code="CL" d="M240,334 L252,334 L244,412 L236,410 Z" />
-              <path id="c-CO" class="country-path" data-code="CO" d="M236,262 L262,264 L254,292 L232,286 Z" />
-              <path id="c-AU" class="country-path" data-code="AU" d="M748,338 L814,338 L808,386 L744,382 Z" />
-              <path id="c-NZ" class="country-path" data-code="NZ" d="M846,382 L862,378 L854,406 L842,404 Z" />
-            </g>
-          </svg>
+      <!-- 1. OYUN: NE KADAR TAŞIR -->
+      <div id="gameWeight">
+        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+          <strong>1. Adım: Malzemeyi Seç</strong>
+          <span class="muted">Seçili malzemenin kaç kg taşıyacağını tahmin et, sonra plakaları üstüne sürükle.</span>
         </div>
-        <div class="row" style="margin-top:10px; justify-content:space-between;">
-          <span id="pickedCountryLabel" class="muted">Seçilen ülke: Yok</span>
-          <button id="confirmMapBtn" class="btn ok" disabled>Seçimi Onayla</button>
-        </div>
-      </div>
+        <div id="materialGrid" class="mat-grid"></div>
 
-      <div id="globeContainer" class="hidden">
-        <div class="globe-wrap">
-          <div class="globe-hud">
-            <span id="globeHint" class="globe-badge">3D Küreyi sürükleyip çevir • Noktaya veya alttan ülkeye tıkla</span>
-            <span id="globeHoverLabel" class="globe-badge">Odak: -</span>
-          </div>
-          <canvas id="globeCanvas"></canvas>
-          <div class="globe-actions">
-            <button id="globeSpinBtn" class="btn sm">Oto-Dönüş: Açık</button>
-            <button id="globeResetBtn" class="btn sm">Merkeze Al</button>
+        <div class="card" style="padding:14px; background:var(--card-soft); margin-bottom:12px;">
+          <div class="row" style="justify-content:space-between;">
+            <div>
+              <strong id="selectedMatTitle">Seçili Malzeme: -</strong>
+              <div id="selectedMatDesc" class="muted">-</div>
+            </div>
+            <div class="row">
+              <input id="weightGuessInput" type="number" min="1" max="5000" class="input" style="width:145px;" placeholder="Tahminin (kg)" />
+              <button id="lockGuessBtn" class="btn primary">Tahmini Kilitle</button>
+            </div>
           </div>
         </div>
-        <div class="row" style="margin-top:10px; justify-content:space-between;">
-          <span id="pickedGlobeLabel" class="muted">3D Küre Seçimi: Yok</span>
-          <button id="confirmGlobeBtn" class="btn ok" disabled>3D Seçimi Onayla</button>
+
+        <div id="dropArena" class="drop-arena">
+          <div class="row" style="justify-content:space-between; width:100%;">
+            <span id="guessStatusBadge" class="pill warn">Önce tahminini kilitle</span>
+            <span id="currentLoadBadge" class="pill">Yüklenen: 0 kg</span>
+          </div>
+
+          <div style="width:100%; display:flex; flex-direction:column; align-items:center; margin:10px 0;">
+            <div id="stackedPlates" class="stacked-plates"></div>
+            <div id="specimenPlank" class="specimen-plank">Malzeme Bekleniyor</div>
+          </div>
+
+          <div class="muted" style="font-size:12px;">Aşağıdaki ağırlık plakalarını sürükleyip bu alana bırak (veya mobilde plakaya dokun)</div>
+        </div>
+
+        <div id="plateRack" class="plate-rack"></div>
+
+        <div class="row" style="justify-content:space-between; margin-top:12px;">
+          <button id="resetWeightRoundBtn" class="btn sm">Aynı Malzemeyi Sıfırla</button>
+          <button id="finishWeightTestBtn" class="btn ok" disabled>Testi Bitir &amp; Puanla</button>
         </div>
       </div>
 
-      <div id="optionsContainer" class="options"></div>
+      <!-- 2. OYUN: 1-50 & 1-100 KÖR SIRALAMA -->
+      <div id="gameBlind" class="hidden">
+        <div class="row" style="justify-content:space-between; margin-bottom:12px;">
+          <div class="row">
+            <button id="blindRange50Btn" class="btn sm active-chip">1 - 50 Arası</button>
+            <button id="blindRange100Btn" class="btn sm">1 - 100 Arası</button>
+          </div>
+          <button id="newBlindGameBtn" class="btn primary sm">Yeni Kör Sıralama</button>
+        </div>
+
+        <div class="blind-current-box">
+          <div class="muted" style="font-weight:700;">GELEN RASTGELE SAYI (KÜÇÜKTEN BÜYÜĞE YERLEŞTİR)</div>
+          <div id="blindIncomingNum" class="blind-num">-</div>
+          <div id="blindSubInfo" class="muted" style="margin-top:4px;">10 kutuyu sırayı bozmadan doldur; araya sığmayan sayı gelirse elenirsin.</div>
+        </div>
+
+        <div id="blindSlotsGrid" class="slots-grid"></div>
+      </div>
+
+      <!-- 3. OYUN: BAYRAK BİLMECE -->
+      <div id="gameFlag" class="hidden">
+        <div class="row" style="justify-content:space-between; margin-bottom:12px;">
+          <div class="row">
+            <button class="btn sm flag-diff-btn active-chip" data-diff="easy">Kolay</button>
+            <button class="btn sm flag-diff-btn" data-diff="medium">Orta</button>
+            <button class="btn sm flag-diff-btn" data-diff="hard">Zor</button>
+            <button class="btn sm flag-diff-btn" data-diff="random">Rastgele</button>
+          </div>
+          <div class="row">
+            <label class="switch-label">
+              <input id="flagAutoNextChk" type="checkbox" checked />
+              <span>Kendiliğinden Geç</span>
+            </label>
+            <button id="flagManualNextBtn" class="btn primary sm">Sonraki Bayrak</button>
+          </div>
+        </div>
+
+        <div class="flag-stage">
+          <img id="flagImg" class="flag-img" alt="Ülke Bayrağı" />
+          <div id="flagDiffTag" class="muted" style="margin-top:8px; font-weight:700;">Zorluk: Kolay • 10 Saniye</div>
+        </div>
+
+        <div id="flagOptions" class="options"></div>
+      </div>
+
+      <!-- 4. OYUN: FARKLI SAYIYI BULMACA -->
+      <div id="gameOddOne" class="hidden">
+        <div class="row" style="justify-content:space-between; margin-bottom:12px;">
+          <div class="row">
+            <span id="oddGridSizePill" class="pill live">4 × 4 Kare</span>
+            <span id="oddPairPill" class="pill">Hedef: -</span>
+          </div>
+          <button id="restartOddBtn" class="btn primary sm">4×4'ten Başlat</button>
+        </div>
+
+        <div class="odd-board-wrap">
+          <div id="oddGrid" class="odd-grid"></div>
+        </div>
+      </div>
+
       <div id="feedbackBox" class="feedback"></div>
     </div>
 
+    <!-- SAĞ PANEL: HERKESİN ONLİNE GÜNLÜK SIRALAMASI -->
     <div class="card">
       <div class="card-head">
-        <h2 class="card-title">Günlük Sıralama</h2>
-        <span id="boardTag" class="pill">Bugün</span>
+        <h2 class="card-title">Online Günlük Sıralama</h2>
+        <span id="boardTag" class="pill live">Canlı</span>
       </div>
       <p class="muted" style="margin-top:-6px; margin-bottom:12px;">
-        Firebase bağlıysa canlı günlük skor tablosu görünür; bağlı değilse yerel sıralama çalışır.
+        Tüm oyunculardan gelen günlük toplam puanlar ve başarı sayıları anlık listelenir.
       </p>
       <div id="leaderboardList" class="ranking"></div>
     </div>
   </div>
 </div>
 
+<!-- ÇOK OYUNCULU ODALAR MODALI (1. ve 3. Oyun) -->
 <div id="roomsModal" class="modal-backdrop">
   <div class="modal">
     <div class="modal-head">
@@ -378,12 +518,16 @@
       <button id="closeRoomsBtn" class="btn sm">Kapat</button>
     </div>
     <div class="row">
-      <input id="newRoomName" class="input" style="flex:1; min-width:160px;" maxlength="28" placeholder="Oda adı (ör. Dünya Turu)" />
+      <input id="newRoomName" class="input" style="flex:1; min-width:160px;" maxlength="28" placeholder="Oda adı (ör. Kapışma Odası)" />
       <select id="newRoomMode" class="select">
-        <option value="country">Ülke Bulma</option>
-        <option value="capital">Başkent Bulma</option>
-        <option value="flag">Bayrak Bulma</option>
-        <option value="globe3d">3D Küre Modu</option>
+        <option value="weight">1. Ne Kadar Taşır?</option>
+        <option value="flag">3. Bayrak Bilmece</option>
+      </select>
+      <select id="newRoomFlagDiff" class="select">
+        <option value="random">Bayrak: Rastgele</option>
+        <option value="easy">Bayrak: Kolay</option>
+        <option value="medium">Bayrak: Orta</option>
+        <option value="hard">Bayrak: Zor</option>
       </select>
       <button id="createRoomBtn" class="btn primary">Oda Kur</button>
     </div>
@@ -396,6 +540,7 @@
   </div>
 </div>
 
+<!-- ADMIN PANELİ MODALI -->
 <div id="adminModal" class="modal-backdrop">
   <div class="modal">
     <div class="modal-head">
@@ -419,9 +564,9 @@
         </div>
       </div>
       <div class="stats" style="grid-template-columns: repeat(4, 1fr);">
-        <div class="stat"><div class="k">Ülke Sayısı</div><div id="admCountryCount" class="v">0</div></div>
+        <div class="stat"><div class="k">Malzeme</div><div id="admMatCount" class="v">0</div></div>
         <div class="stat"><div class="k">Aktif Oda</div><div id="admRoomCount" class="v">0</div></div>
-        <div class="stat"><div class="k">Günlük Skor</div><div id="admScoreCount" class="v">0</div></div>
+        <div class="stat"><div class="k">Günlük Oyuncu</div><div id="admScoreCount" class="v">0</div></div>
         <div class="stat"><div class="k">Banlı İsim</div><div id="admBanCount" class="v">0</div></div>
       </div>
       <div class="divider"></div>
@@ -451,46 +596,81 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
 
 <script>
-const COUNTRIES = [
-  { code: "TR", name: "Türkiye", capital: "Ankara", continent: "Avrupa / Asya", hint: "İki kıtada toprağı bulunur; boğazları Karadeniz ile Akdeniz'i bağlar.", lat: 39.0, lon: 35.0 },
-  { code: "DE", name: "Almanya", capital: "Berlin", continent: "Avrupa", hint: "Orta Avrupa'da yer alır; otomobil mühendisliği ve Ren Nehri ile bilinir.", lat: 51.1, lon: 10.4 },
-  { code: "FR", name: "Fransa", capital: "Paris", continent: "Avrupa", hint: "Batı Avrupa ülkesidir; Eyfel Kulesi ve Louvre Müzesi ile tanınır.", lat: 46.2, lon: 2.2 },
-  { code: "IT", name: "İtalya", capital: "Roma", continent: "Avrupa", hint: "Akdeniz'e uzanan çizme biçimli yarımada ülkesidir.", lat: 41.9, lon: 12.6 },
-  { code: "ES", name: "İspanya", capital: "Madrid", continent: "Avrupa", hint: "İber Yarımadası'nda bulunur; Flamenko ve Akdeniz kıyılarıyla bilinir.", lat: 40.4, lon: -3.7 },
-  { code: "GB", name: "Birleşik Krallık", capital: "Londra", continent: "Avrupa", hint: "Büyük Britanya ve Kuzey İrlanda'dan oluşan ada ülkesidir.", lat: 54.0, lon: -2.0 },
-  { code: "SE", name: "İsveç", capital: "Stokholm", continent: "Avrupa", hint: "İskandinav Yarımadası'nın doğusunda yer alır; binlerce gölü ve adası vardır.", lat: 60.1, lon: 18.6 },
-  { code: "NO", name: "Norveç", capital: "Oslo", continent: "Avrupa", hint: "Derin fiyortları ve uzun Atlantik kıyı şeridiyle tanınır.", lat: 60.5, lon: 8.5 },
-  { code: "PL", name: "Polonya", capital: "Varşova", continent: "Avrupa", hint: "Orta Avrupa'da Baltık Denizi'ne kıyısı olan ülkedir.", lat: 51.9, lon: 19.1 },
-  { code: "UA", name: "Ukrayna", capital: "Kiev", continent: "Avrupa", hint: "Doğu Avrupa'da geniş bozkırları ve Karadeniz kıyısı bulunan ülkedir.", lat: 48.4, lon: 31.2 },
-  { code: "GR", name: "Yunanistan", capital: "Atina", continent: "Avrupa", hint: "Ege ve İyon denizlerinde çok sayıda adası bulunan Balkan ülkesidir.", lat: 39.1, lon: 21.8 },
-  { code: "NL", name: "Hollanda", capital: "Amsterdam", continent: "Avrupa", hint: "Alçak rakımlı ovaları, kanalları ve yel değirmenleriyle bilinir.", lat: 52.1, lon: 5.3 },
-  { code: "CH", name: "İsviçre", capital: "Bern", continent: "Avrupa", hint: "Alpler'in kalbinde yer alan, dağlık ve dört resmi dilli ülkedir.", lat: 46.8, lon: 8.2 },
-  { code: "EG", name: "Mısır", capital: "Kahire", continent: "Afrika", hint: "Nil Nehri ve antik piramitleriyle tanınan Kuzey Afrika ülkesidir.", lat: 26.8, lon: 30.8 },
-  { code: "MA", name: "Fas", capital: "Rabat", continent: "Afrika", hint: "Kuzeybatı Afrika'da Atlas Okyanusu ve Akdeniz'e kıyısı vardır.", lat: 31.8, lon: -7.1 },
-  { code: "NG", name: "Nijerya", capital: "Abuja", continent: "Afrika", hint: "Batı Afrika'da yer alır; Afrika'nın en kalabalık ülkesidir.", lat: 9.1, lon: 8.7 },
-  { code: "KE", name: "Kenya", capital: "Nairobi", continent: "Afrika", hint: "Doğu Afrika'da Hint Okyanusu kıyısında ve safarileriyle ünlüdür.", lat: -0.02, lon: 37.9 },
-  { code: "ZA", name: "Güney Afrika", capital: "Pretoria", continent: "Afrika", hint: "Afrika kıtasının en güney ucunda yer alır; Ümit Burnu buradadır.", lat: -30.6, lon: 22.9 },
-  { code: "JP", name: "Japonya", capital: "Tokyo", continent: "Asya", hint: "Büyük Okyanus'ta adalardan oluşan Doğu Asya ülkesidir.", lat: 36.2, lon: 138.2 },
-  { code: "CN", name: "Çin", capital: "Pekin", continent: "Asya", hint: "Doğu Asya'da geniş coğrafyaya sahip, Çin Seddi ile bilinen ülkedir.", lat: 35.9, lon: 104.2 },
-  { code: "IN", name: "Hindistan", capital: "Yeni Delhi", continent: "Asya", hint: "Güney Asya'da büyük bir yarımada ülkesidir; Himalaya'ların güneyindedir.", lat: 20.6, lon: 78.9 },
-  { code: "KR", name: "Güney Kore", capital: "Seul", continent: "Asya", hint: "Kore Yarımadası'nın güneyinde yer alan teknoloji odaklı ülkedir.", lat: 35.9, lon: 127.8 },
-  { code: "SA", name: "Suudi Arabistan", capital: "Riyad", continent: "Asya", hint: "Arap Yarımadası'nın büyük bölümünü kaplayan Orta Doğu ülkesidir.", lat: 23.9, lon: 45.1 },
-  { code: "ID", name: "Endonezya", capital: "Cakarta", continent: "Asya", hint: "Binlerce adadan oluşan dünyanın en büyük takımada ülkelerindendir.", lat: -0.8, lon: 113.9 },
-  { code: "TH", name: "Tayland", capital: "Bangkok", continent: "Asya", hint: "Güneydoğu Asya'da Çinhindi Yarımadası'nda yer alır.", lat: 15.9, lon: 100.9 },
-  { code: "US", name: "Amerika Birleşik Devletleri", capital: "Washington, D.C.", continent: "Kuzey Amerika", hint: "Kuzey Amerika'da Atlas ve Büyük Okyanus arasında uzanan federal ülkedir.", lat: 37.1, lon: -95.7 },
-  { code: "CA", name: "Kanada", capital: "Ottawa", continent: "Kuzey Amerika", hint: "Kuzey Amerika'nın kuzeyinde yer alan, yüzölçümü çok büyük ülkedir.", lat: 56.1, lon: -106.3 },
-  { code: "MX", name: "Meksika", capital: "Meksiko", continent: "Kuzey Amerika", hint: "ABD'nin güneyinde yer alan, antik Maya ve Aztek mirasına sahip ülkedir.", lat: 23.6, lon: -102.5 },
-  { code: "BR", name: "Brezilya", capital: "Brasília", continent: "Güney Amerika", hint: "Güney Amerika'nın en büyük ülkesidir; Amazon Havzası buradadır.", lat: -14.2, lon: -51.9 },
-  { code: "AR", name: "Arjantin", capital: "Buenos Aires", continent: "Güney Amerika", hint: "Güney Amerika'nın güneyinde And Dağları ile Atlas Okyanusu arasındadır.", lat: -38.4, lon: -63.6 },
-  { code: "CL", name: "Şili", capital: "Santiago", continent: "Güney Amerika", hint: "Güney Amerika'nın batısında, And Dağları boyunca uzanan ince uzun ülkedir.", lat: -35.7, lon: -71.5 },
-  { code: "CO", name: "Kolombiya", capital: "Bogotá", continent: "Güney Amerika", hint: "Güney Amerika'nın kuzeybatısında hem Pasifik hem Karayip kıyısı vardır.", lat: 4.6, lon: -74.1 },
-  { code: "AU", name: "Avustralya", capital: "Kanberra", continent: "Okyanusya", hint: "Hem kıta hem ülke olan güney yarımküre ülkesidir.", lat: -25.3, lon: 133.8 },
-  { code: "NZ", name: "Yeni Zelanda", capital: "Wellington", continent: "Okyanusya", hint: "Güneybatı Pasifik'te Kuzey ve Güney adalarından oluşan ülkedir.", lat: -40.9, lon: 174.9 }
+/* ==================== TEMA (AÇIK / KOYU MOD) ==================== */
+const themeToggleBtn = document.getElementById("themeToggleBtn");
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("atbakalim_theme", theme);
+  themeToggleBtn.textContent = theme === "dark" ? "☀️ Açık Mod" : "🌙 Koyu Mod";
+}
+applyTheme(localStorage.getItem("atbakalim_theme") || "light");
+themeToggleBtn.addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  applyTheme(cur === "dark" ? "light" : "dark");
+});
+
+/* ==================== 1. OYUN VERİSİ: NE KADAR TAŞIR MALZEMELERİ ==================== */
+const MATERIALS = [
+  { id: "cam_bardak", name: "İnce Cam Bardak", spec: "3 mm soda-kireç cam gövde", breakWeight: 18 },
+  { id: "karton_kutu", name: "Oluklu Karton Kutu", spec: "Çift oluklu standart koli", breakWeight: 34 },
+  { id: "yumurta_viyol", name: "30'lu Yumurta Viyolü", spec: "Karton viyol + dolu yumurtalar", breakWeight: 42 },
+  { id: "plastik_tabure", name: "Plastik Tabure", spec: "Polipropilen ev tipi tabure", breakWeight: 95 },
+  { id: "cam_raf", name: "Temperli Cam Raf", spec: "6 mm temperli vitrin camı", breakWeight: 135 },
+  { id: "cam_kereste", name: "Çam Kereste Kalas", spec: "5×10 cm kesit, 1 m açıklık", breakWeight: 260 },
+  { id: "aluminyum_profil", name: "Alüminyum Kutu Profil", spec: "40×40×2 mm 6063 alaşım", breakWeight: 440 },
+  { id: "mese_kirisi", name: "Meşe Ahşap Kiriş", spec: "8×8 cm fırınlanmış sert meşe", breakWeight: 680 },
+  { id: "beton_parke", name: "Beton Kilit Parke", spec: "8 cm kalınlık C30 beton taş", breakWeight: 1150 },
+  { id: "celik_profil", name: "Çelik IPE-100 Profil", spec: "S235JR yapı çeliği kiriş", breakWeight: 1850 }
+];
+const WEIGHT_PLATES = [1, 5, 10, 25, 50, 100, 250, 500];
+
+/* ==================== 3. OYUN VERİSİ: BAYRAK BİLMECE HAVUZU ==================== */
+const FLAGS_EASY = [
+  { code: "TR", name: "Türkiye" }, { code: "DE", name: "Almanya" }, { code: "FR", name: "Fransa" },
+  { code: "IT", name: "İtalya" }, { code: "ES", name: "İspanya" }, { code: "GB", name: "Birleşik Krallık" },
+  { code: "US", name: "Amerika Birleşik Devletleri" }, { code: "BR", name: "Brezilya" }, { code: "AR", name: "Arjantin" },
+  { code: "JP", name: "Japonya" }, { code: "KR", name: "Güney Kore" }, { code: "CN", name: "Çin" },
+  { code: "RU", name: "Rusya" }, { code: "CA", name: "Kanada" }, { code: "GR", name: "Yunanistan" },
+  { code: "AZ", name: "Azerbaycan" }, { code: "NL", name: "Hollanda" }, { code: "PT", name: "Portekiz" },
+  { code: "SE", name: "İsveç" }, { code: "CH", name: "İsviçre" }
 ];
 
+const FLAGS_MEDIUM = [
+  { code: "NO", name: "Norveç" }, { code: "FI", name: "Finlandiya" }, { code: "DK", name: "Danimarka" },
+  { code: "PL", name: "Polonya" }, { code: "UA", name: "Ukrayna" }, { code: "RO", name: "Romanya" },
+  { code: "BG", name: "Bulgaristan" }, { code: "HR", name: "Hırvatistan" }, { code: "RS", name: "Sırbistan" },
+  { code: "CZ", name: "Çekya" }, { code: "HU", name: "Macaristan" }, { code: "AT", name: "Avusturya" },
+  { code: "BE", name: "Belçika" }, { code: "IE", name: "İrlanda" }, { code: "MX", name: "Meksika" },
+  { code: "CL", name: "Şili" }, { code: "CO", name: "Kolombiya" }, { code: "PE", name: "Peru" },
+  { code: "EG", name: "Mısır" }, { code: "MA", name: "Fas" }, { code: "ZA", name: "Güney Afrika" },
+  { code: "NG", name: "Nijerya" }, { code: "KE", name: "Kenya" }, { code: "SA", name: "Suudi Arabistan" },
+  { code: "IN", name: "Hindistan" }, { code: "ID", name: "Endonezya" }, { code: "TH", name: "Tayland" },
+  { code: "VN", name: "Vietnam" }, { code: "AU", name: "Avustralya" }, { code: "NZ", name: "Yeni Zelanda" }
+];
+
+/* Gerçekten zor ülkeler ve birbirine benzeyen/az bilinen bayraklar */
+const FLAGS_HARD = [
+  { code: "NR", name: "Nauru" }, { code: "TV", name: "Tuvalu" }, { code: "KI", name: "Kiribati" },
+  { code: "PW", name: "Palau" }, { code: "FM", name: "Mikronezya" }, { code: "MH", name: "Marshall Adaları" },
+  { code: "VU", name: "Vanuatu" }, { code: "SB", name: "Solomon Adaları" }, { code: "TO", name: "Tonga" },
+  { code: "WS", name: "Samoa" }, { code: "SZ", name: "Esvatini" }, { code: "LS", name: "Lesotho" },
+  { code: "KM", name: "Komorlar" }, { code: "ST", name: "São Tomé ve Príncipe" }, { code: "GW", name: "Gine-Bissau" },
+  { code: "GQ", name: "Ekvator Ginesi" }, { code: "DJ", name: "Cibuti" }, { code: "ER", name: "Eritre" },
+  { code: "MR", name: "Moritanya" }, { code: "BF", name: "Burkina Faso" }, { code: "BI", name: "Burundi" },
+  { code: "MW", name: "Malavi" }, { code: "ZM", name: "Zambiya" }, { code: "ZW", name: "Zimbabve" },
+  { code: "BT", name: "Butan" }, { code: "TL", name: "Doğu Timor" }, { code: "BN", name: "Brunei" },
+  { code: "LA", name: "Laos" }, { code: "KG", name: "Kırgızistan" }, { code: "TJ", name: "Tacikistan" },
+  { code: "TM", name: "Türkmenistan" }, { code: "SR", name: "Surinam" }, { code: "GY", name: "Guyana" },
+  { code: "BZ", name: "Belize" }, { code: "VC", name: "Saint Vincent ve Grenadinler" }, { code: "LC", name: "Saint Lucia" },
+  { code: "GD", name: "Grenada" }, { code: "DM", name: "Dominika" }, { code: "AG", name: "Antigua ve Barbuda" },
+  { code: "KN", name: "Saint Kitts ve Nevis" }
+];
+
+const ALL_FLAGS = [...FLAGS_EASY, ...FLAGS_MEDIUM, ...FLAGS_HARD];
+
+/* ==================== FIREBASE BAĞLANTISI ==================== */
 const firebaseConfig = {
   apiKey: "AIzaSyBceq_nsc_FSC-ozUC8YypA9Qdpi6-g8ho",
   authDomain: "atbakalim.firebaseapp.com",
@@ -504,6 +684,8 @@ const firebaseConfig = {
 
 let db = null;
 let firebaseReady = false;
+let authenticatedUser = null;
+let databaseConnected = false;
 let lastDbErrorCode = "";
 const fbStatusEl = document.getElementById("fbStatus");
 
@@ -524,92 +706,70 @@ function reportDbError(context, err) {
   }
 }
 
-let authenticatedUser = null;
-let databaseConnected = false;
-
 function refreshFirebaseStatus() {
   firebaseReady = Boolean(db && authenticatedUser && databaseConnected);
-
-  if (!db) {
-    setDbStatus("Firebase ayarı eksik", "warn");
-  } else if (!databaseConnected) {
-    setDbStatus("Firebase bağlantısı bekleniyor", "warn");
-  } else if (!authenticatedUser) {
-    setDbStatus("Firebase giriş hatası", "bad");
-  } else {
-    setDbStatus("Firebase Bağlı", "live");
-  }
+  if (!db) setDbStatus("Firebase ayarı eksik", "warn");
+  else if (!databaseConnected) setDbStatus("Firebase bağlantısı bekleniyor", "warn");
+  else if (!authenticatedUser) setDbStatus("Firebase giriş hatası", "bad");
+  else setDbStatus("Firebase Canlı", "live");
 }
 
 const authPromise = (async function initFirebaseAndAuth() {
   if (typeof firebase === "undefined" || !firebaseConfig.apiKey) {
-    setDbStatus("Firebase ayarı bulunamadı", "warn");
+    setDbStatus("Yerel Mod", "warn");
     return null;
   }
-
   try {
-    const app = firebase.apps.length
-      ? firebase.app()
-      : firebase.initializeApp(firebaseConfig);
-
+    const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
     db = app.database();
-
-    db.ref(".info/connected").on(
-      "value",
-      snapshot => {
-        databaseConnected = snapshot.val() === true;
-        refreshFirebaseStatus();
-      },
-      error => reportDbError("info_connected", error)
-    );
+    db.ref(".info/connected").on("value", snap => {
+      databaseConnected = snap.val() === true;
+      refreshFirebaseStatus();
+    }, err => reportDbError("info_connected", err));
 
     const auth = app.auth();
     authenticatedUser = auth.currentUser;
-
     if (!authenticatedUser) {
-      const credential = await auth.signInAnonymously();
-      authenticatedUser = credential.user;
+      const cred = await auth.signInAnonymously();
+      authenticatedUser = cred.user;
     }
-
-    if (!authenticatedUser) {
-      throw new Error("Anonim kullanıcı oluşturulamadı.");
-    }
-
     refreshFirebaseStatus();
     return authenticatedUser;
-  } catch (error) {
+  } catch (err) {
     authenticatedUser = null;
     firebaseReady = false;
-    reportDbError("firebase_init_or_auth", error);
+    reportDbError("firebase_init", err);
     return null;
   }
 })();
 
-function ensureAuth() {
-  return authPromise;
-}
+function ensureAuth() { return authPromise; }
+ensureAuth().then(ok => { if (ok) subscribeLeaderboard(); });
 
-ensureAuth().then((ok) => {
-  if (ok) subscribeLeaderboard();
-});
-
+/* ==================== ORTAK YARDIMCILAR & BAN SİSTEMİ ==================== */
 function todayKey() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
-function normalizeName(str) {
-  return String(str || "").trim().toLocaleLowerCase("tr");
+function normalizeName(str) { return String(str || "").trim().toLocaleLowerCase("tr"); }
+function safeKey(str) { return String(str || "oyuncu").toLowerCase().replace(/[^a-z0-9_-]/g, "_").slice(0, 32) || "oyuncu"; }
+function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
 }
-function getLocalBannedNames() {
-  try { return JSON.parse(localStorage.getItem("atbakalim_banned_names") || "{}"); } catch (_) { return {}; }
+function trackEvent(name, params = {}) {
+  try { if (typeof gtag === "function") gtag("event", name, params); } catch (_) {}
 }
-function saveLocalBannedNames(obj) {
-  try { localStorage.setItem("atbakalim_banned_names", JSON.stringify(obj || {})); } catch (_) {}
-}
+
+function getLocalBannedNames() { try { return JSON.parse(localStorage.getItem("atbakalim_banned_names") || "{}"); } catch (_) { return {}; } }
+function saveLocalBannedNames(obj) { try { localStorage.setItem("atbakalim_banned_names", JSON.stringify(obj || {})); } catch (_) {} }
 let remoteBannedNames = {};
-function getAllBannedNames() {
-  return { ...getLocalBannedNames(), ...(remoteBannedNames || {}) };
-}
+function getAllBannedNames() { return { ...getLocalBannedNames(), ...(remoteBannedNames || {}) }; }
 function isNameBanned(name) {
   const norm = normalizeName(name);
   if (!norm) return false;
@@ -618,15 +778,15 @@ function isNameBanned(name) {
 
 const playerNameInput = document.getElementById("playerNameInput");
 playerNameInput.value = localStorage.getItem("atbakalim_name") || "Oyuncu";
+function getPlayerName() { return (playerNameInput.value || "").trim() || "Oyuncu"; }
 
 function syncBanUIForCurrentPlayer() {
-  const current = (playerNameInput.value || "").trim() || "Oyuncu";
+  const current = getPlayerName();
   const banned = isNameBanned(current);
   document.getElementById("bannedNameText").textContent = current;
   document.getElementById("banNotice").classList.toggle("hidden", !banned);
   if (banned && state.roomId) leaveRoom();
 }
-
 playerNameInput.addEventListener("change", () => {
   const val = playerNameInput.value.trim() || "Oyuncu";
   playerNameInput.value = val;
@@ -636,62 +796,38 @@ playerNameInput.addEventListener("change", () => {
 });
 playerNameInput.addEventListener("input", syncBanUIForCurrentPlayer);
 
-function getPlayerName() {
-  return (playerNameInput.value || "").trim() || "Oyuncu";
-}
-
+/* ==================== GENEL OYUN DURUMU ==================== */
 const state = {
-  mode: "country", score: 0, correct: 0, streak: 0, round: 1,
-  timeLeft: 20, timerId: null, answered: false, currentTarget: null,
-  options: [], pickedMapCode: null, pickedGlobeCode: null,
-  roomId: null, roomData: null, roomRef: null, isRoomHost: false
+  mode: "weight",
+  score: 0,
+  correct: 0,
+  streak: 0,
+  round: 1,
+  timerId: null,
+  autoNextTimer: null,
+  timeLeft: 0,
+  roomId: null,
+  roomData: null,
+  roomRef: null,
+  isRoomHost: false
 };
 let latestLeaderboardList = [];
 
-function trackEvent(name, params = {}) {
-  try { if (typeof gtag === "function") gtag("event", name, params); } catch (_) {}
-}
-function shuffle(arr) {
-  const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-function pickRandomCountry(excludeCode = null) {
-  const pool = excludeCode ? COUNTRIES.filter(c => c.code !== excludeCode) : COUNTRIES;
-  return pool[Math.floor(Math.random() * pool.length)];
-}
-function startTimer() {
+function clearAllTimers() {
   clearInterval(state.timerId);
-  state.timeLeft = 20;
-  document.getElementById("timerVal").textContent = `${state.timeLeft}s`;
-  state.timerId = setInterval(() => {
-    if (state.answered) return;
-    state.timeLeft -= 1;
-    document.getElementById("timerVal").textContent = `${Math.max(0, state.timeLeft)}s`;
-    if (state.timeLeft <= 0) {
-      clearInterval(state.timerId);
-      handleTimeout();
-    }
-  }, 1000);
+  clearTimeout(state.autoNextTimer);
+  state.timerId = null;
+  state.autoNextTimer = null;
 }
-function handleTimeout() {
-  if (state.answered) return;
-  state.answered = true;
-  state.streak = 0;
-  updateStatsUI();
-  showFeedback(`Süre doldu! Doğru cevap: ${state.currentTarget.name} (${state.currentTarget.capital}).`, "bad");
-  highlightAnswers(null);
-  if (state.roomId && state.roomData) submitRoomScore(0, false);
-}
-function updateStatsUI() {
+
+function updateStatsUI(timerText = "-") {
   document.getElementById("scoreVal").textContent = state.score;
   document.getElementById("correctVal").textContent = state.correct;
   document.getElementById("streakVal").textContent = state.streak;
-  document.getElementById("roundPill").textContent = `Soru ${state.round}`;
+  document.getElementById("roundPill").textContent = `Tur ${state.round}`;
+  document.getElementById("timerVal").textContent = timerText;
 }
+
 function showFeedback(msg, type = "info") {
   const box = document.getElementById("feedbackBox");
   box.textContent = msg;
@@ -702,317 +838,661 @@ function clearFeedback() {
   box.textContent = "";
   box.className = "feedback";
 }
+
+function addPoints(pts, isSuccess = true, modeTag = state.mode) {
+  if (pts > 0) state.score += pts;
+  if (isSuccess) {
+    state.correct += 1;
+    state.streak += 1;
+  } else {
+    state.streak = 0;
+  }
+  updateStatsUI(document.getElementById("timerVal").textContent);
+  saveScoreToLeaderboard(modeTag);
+  if (state.roomId && state.roomData) {
+    submitRoomScore(pts, isSuccess);
+  }
+}
+
+/* ==================== MOD GEÇİŞLERİ ==================== */
 function setMode(newMode, fromRoom = false) {
+  clearAllTimers();
+  clearFeedback();
   state.mode = newMode;
-  document.querySelectorAll(".mode-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.mode === newMode));
-  const headings = { country: "Ülke Bulma", capital: "Başkent Bulma", flag: "Bayrak Bulma", globe3d: "3D Küre Modu" };
-  document.getElementById("gameHeading").textContent = headings[newMode] || "At Bakalım";
-  document.getElementById("mapContainer").classList.toggle("hidden", newMode !== "country");
-  document.getElementById("globeContainer").classList.toggle("hidden", newMode !== "globe3d");
-  document.getElementById("optionsContainer").classList.toggle("hidden", newMode === "country" || newMode === "globe3d");
-  if (newMode === "globe3d") { initGlobeOnce(); resizeGlobe(); }
-  if (!fromRoom) nextQuestion();
+
+  document.querySelectorAll(".mode-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.mode === newMode);
+  });
+
+  const meta = {
+    weight: { title: "1. Ne Kadar Taşır?", scope: "Tek & Arkadaşlarla" },
+    blind:  { title: "2. 1-50 & 1-100 Kör Sıralama", scope: "Tek Oyunculu" },
+    flag:   { title: "3. Bayrak Bilmece", scope: "Tek & Arkadaşlarla" },
+    oddone: { title: "4. Farklı Sayıyı Bulmaca", scope: "Tek Oyunculu" }
+  };
+  document.getElementById("gameHeading").textContent = meta[newMode].title;
+  document.getElementById("modeScopePill").textContent = meta[newMode].scope;
+
+  document.getElementById("gameWeight").classList.toggle("hidden", newMode !== "weight");
+  document.getElementById("gameBlind").classList.toggle("hidden", newMode !== "blind");
+  document.getElementById("gameFlag").classList.toggle("hidden", newMode !== "flag");
+  document.getElementById("gameOddOne").classList.toggle("hidden", newMode !== "oddone");
+
+  if (!fromRoom && state.roomId && state.roomData && state.roomData.mode !== newMode) {
+    leaveRoom();
+  }
+
+  if (newMode === "weight") {
+    initWeightGame();
+  } else if (newMode === "blind") {
+    startBlindGame();
+  } else if (newMode === "flag") {
+    nextFlagQuestion();
+  } else if (newMode === "oddone") {
+    startOddOneGame(true);
+  }
   trackEvent("select_game_mode", { mode: newMode });
 }
-document.querySelectorAll(".mode-btn").forEach(btn => btn.addEventListener("click", () => setMode(btn.dataset.mode)));
 
-function nextQuestion(forcedCountryCode = null) {
-  clearFeedback();
-  state.answered = false;
-  state.pickedMapCode = null;
-  state.pickedGlobeCode = null;
-  document.querySelectorAll(".country-path").forEach(p => p.classList.remove("picked", "correct", "wrong"));
-  document.getElementById("pickedCountryLabel").textContent = "Seçilen ülke: Yok";
-  document.getElementById("confirmMapBtn").disabled = true;
-  document.getElementById("pickedGlobeLabel").textContent = "3D Küre Seçimi: Yok";
-  document.getElementById("confirmGlobeBtn").disabled = true;
+document.querySelectorAll(".mode-btn").forEach(btn => {
+  btn.addEventListener("click", () => setMode(btn.dataset.mode));
+});
 
-  const target = forcedCountryCode
-    ? (COUNTRIES.find(c => c.code === forcedCountryCode) || pickRandomCountry(state.currentTarget?.code))
-    : pickRandomCountry(state.currentTarget?.code);
-  state.currentTarget = target;
-  state.options = shuffle([target, ...shuffle(COUNTRIES.filter(c => c.code !== target.code)).slice(0, 3)]);
+/* ==================== 1. OYUN: NE KADAR TAŞIR (SÜRÜKLE-BIRAK PLAKA) ==================== */
+const weightState = {
+  selectedMat: MATERIALS[0],
+  guessLocked: false,
+  guessValue: 0,
+  currentLoad: 0,
+  broken: false,
+  finished: false
+};
 
-  const flagImg = document.getElementById("flagPreview");
-  const promptTag = document.getElementById("promptTag");
-  const promptMain = document.getElementById("promptMain");
-  const promptSub = document.getElementById("promptSub");
+function initWeightGame(forcedMatId = null) {
+  const matGrid = document.getElementById("materialGrid");
+  matGrid.innerHTML = "";
+  MATERIALS.forEach(mat => {
+    const btn = document.createElement("button");
+    btn.className = `mat-card ${weightState.selectedMat?.id === mat.id ? "selected" : ""}`;
+    btn.dataset.id = mat.id;
+    btn.innerHTML = `<span class="mat-name">${escapeHtml(mat.name)}</span><span class="mat-meta">${escapeHtml(mat.spec)}</span>`;
+    btn.addEventListener("click", () => {
+      if (state.roomId && !state.isRoomHost) {
+        showFeedback("Odadayken malzemeyi oda kurucusu belirler.", "info");
+        return;
+      }
+      selectMaterial(mat.id);
+    });
+    matGrid.appendChild(btn);
+  });
 
-  if (state.mode === "country") {
-    flagImg.classList.add("hidden");
-    promptTag.textContent = "HARİTADAN ÜLKEYİ BUL";
-    promptMain.textContent = `${target.name} (${target.continent})`;
-    promptSub.textContent = `İpucu: ${target.hint}`;
-    document.getElementById("mapTip").textContent = `Hedef: ${target.name} — Haritadan seç ve onayla`;
-  } else if (state.mode === "capital") {
-    flagImg.classList.add("hidden");
-    promptTag.textContent = "BAŞKENTİ SEÇ";
-    promptMain.textContent = `${target.name} ülkesinin başkenti neresidir?`;
-    promptSub.textContent = `Kıta: ${target.continent}`;
-    renderMultipleChoice("capital");
-  } else if (state.mode === "flag") {
-    promptTag.textContent = "BAYRAĞA GÖRE ÜLKEYİ BUL";
-    promptMain.textContent = "Bu bayrak hangi ülkeye aittir?";
-    promptSub.textContent = `İpucu: ${target.continent}`;
-    flagImg.onload = () => { flagImg.classList.remove("hidden"); };
-    flagImg.onerror = () => { flagImg.classList.add("hidden"); };
-    flagImg.src = `https://flagcdn.com/w320/${target.code.toLowerCase()}.png`;
-    renderMultipleChoice("country");
-  } else if (state.mode === "globe3d") {
-    flagImg.classList.add("hidden");
-    promptTag.textContent = "3D KÜREDE ÜLKEYİ BUL";
-    promptMain.textContent = `${target.name}`;
-    promptSub.textContent = `Kıta: ${target.continent} • İpucu: ${target.hint}`;
-    focusGlobeOnCountry(target);
-    renderGlobeQuickChoices();
-  }
-  updateStatsUI();
-  startTimer();
+  const rack = document.getElementById("plateRack");
+  rack.innerHTML = "";
+  WEIGHT_PLATES.forEach(kg => {
+    const plate = document.createElement("div");
+    plate.className = "weight-plate";
+    plate.draggable = true;
+    plate.textContent = `+${kg} kg`;
+    plate.title = `${kg} kg plakayı üstteki malzemenin üzerine sürükle`;
+
+    plate.addEventListener("dragstart", (e) => {
+      e.dataTransfer.setData("text/plain", String(kg));
+    });
+    // Mobil / tek tık kolaylığı:
+    plate.addEventListener("click", () => dropPlateOnMaterial(kg));
+    rack.appendChild(plate);
+  });
+
+  selectMaterial(forcedMatId || weightState.selectedMat?.id || MATERIALS[0].id);
 }
 
-function renderMultipleChoice(kind) {
-  const container = document.getElementById("optionsContainer");
-  container.innerHTML = "";
-  state.options.forEach(item => {
+function selectMaterial(matId) {
+  const found = MATERIALS.find(m => m.id === matId) || MATERIALS[0];
+  weightState.selectedMat = found;
+  weightState.guessLocked = false;
+  weightState.guessValue = 0;
+  weightState.currentLoad = 0;
+  weightState.broken = false;
+  weightState.finished = false;
+
+  document.querySelectorAll(".mat-card").forEach(el => {
+    el.classList.toggle("selected", el.dataset.id === found.id);
+  });
+
+  document.getElementById("selectedMatTitle").textContent = `Seçili Malzeme: ${found.name}`;
+  document.getElementById("selectedMatDesc").textContent = `Özellik: ${found.spec} • Kırılma sınırını tahmin et ve plakaları üstüne bırak.`;
+  const guessInp = document.getElementById("weightGuessInput");
+  guessInp.value = "";
+  guessInp.disabled = false;
+  document.getElementById("lockGuessBtn").disabled = false;
+
+  document.getElementById("guessStatusBadge").textContent = "Önce tahminini kilitle";
+  document.getElementById("guessStatusBadge").className = "pill warn";
+  document.getElementById("currentLoadBadge").textContent = "Yüklenen: 0 kg";
+  document.getElementById("stackedPlates").innerHTML = "";
+
+  const plank = document.getElementById("specimenPlank");
+  plank.textContent = found.name;
+  plank.className = "specimen-plank";
+
+  const arena = document.getElementById("dropArena");
+  arena.classList.remove("broken", "drag-over");
+
+  document.getElementById("finishWeightTestBtn").disabled = true;
+  clearFeedback();
+  updateStatsUI("Tahmin Bekliyor");
+}
+
+document.getElementById("lockGuessBtn").addEventListener("click", () => {
+  const val = Number(document.getElementById("weightGuessInput").value);
+  if (!val || val < 1) {
+    showFeedback("Lütfen 1 kg veya üzeri geçerli bir tahmin gir.", "bad");
+    return;
+  }
+  weightState.guessLocked = true;
+  weightState.guessValue = Math.round(val);
+  document.getElementById("weightGuessInput").disabled = true;
+  document.getElementById("lockGuessBtn").disabled = true;
+  document.getElementById("guessStatusBadge").textContent = `Tahminin: ${weightState.guessValue} kg`;
+  document.getElementById("guessStatusBadge").className = "pill live";
+  document.getElementById("finishWeightTestBtn").disabled = false;
+  clearFeedback();
+  updateStatsUI("Plaka Sürükle");
+});
+
+const dropArena = document.getElementById("dropArena");
+dropArena.addEventListener("dragover", (e) => {
+  e.preventDefault();
+  if (!weightState.finished && !weightState.broken) dropArena.classList.add("drag-over");
+});
+dropArena.addEventListener("dragleave", () => dropArena.classList.remove("drag-over"));
+dropArena.addEventListener("drop", (e) => {
+  e.preventDefault();
+  dropArena.classList.remove("drag-over");
+  const kg = Number(e.dataTransfer.getData("text/plain"));
+  if (kg > 0) dropPlateOnMaterial(kg);
+});
+
+function dropPlateOnMaterial(kg) {
+  if (weightState.finished || weightState.broken) return;
+  if (!weightState.guessLocked) {
+    showFeedback("Plaka koymadan önce yukarıdan kaç kg taşıyacağını tahmin edip 'Tahmini Kilitle' butonuna basmalısın!", "bad");
+    return;
+  }
+
+  weightState.currentLoad += kg;
+  document.getElementById("currentLoadBadge").textContent = `Yüklenen: ${weightState.currentLoad} kg`;
+
+  const stack = document.getElementById("stackedPlates");
+  const p = document.createElement("div");
+  p.className = "placed-plate";
+  p.textContent = `${kg} kg`;
+  stack.appendChild(p);
+  if (stack.children.length > 7) stack.removeChild(stack.firstChild);
+
+  const limit = weightState.selectedMat.breakWeight;
+  if (weightState.currentLoad >= limit) {
+    weightState.broken = true;
+    document.getElementById("specimenPlank").classList.add("cracked");
+    document.getElementById("specimenPlank").textContent = `${weightState.selectedMat.name} KIRILDI! (${limit} kg)`;
+    dropArena.classList.add("broken");
+    finalizeWeightScore();
+  }
+}
+
+document.getElementById("finishWeightTestBtn").addEventListener("click", () => {
+  if (!weightState.guessLocked || weightState.finished) return;
+  finalizeWeightScore();
+});
+
+document.getElementById("resetWeightRoundBtn").addEventListener("click", () => {
+  selectMaterial(weightState.selectedMat.id);
+});
+
+function finalizeWeightScore() {
+  if (weightState.finished) return;
+  weightState.finished = true;
+  document.getElementById("finishWeightTestBtn").disabled = true;
+
+  const limit = weightState.selectedMat.breakWeight;
+  const guess = weightState.guessValue;
+  const diff = Math.abs(limit - guess);
+  const accuracy = Math.max(0, 1 - diff / limit);
+
+  // Yaklaşma oranına göre 0 - 150 arası puan + tam bilirse ekstra 100 puan
+  const proximityPts = Math.round(accuracy * 150);
+  const exactBonus = diff === 0 ? 100 : 0;
+  const totalEarned = proximityPts + exactBonus;
+  const pctText = Math.round(accuracy * 100);
+
+  state.round += 1;
+  updateStatsUI("Bitti");
+
+  if (exactBonus > 0) {
+    showFeedback(`TAM İSABET! Gerçek kırılma sınırı tam ${limit} kg idi! Yaklaşma: %100 -> +${proximityPts} puan + 100 ekstra tam bilme bonusu = +${totalEarned} puan!`, "ok");
+    addPoints(totalEarned, true, "weight");
+  } else if (totalEarned > 0) {
+    showFeedback(`Test tamamlandı! Gerçek kırılma sınırı: ${limit} kg • Senin tahminin: ${guess} kg (Yaklaşma oranı: %${pctText}) -> +${totalEarned} puan kazandın.`, "ok");
+    addPoints(totalEarned, pctText >= 70, "weight");
+  } else {
+    showFeedback(`Çok uzak kaldın! Gerçek kırılma sınırı: ${limit} kg • Senin tahminin: ${guess} kg -> 0 puan.`, "bad");
+    addPoints(0, false, "weight");
+  }
+}
+
+/* ==================== 2. OYUN: 1-50 & 1-100 KÖR SIRALAMA (10 KUTU) ==================== */
+const blindState = {
+  maxRange: 50,
+  slots: Array(10).fill(null),
+  usedNumbers: new Set(),
+  currentNum: null,
+  gameOver: false
+};
+
+document.getElementById("blindRange50Btn").addEventListener("click", () => {
+  blindState.maxRange = 50;
+  document.getElementById("blindRange50Btn").classList.add("active-chip");
+  document.getElementById("blindRange100Btn").classList.remove("active-chip");
+  startBlindGame();
+});
+document.getElementById("blindRange100Btn").addEventListener("click", () => {
+  blindState.maxRange = 100;
+  document.getElementById("blindRange100Btn").classList.add("active-chip");
+  document.getElementById("blindRange50Btn").classList.remove("active-chip");
+  startBlindGame();
+});
+document.getElementById("newBlindGameBtn").addEventListener("click", startBlindGame);
+
+function startBlindGame() {
+  clearFeedback();
+  blindState.slots = Array(10).fill(null);
+  blindState.usedNumbers = new Set();
+  blindState.gameOver = false;
+  drawNextBlindNumber();
+  renderBlindSlots();
+  updateStatsUI(`1-${blindState.maxRange}`);
+}
+
+function drawNextBlindNumber() {
+  let candidate;
+  do {
+    candidate = Math.floor(Math.random() * blindState.maxRange) + 1;
+  } while (blindState.usedNumbers.has(candidate));
+  blindState.usedNumbers.add(candidate);
+  blindState.currentNum = candidate;
+  document.getElementById("blindIncomingNum").textContent = candidate;
+
+  // Gelen sayının sığabileceği geçerli en az 1 boş kutu var mı kontrol et
+  const canPlaceAnywhere = blindState.slots.some((_, idx) => isValidBlindPlacement(idx, candidate));
+  if (!canPlaceAnywhere) {
+    blindState.gameOver = true;
+    const placedCount = blindState.slots.filter(v => v !== null).length;
+    const earned = placedCount * 15;
+    showFeedback(`ELENDİN! Gelen sayı (${candidate}) mevcut sayıların arasına sığmıyor! Yerleştirilen ${placedCount}/10 kutu için +${earned} puan aldın.`, "bad");
+    addPoints(earned, false, "blind");
+    renderBlindSlots(true);
+  }
+}
+
+function isValidBlindPlacement(idx, num) {
+  if (blindState.slots[idx] !== null) return false;
+  for (let i = 0; i < idx; i++) {
+    if (blindState.slots[i] !== null && blindState.slots[i] >= num) return false;
+  }
+  for (let j = idx + 1; j < 10; j++) {
+    if (blindState.slots[j] !== null && blindState.slots[j] <= num) return false;
+  }
+  return true;
+}
+
+function renderBlindSlots(highlightBlocked = false) {
+  const grid = document.getElementById("blindSlotsGrid");
+  grid.innerHTML = "";
+  blindState.slots.forEach((val, idx) => {
     const btn = document.createElement("button");
-    btn.className = "opt-btn";
-    btn.dataset.code = item.code;
-    btn.textContent = kind === "capital" ? item.capital : item.name;
-    btn.addEventListener("click", () => {
-      if (state.answered) return;
-      evaluateAnswer(item.code === state.currentTarget.code, item.code, btn);
-    });
-    container.appendChild(btn);
+    btn.className = `slot-btn ${val !== null ? "filled" : ""}`;
+    if (highlightBlocked && val === null) btn.classList.add("bad-slot");
+    btn.disabled = blindState.gameOver || val !== null;
+    btn.innerHTML = `<span class="slot-idx">${idx + 1}. KUTU</span><span class="slot-val">${val !== null ? val : "?"}</span>`;
+    btn.addEventListener("click", () => handleBlindSlotClick(idx));
+    grid.appendChild(btn);
   });
 }
 
-function renderGlobeQuickChoices() {
-  const container = document.getElementById("optionsContainer");
-  container.classList.remove("hidden");
-  container.innerHTML = "";
-  state.options.forEach(item => {
+function handleBlindSlotClick(idx) {
+  if (blindState.gameOver || blindState.slots[idx] !== null) return;
+  const num = blindState.currentNum;
+
+  if (!isValidBlindPlacement(idx, num)) {
+    blindState.gameOver = true;
+    const placedCount = blindState.slots.filter(v => v !== null).length;
+    showFeedback(`YANLIŞ KUTU! ${num} sayısını ${idx + 1}. kutuya koyduğunda küçükten büyüğe kuralı bozuldu ve elendin.`, "bad");
+    renderBlindSlots(true);
+    addPoints(placedCount * 10, false, "blind");
+    return;
+  }
+
+  blindState.slots[idx] = num;
+  const filledCount = blindState.slots.filter(v => v !== null).length;
+
+  if (filledCount === 10) {
+    blindState.gameOver = true;
+    renderBlindSlots();
+    const bonus = blindState.maxRange === 100 ? 300 : 220;
+    document.getElementById("blindIncomingNum").textContent = "TAMAMLANDI!";
+    showFeedback(`MÜKEMMEL! 10 kutunun tamamını küçükten büyüğe hatasız sıraladın! +${bonus} puan kazandın!`, "ok");
+    state.round += 1;
+    addPoints(bonus, true, "blind");
+    return;
+  }
+
+  drawNextBlindNumber();
+  renderBlindSlots();
+}
+
+/* ==================== 3. OYUN: BAYRAK BİLMECE (10 SN + OTOMATİK/ELLE GEÇİŞ) ==================== */
+const flagState = {
+  difficulty: "easy",
+  target: null,
+  options: [],
+  answered: false
+};
+
+document.querySelectorAll(".flag-diff-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (state.roomId && !state.isRoomHost) return;
+    flagState.difficulty = btn.dataset.diff;
+    document.querySelectorAll(".flag-diff-btn").forEach(b => b.classList.toggle("active-chip", b === btn));
+    nextFlagQuestion();
+  });
+});
+
+document.getElementById("flagManualNextBtn").addEventListener("click", () => {
+  if (state.roomId && !state.isRoomHost) {
+    showFeedback("Odadayken sonraki soruya oda kurucusu geçer.", "info");
+    return;
+  }
+  state.round += 1;
+  nextFlagQuestion();
+});
+
+function getFlagPoolByDifficulty(diff) {
+  if (diff === "easy") return FLAGS_EASY;
+  if (diff === "medium") return FLAGS_MEDIUM;
+  if (diff === "hard") return FLAGS_HARD;
+  return ALL_FLAGS;
+}
+
+function nextFlagQuestion(forcedCode = null) {
+  clearAllTimers();
+  clearFeedback();
+  flagState.answered = false;
+
+  const pool = getFlagPoolByDifficulty(flagState.difficulty);
+  let target = forcedCode ? ALL_FLAGS.find(f => f.code === forcedCode) : null;
+  if (!target) {
+    const filtered = pool.filter(f => f.code !== flagState.target?.code);
+    target = filtered[Math.floor(Math.random() * filtered.length)];
+  }
+  flagState.target = target;
+
+  // Zorluk neyse şıklar da o havuzdan gelir (Zor modda gerçekten zor ülkeler şık olur!)
+  const distractorPool = pool.filter(f => f.code !== target.code);
+  const distractors = shuffle(distractorPool).slice(0, 3);
+  flagState.options = shuffle([target, ...distractors]);
+
+  const diffNames = { easy: "Kolay", medium: "Orta", hard: "Zor", random: "Rastgele" };
+  document.getElementById("flagDiffTag").textContent = `Zorluk: ${diffNames[flagState.difficulty]} • 10 Saniye Süre`;
+
+  const img = document.getElementById("flagImg");
+  img.src = `https://flagcdn.com/w320/${target.code.toLowerCase()}.png`;
+
+  const optBox = document.getElementById("flagOptions");
+  optBox.innerHTML = "";
+  flagState.options.forEach(item => {
     const btn = document.createElement("button");
     btn.className = "opt-btn";
     btn.dataset.code = item.code;
     btn.textContent = item.name;
-    btn.addEventListener("click", () => {
-      if (state.answered) return;
-      selectGlobeCountry(item.code);
-      evaluateAnswer(item.code === state.currentTarget.code, item.code, btn);
-    });
-    container.appendChild(btn);
+    btn.addEventListener("click", () => evaluateFlagAnswer(item.code === target.code, item.code, btn));
+    optBox.appendChild(btn);
   });
-}
 
-function evaluateAnswer(isCorrect, chosenCode, clickedBtn = null) {
-  if (state.answered) return;
-  state.answered = true;
-  clearInterval(state.timerId);
-  let earned = 0;
-  if (isCorrect) {
-    earned = 100 + Math.max(0, state.timeLeft) * 5 + Math.min(state.streak, 5) * 15;
-    state.score += earned;
-    state.correct += 1;
-    state.streak += 1;
-    if (clickedBtn) clickedBtn.classList.add("correct");
-    showFeedback(`Doğru! +${earned} puan kazandın (${state.currentTarget.name} — ${state.currentTarget.capital}).`, "ok");
-    trackEvent("answer_correct", { mode: state.mode, points: earned });
-  } else {
-    state.streak = 0;
-    if (clickedBtn) clickedBtn.classList.add("wrong");
-    showFeedback(`Yanlış seçim. Doğru cevap: ${state.currentTarget.name} (Başkent: ${state.currentTarget.capital}).`, "bad");
-    trackEvent("answer_wrong", { mode: state.mode, target: state.currentTarget.code });
-  }
-  highlightAnswers(chosenCode);
-  updateStatsUI();
-  saveScoreToLeaderboard();
-  if (state.roomId && state.roomData) submitRoomScore(earned, isCorrect);
-}
-
-function highlightAnswers(chosenCode) {
-  const targetCode = state.currentTarget.code;
-  document.querySelectorAll(".opt-btn").forEach(btn => {
-    btn.disabled = true;
-    if (btn.dataset.code === targetCode) btn.classList.add("correct");
-  });
-  document.querySelectorAll(".country-path").forEach(path => {
-    const c = path.dataset.code;
-    path.classList.remove("picked");
-    if (c === targetCode) path.classList.add("correct");
-    else if (chosenCode && c === chosenCode && chosenCode !== targetCode) path.classList.add("wrong");
-  });
-}
-
-document.getElementById("nextBtn").addEventListener("click", () => { state.round += 1; nextQuestion(); });
-
-let zoomLevel = 1, panX = 0, panY = 0, isPanning = false, panStart = { x: 0, y: 0 }, mapMovedDuringDrag = false;
-const mapViewport = document.getElementById("mapViewport");
-const mapStage = document.getElementById("mapStage");
-function applyMapTransform() { mapViewport.setAttribute("transform", `translate(${panX}, ${panY}) scale(${zoomLevel})`); }
-document.getElementById("zoomInBtn").addEventListener("click", () => { zoomLevel = Math.min(2.6, +(zoomLevel + 0.25).toFixed(2)); applyMapTransform(); });
-document.getElementById("zoomOutBtn").addEventListener("click", () => { zoomLevel = Math.max(1, +(zoomLevel - 0.25).toFixed(2)); if (zoomLevel === 1) { panX = 0; panY = 0; } applyMapTransform(); });
-document.getElementById("zoomResetBtn").addEventListener("click", () => { zoomLevel = 1; panX = 0; panY = 0; applyMapTransform(); });
-
-mapStage.addEventListener("pointerdown", (e) => {
-  if (e.target.closest(".map-zoom")) return;
-  isPanning = true; mapMovedDuringDrag = false; panStart = { x: e.clientX - panX, y: e.clientY - panY };
-});
-window.addEventListener("pointermove", (e) => {
-  if (!isPanning) return;
-  const nextX = e.clientX - panStart.x, nextY = e.clientY - panStart.y;
-  if (Math.abs(nextX - panX) > 3 || Math.abs(nextY - panY) > 3) mapMovedDuringDrag = true;
-  panX = nextX; panY = nextY; applyMapTransform();
-}, { passive: true });
-function endMapPan() { isPanning = false; }
-window.addEventListener("pointerup", endMapPan);
-window.addEventListener("pointercancel", endMapPan);
-window.addEventListener("blur", endMapPan);
-
-document.querySelectorAll(".country-path").forEach(path => {
-  path.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (mapMovedDuringDrag || state.answered || state.mode !== "country") return;
-    const found = COUNTRIES.find(c => c.code === path.dataset.code);
-    if (!found) return;
-    state.pickedMapCode = found.code;
-    document.querySelectorAll(".country-path").forEach(p => p.classList.remove("picked"));
-    path.classList.add("picked");
-    document.getElementById("pickedCountryLabel").textContent = `Seçilen ülke: ${found.name}`;
-    document.getElementById("confirmMapBtn").disabled = false;
-  });
-});
-document.getElementById("confirmMapBtn").addEventListener("click", () => {
-  if (!state.pickedMapCode || state.answered) return;
-  evaluateAnswer(state.pickedMapCode === state.currentTarget.code, state.pickedMapCode);
-});
-
-let globeInitialized = false, globeScene, globeCamera, globeRenderer, globeGroup, globeMesh;
-let globeMarkers = [], globeAutoSpin = true, isGlobeDragging = false, prevPointer = { x: 0, y: 0 };
-const globeRaycaster = new THREE.Raycaster(), globePointerNDC = new THREE.Vector2();
-
-function latLonToVector3(lat, lon, radius) {
-  const phi = (90 - lat) * (Math.PI / 180), theta = (lon + 180) * (Math.PI / 180);
-  return new THREE.Vector3(-radius * Math.sin(phi) * Math.cos(theta), radius * Math.cos(phi), radius * Math.sin(phi) * Math.sin(theta));
-}
-function initGlobeOnce() {
-  if (globeInitialized) return;
-  const canvas = document.getElementById("globeCanvas");
-  if (!canvas || typeof THREE === "undefined") return;
-  globeInitialized = true;
-  globeScene = new THREE.Scene();
-  globeCamera = new THREE.PerspectiveCamera(45, canvas.clientWidth / Math.max(1, canvas.clientHeight), 0.1, 100);
-  globeCamera.position.set(0, 0, 3.2);
-  try { globeRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (_) { globeInitialized = false; return; }
-  globeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  resizeGlobe();
-  globeGroup = new THREE.Group();
-  globeScene.add(globeGroup);
-  globeScene.add(new THREE.AmbientLight(0xffffff, 1.15));
-  const dirLight = new THREE.DirectionalLight(0xffffff, 1.1); dirLight.position.set(4, 3, 5); globeScene.add(dirLight);
-  globeMesh = new THREE.Mesh(new THREE.SphereGeometry(1.15, 48, 48), new THREE.MeshPhongMaterial({ color: 0x1d4ed8, emissive: 0x0b1938, specular: 0x60a5fa, shininess: 18 }));
-  globeGroup.add(globeMesh);
-  globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(1.154, 24, 18), new THREE.MeshBasicMaterial({ color: 0x93c5fd, wireframe: true, transparent: true, opacity: 0.16 })));
-  const pinGeo = new THREE.SphereGeometry(0.032, 12, 12);
-  COUNTRIES.forEach(c => {
-    const pin = new THREE.Mesh(pinGeo, new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
-    pin.position.copy(latLonToVector3(c.lat, c.lon, 1.16));
-    pin.userData = { code: c.code, name: c.name };
-    globeGroup.add(pin); globeMarkers.push(pin);
-  });
-  canvas.addEventListener("pointerdown", (e) => { isGlobeDragging = true; globeAutoSpin = false; updateGlobeSpinBtn(); prevPointer = { x: e.clientX, y: e.clientY }; });
-  window.addEventListener("pointermove", (e) => {
-    const rect = canvas.getBoundingClientRect();
-    if (rect.width > 0 && rect.height > 0) {
-      globePointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      globePointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-      globeRaycaster.setFromCamera(globePointerNDC, globeCamera);
-      const hits = globeRaycaster.intersectObjects(globeMarkers, false);
-      if (hits.length > 0) document.getElementById("globeHoverLabel").textContent = `Odak: ${hits[0].object.userData.name}`;
+  state.timeLeft = 10;
+  updateStatsUI(`${state.timeLeft}s`);
+  state.timerId = setInterval(() => {
+    if (flagState.answered) return;
+    state.timeLeft -= 1;
+    updateStatsUI(`${Math.max(0, state.timeLeft)}s`);
+    if (state.timeLeft <= 0) {
+      clearInterval(state.timerId);
+      handleFlagTimeout();
     }
-    if (!isGlobeDragging) return;
-    globeGroup.rotation.y += (e.clientX - prevPointer.x) * 0.0065;
-    globeGroup.rotation.x = Math.max(-1.2, Math.min(1.2, globeGroup.rotation.x + (e.clientY - prevPointer.y) * 0.0065));
-    prevPointer = { x: e.clientX, y: e.clientY };
-  }, { passive: true });
-  function stopGlobeDrag() { isGlobeDragging = false; }
-  window.addEventListener("pointerup", stopGlobeDrag); window.addEventListener("pointercancel", stopGlobeDrag); window.addEventListener("blur", stopGlobeDrag);
-  canvas.addEventListener("click", (e) => {
-    if (state.answered || state.mode !== "globe3d") return;
-    const rect = canvas.getBoundingClientRect();
-    globePointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    globePointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-    globeRaycaster.setFromCamera(globePointerNDC, globeCamera);
-    const hits = globeRaycaster.intersectObjects(globeMarkers, false);
-    if (hits.length > 0) selectGlobeCountry(hits[0].object.userData.code);
-  });
-  (function animateGlobe() {
-    requestAnimationFrame(animateGlobe);
-    if (globeAutoSpin && !isGlobeDragging && state.mode === "globe3d") globeGroup.rotation.y += 0.0025;
-    globeRenderer.render(globeScene, globeCamera);
-  })();
+  }, 1000);
 }
-function resizeGlobe() {
-  if (!globeRenderer || !globeCamera) return;
-  const canvas = document.getElementById("globeCanvas");
-  globeCamera.aspect = (canvas.clientWidth || 400) / Math.max(1, canvas.clientHeight || 360);
-  globeCamera.updateProjectionMatrix();
-  globeRenderer.setSize(canvas.clientWidth || 400, canvas.clientHeight || 360, false);
-}
-window.addEventListener("resize", resizeGlobe);
-function focusGlobeOnCountry(c) {
-  if (!globeInitialized || !globeGroup || !c) return;
-  globeGroup.rotation.y = -((c.lon + 90) * Math.PI) / 180;
-  globeGroup.rotation.x = (c.lat * Math.PI) / 180 * 0.45;
-  globeMarkers.forEach(m => m.material.color.setHex(m.userData.code === c.code ? 0x22c55e : 0xfacc15));
-}
-function selectGlobeCountry(code) {
-  const found = COUNTRIES.find(c => c.code === code);
-  if (!found) return;
-  state.pickedGlobeCode = code;
-  document.getElementById("pickedGlobeLabel").textContent = `3D Küre Seçimi: ${found.name}`;
-  document.getElementById("globeHoverLabel").textContent = `Seçilen: ${found.name}`;
-  document.getElementById("confirmGlobeBtn").disabled = false;
-  globeMarkers.forEach(m => m.material.color.setHex(m.userData.code === code ? 0x38bdf8 : (state.currentTarget?.code === m.userData.code ? 0x22c55e : 0xfacc15)));
-}
-document.getElementById("confirmGlobeBtn").addEventListener("click", () => { if (state.pickedGlobeCode && !state.answered) evaluateAnswer(state.pickedGlobeCode === state.currentTarget.code, state.pickedGlobeCode); });
-function updateGlobeSpinBtn() { document.getElementById("globeSpinBtn").textContent = `Oto-Dönüş: ${globeAutoSpin ? "Açık" : "Kapalı"}`; }
-document.getElementById("globeSpinBtn").addEventListener("click", () => { globeAutoSpin = !globeAutoSpin; updateGlobeSpinBtn(); });
-document.getElementById("globeResetBtn").addEventListener("click", () => { if (state.currentTarget) focusGlobeOnCountry(state.currentTarget); });
 
-function getLocalLeaderboard() { try { return JSON.parse(localStorage.getItem("atbakalim_daily_board") || "{}")[todayKey()] || []; } catch (_) { return []; } }
-function saveLocalLeaderboard(entries) {
-  try { const raw = JSON.parse(localStorage.getItem("atbakalim_daily_board") || "{}"); raw[todayKey()] = entries; localStorage.setItem("atbakalim_daily_board", JSON.stringify(raw)); } catch (_) {}
+function handleFlagTimeout() {
+  if (flagState.answered) return;
+  flagState.answered = true;
+  document.querySelectorAll("#flagOptions .opt-btn").forEach(b => {
+    b.disabled = true;
+    if (b.dataset.code === flagState.target.code) b.classList.add("correct");
+  });
+  showFeedback(`10 saniye doldu! Doğru ülke: ${flagState.target.name}.`, "bad");
+  addPoints(0, false, "flag");
+  scheduleFlagAutoAdvance();
 }
-async function saveScoreToLeaderboard() {
+
+function evaluateFlagAnswer(isCorrect, chosenCode, clickedBtn) {
+  if (flagState.answered) return;
+  flagState.answered = true;
+  clearInterval(state.timerId);
+
+  document.querySelectorAll("#flagOptions .opt-btn").forEach(b => {
+    b.disabled = true;
+    if (b.dataset.code === flagState.target.code) b.classList.add("correct");
+  });
+
+  if (isCorrect) {
+    const diffMult = flagState.difficulty === "hard" ? 2 : (flagState.difficulty === "medium" ? 1.5 : 1);
+    const earned = Math.round((80 + state.timeLeft * 8) * diffMult);
+    clickedBtn.classList.add("correct");
+    showFeedback(`Doğru! ${flagState.target.name} (+${earned} puan)`, "ok");
+    addPoints(earned, true, "flag");
+  } else {
+    clickedBtn.classList.add("wrong");
+    showFeedback(`Yanlış! Doğru cevap: ${flagState.target.name}.`, "bad");
+    addPoints(0, false, "flag");
+  }
+  scheduleFlagAutoAdvance();
+}
+
+function scheduleFlagAutoAdvance() {
+  if (state.roomId) return; // Çok oyunculuda tur geçişini oda kurucusu yönetir
+  const autoOn = document.getElementById("flagAutoNextChk").checked;
+  if (autoOn) {
+    state.autoNextTimer = setTimeout(() => {
+      state.round += 1;
+      nextFlagQuestion();
+    }, 1400);
+  }
+}
+
+/* ==================== 4. OYUN: FARKLI SAYIYI BULMACA (4x4 -> 25x25, 15 SN) ==================== */
+const oddState = {
+  size: 4,
+  locked: false
+};
+
+document.getElementById("restartOddBtn").addEventListener("click", () => startOddOneGame(true));
+
+function generateMirrorNumberPair() {
+  // 12-21, 67-76, 38-83, 49-94 gibi iki basamaklı ters/benzer çiftler veya 3 basamaklı benzerler
+  const d1 = Math.floor(Math.random() * 8) + 1;
+  let d2 = Math.floor(Math.random() * 9) + 1;
+  while (d2 === d1) d2 = Math.floor(Math.random() * 9) + 1;
+
+  if (oddState.size >= 12 && Math.random() < 0.45) {
+    const mid = Math.floor(Math.random() * 10);
+    return { base: `${d1}${mid}${d2}`, odd: `${d1}${mid === 8 ? 3 : 8}${d2}` };
+  }
+  return { base: `${d1}${d2}`, odd: `${d2}${d1}` };
+}
+
+function startOddOneGame(resetTo4 = false) {
+  clearAllTimers();
+  clearFeedback();
+  if (resetTo4) oddState.size = 4;
+  oddState.locked = false;
+
+  const size = oddState.size;
+  const totalCells = size * size;
+  const oddIndex = Math.floor(Math.random() * totalCells);
+  const pair = generateMirrorNumberPair();
+
+  document.getElementById("oddGridSizePill").textContent = `${size} × ${size} Kare (${totalCells} kutu)`;
+  document.getElementById("oddPairPill").textContent = `${pair.base} içinde ${pair.odd} bul`;
+
+  const grid = document.getElementById("oddGrid");
+  grid.innerHTML = "";
+  grid.style.gridTemplateColumns = `repeat(${size}, minmax(${size > 16 ? "22px" : "28px"}, 1fr))`;
+
+  const fontSize = size <= 6 ? "16px" : size <= 10 ? "13px" : size <= 16 ? "11px" : "9.5px";
+
+  for (let i = 0; i < totalCells; i++) {
+    const btn = document.createElement("button");
+    btn.className = "odd-cell";
+    btn.style.fontSize = fontSize;
+    btn.textContent = i === oddIndex ? pair.odd : pair.base;
+    btn.addEventListener("click", () => handleOddCellClick(i === oddIndex, btn, oddIndex));
+    grid.appendChild(btn);
+  }
+
+  state.timeLeft = 15;
+  updateStatsUI(`${state.timeLeft}s`);
+  state.timerId = setInterval(() => {
+    if (oddState.locked) return;
+    state.timeLeft -= 1;
+    updateStatsUI(`${Math.max(0, state.timeLeft)}s`);
+    if (state.timeLeft <= 0) {
+      clearInterval(state.timerId);
+      oddState.locked = true;
+      const cells = grid.querySelectorAll(".odd-cell");
+      if (cells[oddIndex]) cells[oddIndex].classList.add("found-ok");
+      showFeedback(`15 saniye doldu! ${size}×${size} aşamasında elendin. Tekrar 4×4'ten başlayabilirsin.`, "bad");
+      addPoints(0, false, "oddone");
+    }
+  }, 1000);
+}
+
+function handleOddCellClick(isOdd, clickedBtn, oddIndex) {
+  if (oddState.locked) return;
+  oddState.locked = true;
+  clearInterval(state.timerId);
+
+  const cells = document.querySelectorAll("#oddGrid .odd-cell");
+  if (isOdd) {
+    clickedBtn.classList.add("found-ok");
+    const earned = oddState.size * 15 + state.timeLeft * 5;
+    addPoints(earned, true, "oddone");
+
+    if (oddState.size >= 25) {
+      showFeedback(`EFSANE! 25×25 son kareyi de buldun ve oyunu bitirdin! +${earned + 500} şampiyonluk puanı!`, "ok");
+      addPoints(500, true, "oddone");
+      return;
+    }
+
+    const prevSize = oddState.size;
+    oddState.size += 1;
+    state.round += 1;
+    showFeedback(`Harika! ${prevSize}×${prevSize} geçildi (+${earned} puan). Şimdi ${oddState.size}×${oddState.size} kare geliyor!`, "ok");
+    state.autoNextTimer = setTimeout(() => startOddOneGame(false), 950);
+  } else {
+    clickedBtn.classList.add("found-bad");
+    if (cells[oddIndex]) cells[oddIndex].classList.add("found-ok");
+    showFeedback(`Yanlış sayıya tıkladın! ${oddState.size}×${oddState.size} aşamasında elendin.`, "bad");
+    addPoints(0, false, "oddone");
+  }
+}
+
+/* ==================== HERKESİN ONLİNE GÜNLÜK SIRALAMASI ==================== */
+function getLocalLeaderboard() {
+  try { return JSON.parse(localStorage.getItem("atbakalim_daily_board") || "{}")[todayKey()] || []; } catch (_) { return []; }
+}
+function saveLocalLeaderboard(entries) {
+  try {
+    const raw = JSON.parse(localStorage.getItem("atbakalim_daily_board") || "{}");
+    raw[todayKey()] = entries;
+    localStorage.setItem("atbakalim_daily_board", JSON.stringify(raw));
+  } catch (_) {}
+}
+
+async function saveScoreToLeaderboard(lastModeTag = state.mode) {
   const name = getPlayerName();
   if (isNameBanned(name)) { syncBanUIForCurrentPlayer(); return; }
-  const entry = { name, score: state.score, correct: state.correct, mode: state.mode, updatedAt: Date.now() };
+
+  const entry = {
+    name,
+    score: state.score,
+    correct: state.correct,
+    lastMode: lastModeTag,
+    updatedAt: Date.now()
+  };
+
   const localList = getLocalLeaderboard();
-  const idx = localList.findIndex(x => x.name === name);
-  if (idx >= 0) { if (entry.score >= localList[idx].score) localList[idx] = entry; } else localList.push(entry);
-  localList.sort((a, b) => b.score - a.score || b.correct - a.correct);
-  saveLocalLeaderboard(localList.slice(0, 20));
-  renderLeaderboard(localList.slice(0, 10));
+  const idx = localList.findIndex(x => normalizeName(x.name) === normalizeName(name));
+  if (idx >= 0) {
+    if (entry.score >= (localList[idx].score || 0)) localList[idx] = entry;
+  } else {
+    localList.push(entry);
+  }
+  localList.sort((a, b) => (b.score || 0) - (a.score || 0) || (b.correct || 0) - (a.correct || 0));
+  saveLocalLeaderboard(localList.slice(0, 30));
+  renderLeaderboard(localList);
+
   await ensureAuth();
   if (firebaseReady && db) {
     const ref = db.ref(`dailyLeaderboard/${todayKey()}/${safeKey(name)}`);
-    ref.once("value").then(snap => { if (!snap.val() || state.score >= (snap.val().score || 0)) return ref.set(entry); }).catch((err) => reportDbError("save_score", err));
+    ref.once("value").then(snap => {
+      const prev = snap.val();
+      if (!prev || state.score >= (prev.score || 0)) {
+        return ref.set(entry);
+      }
+    }).catch(err => reportDbError("save_score", err));
   }
 }
+
 function renderLeaderboard(list) {
   latestLeaderboardList = Array.isArray(list) ? list : [];
   const container = document.getElementById("leaderboardList");
-  const me = getPlayerName();
+  const me = normalizeName(getPlayerName());
   const filtered = latestLeaderboardList.filter(item => item && !isNameBanned(item.name));
-  if (filtered.length === 0) { container.innerHTML = `<div class="muted">Bugün henüz skor kaydı yok. İlk puanı sen al!</div>`; return; }
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="muted">Bugün henüz online skor kaydı yok. İlk puanı sen yazdır!</div>`;
+    return;
+  }
+
+  const modeLabels = { weight: "Ne Kadar Taşır", blind: "Kör Sıralama", flag: "Bayrak", oddone: "Farklı Sayı" };
   container.innerHTML = "";
-  filtered.slice(0, 10).forEach((item, idx) => {
+  filtered.slice(0, 15).forEach((item, idx) => {
     const row = document.createElement("div");
-    row.className = `rank-row ${item.name === me ? "me" : ""}`;
-    row.innerHTML = `<div class="rank-left"><div class="pos">${idx + 1}</div><div><div class="r-name">${escapeHtml(item.name)}</div><div class="r-sub">${item.correct || 0} doğru • ${item.mode || "country"}</div></div></div><div class="r-score">${item.score || 0}</div>`;
+    row.className = `rank-row ${normalizeName(item.name) === me ? "me" : ""}`;
+    const mLabel = modeLabels[item.lastMode] || item.lastMode || "Genel";
+    row.innerHTML = `
+      <div class="rank-left">
+        <div class="pos">${idx + 1}</div>
+        <div>
+          <div class="r-name">${escapeHtml(item.name)}</div>
+          <div class="r-sub">${item.correct || 0} başarı • Son: ${escapeHtml(mLabel)}</div>
+        </div>
+      </div>
+      <div class="r-score">${item.score || 0} p</div>
+    `;
     container.appendChild(row);
   });
 }
+
 async function subscribeLeaderboard() {
   renderLeaderboard(getLocalLeaderboard());
   await ensureAuth();
@@ -1020,25 +1500,31 @@ async function subscribeLeaderboard() {
     db.ref(`dailyLeaderboard/${todayKey()}`).on("value", snap => {
       const val = snap.val();
       if (!val) { renderLeaderboard(getLocalLeaderboard()); return; }
-      const arr = Object.entries(val).map(([key, v]) => ({ ...v, _key: key })).sort((a, b) => (b.score || 0) - (a.score || 0));
+      const arr = Object.entries(val)
+        .map(([key, v]) => ({ ...v, _key: key }))
+        .sort((a, b) => (b.score || 0) - (a.score || 0) || (b.correct || 0) - (a.correct || 0));
       renderLeaderboard(arr);
       if (isAdminLoggedIn) refreshAdminStats();
-    }, (err) => reportDbError("leaderboard_read", err));
+    }, err => reportDbError("leaderboard_read", err));
+
     db.ref("bannedNames").on("value", snap => {
       remoteBannedNames = snap.val() || {};
       syncBanUIForCurrentPlayer();
       renderLeaderboard(latestLeaderboardList);
       if (isAdminLoggedIn) refreshAdminStats();
-    }, (err) => reportDbError("bans_read", err));
+    }, err => reportDbError("bans_read", err));
   }
 }
 
+/* ==================== ÇOK OYUNCULU ODALAR (1. ve 3. OYUN) ==================== */
 const roomsModal = document.getElementById("roomsModal");
 document.getElementById("openRoomsBtn").addEventListener("click", () => { roomsModal.classList.add("open"); loadRoomsList(); });
 document.getElementById("closeRoomsBtn").addEventListener("click", () => roomsModal.classList.remove("open"));
 document.getElementById("refreshRoomsBtn").addEventListener("click", loadRoomsList);
+
 function getLocalRooms() { try { return JSON.parse(localStorage.getItem("atbakalim_rooms") || "{}"); } catch (_) { return {}; } }
 function saveLocalRooms(rooms) { try { localStorage.setItem("atbakalim_rooms", JSON.stringify(rooms)); } catch (_) {} }
+
 async function loadRoomsList() {
   const listEl = document.getElementById("roomsList");
   listEl.innerHTML = `<div class="muted">Odalar yükleniyor...</div>`;
@@ -1046,93 +1532,155 @@ async function loadRoomsList() {
   if (firebaseReady && db) {
     db.ref("rooms").limitToLast(20).once("value")
       .then(snap => renderRoomsList(snap.val() || {}))
-      .catch((err) => {
+      .catch(err => {
         reportDbError("rooms_read", err);
-        listEl.innerHTML = `<div class="muted" style="color:var(--bad);">Odalar okunamadı (${escapeHtml(err?.code || "kural/bağlantı")}). Yerel odalar gösteriliyor:</div>`;
-        renderRoomsList(getLocalRooms(), true);
+        renderRoomsList(getLocalRooms());
       });
   } else {
     renderRoomsList(getLocalRooms());
   }
 }
-function renderRoomsList(roomsObj, appendMode = false) {
+
+function renderRoomsList(roomsObj) {
   const listEl = document.getElementById("roomsList");
   const entries = Object.entries(roomsObj || {});
   if (entries.length === 0) {
-    if (!appendMode) listEl.innerHTML = `<div class="muted">Henüz açık oda yok. Yukarıdan yeni oda kurabilirsin.</div>`;
+    listEl.innerHTML = `<div class="muted">Henüz açık oda yok. Yukarıdan yeni oda kurabilirsin.</div>`;
     return;
   }
-  if (!appendMode) listEl.innerHTML = "";
+  listEl.innerHTML = "";
   entries.reverse().forEach(([id, room]) => {
     const pNames = Object.values(room.players || {}).map(p => p && p.name).filter(n => n && !isNameBanned(n));
+    const mText = room.mode === "flag" ? "Bayrak Bilmece" : "Ne Kadar Taşır?";
     const div = document.createElement("div");
     div.className = "room-item";
-    div.innerHTML = `<div><strong>${escapeHtml(room.name || id)}</strong><div class="muted">Mod: ${escapeHtml(room.mode || "country")} • Tur: ${room.round || 1}/${room.maxRounds || 5} • Oyuncu: ${pNames.length || 1}</div></div><button class="btn primary sm join-room-btn" data-room-id="${escapeHtml(id)}">Katıl</button>`;
+    div.innerHTML = `
+      <div>
+        <strong>${escapeHtml(room.name || id)}</strong>
+        <div class="muted">Oyun: ${mText} • Tur: ${room.round || 1}/${room.maxRounds || 5} • Oyuncu: ${pNames.length || 1}</div>
+      </div>
+      <button class="btn primary sm join-room-btn" data-room-id="${escapeHtml(id)}">Katıl</button>
+    `;
     listEl.appendChild(div);
   });
   listEl.querySelectorAll(".join-room-btn").forEach(btn => btn.addEventListener("click", () => joinRoom(btn.dataset.roomId)));
 }
+
 document.getElementById("createRoomBtn").addEventListener("click", async () => {
   const me = getPlayerName();
   if (isNameBanned(me)) { syncBanUIForCurrentPlayer(); alert("Bu oyuncu adı banlanmış."); return; }
+
   const name = (document.getElementById("newRoomName").value || "").trim() || `${me} Odası`;
   const mode = document.getElementById("newRoomMode").value;
+  const flagDiff = document.getElementById("newRoomFlagDiff").value;
   const roomId = "room_" + Math.random().toString(36).slice(2, 8);
-  const roomPayload = { id: roomId, name, mode, host: me, round: 1, maxRounds: 5, targetCode: pickRandomCountry().code, createdAt: Date.now(), players: { [safeKey(me)]: { name: me, score: 0, answeredRound: 0 } } };
+
+  const firstMat = MATERIALS[Math.floor(Math.random() * MATERIALS.length)].id;
+  const flagPool = getFlagPoolByDifficulty(flagDiff);
+  const firstFlag = flagPool[Math.floor(Math.random() * flagPool.length)].code;
+
+  const roomPayload = {
+    id: roomId,
+    name,
+    mode,
+    flagDiff,
+    host: me,
+    round: 1,
+    maxRounds: 5,
+    matId: firstMat,
+    flagCode: firstFlag,
+    createdAt: Date.now(),
+    players: { [safeKey(me)]: { name: me, score: 0 } }
+  };
+
   await ensureAuth();
   if (firebaseReady && db) {
     db.ref(`rooms/${roomId}`).set(roomPayload)
       .then(() => { roomsModal.classList.remove("open"); joinRoom(roomId, true); })
-      .catch((err) => reportDbError("room_create", err));
+      .catch(err => reportDbError("room_create", err));
   } else {
-    const rooms = getLocalRooms(); rooms[roomId] = roomPayload; saveLocalRooms(rooms); roomsModal.classList.remove("open"); joinRoom(roomId, true);
+    const rooms = getLocalRooms(); rooms[roomId] = roomPayload; saveLocalRooms(rooms);
+    roomsModal.classList.remove("open"); joinRoom(roomId, true);
   }
 });
+
 async function joinRoom(roomId, asHost = false) {
   const me = getPlayerName();
   if (isNameBanned(me)) { syncBanUIForCurrentPlayer(); alert("Bu oyuncu adı banlanmış."); return; }
-  state.roomId = roomId; state.isRoomHost = asHost;
+  state.roomId = roomId;
+  state.isRoomHost = asHost;
   document.getElementById("roomBanner").classList.remove("hidden");
   document.getElementById("roomNextBtn").classList.toggle("hidden", !asHost);
+
   await ensureAuth();
   if (firebaseReady && db) {
     if (state.roomRef) state.roomRef.off();
     state.roomRef = db.ref(`rooms/${roomId}`);
-    state.roomRef.child(`players/${safeKey(me)}`).set({ name: me, score: state.score, answeredRound: 0 }).catch((err) => reportDbError("room_join", err));
-    state.roomRef.on("value", snap => { if (!snap.val()) leaveRoom(); else syncRoomState(snap.val()); }, (err) => reportDbError("room_watch", err));
+    state.roomRef.child(`players/${safeKey(me)}`).set({ name: me, score: state.score }).catch(err => reportDbError("room_join", err));
+    state.roomRef.on("value", snap => { if (!snap.val()) leaveRoom(); else syncRoomState(snap.val()); }, err => reportDbError("room_watch", err));
   } else {
     const rooms = getLocalRooms(), data = rooms[roomId]; if (!data) return;
-    data.players = data.players || {}; data.players[safeKey(me)] = { name: me, score: state.score, answeredRound: 0 };
+    data.players = data.players || {};
+    data.players[safeKey(me)] = { name: me, score: state.score };
     saveLocalRooms(rooms); syncRoomState(data);
   }
 }
+
 function syncRoomState(data) {
   if (isNameBanned(getPlayerName())) { leaveRoom(); syncBanUIForCurrentPlayer(); return; }
-  const prevRound = state.roomData?.round, prevMode = state.roomData?.mode;
+  const prevRound = state.roomData?.round;
+  const prevMode = state.roomData?.mode;
   state.roomData = data;
+
   document.getElementById("roomCodeLabel").textContent = `${data.name || state.roomId} (${state.roomId})`;
-  document.getElementById("roomModeLabel").textContent = `• Mod: ${data.mode}`;
+  document.getElementById("roomModeLabel").textContent = data.mode === "flag" ? "• Bayrak Bilmece" : "• Ne Kadar Taşır?";
   document.getElementById("roomRoundLabel").textContent = `Tur ${data.round || 1}/${data.maxRounds || 5}`;
+
+  const pList = Object.values(data.players || {}).filter(Boolean).map(p => `${p.name}: ${p.score || 0}p`).join(" | ");
+  document.getElementById("roomPlayersLive").textContent = pList;
+
   if (data.mode && data.mode !== prevMode) setMode(data.mode, true);
-  if (data.round && data.round !== prevRound) { state.round = data.round; nextQuestion(data.targetCode); }
-  else if (!prevRound && data.targetCode) { state.round = data.round || 1; nextQuestion(data.targetCode); }
+  if (!prevRound || data.round !== prevRound) {
+    state.round = data.round || 1;
+    if (data.mode === "flag") {
+      flagState.difficulty = data.flagDiff || "random";
+      nextFlagQuestion(data.flagCode);
+    } else {
+      initWeightGame(data.matId);
+    }
+  }
 }
+
 document.getElementById("roomNextBtn").addEventListener("click", async () => {
   if (!state.roomId || !state.roomData) return;
-  const nextR = (state.roomData.round || 1) + 1, maxR = state.roomData.maxRounds || 5;
+  const nextR = (state.roomData.round || 1) + 1;
+  const maxR = state.roomData.maxRounds || 5;
   if (nextR > maxR) { showFeedback("Odadaki tüm turlar tamamlandı!", "info"); return; }
-  const nextCountry = pickRandomCountry(state.roomData.targetCode);
+
+  const nextMat = MATERIALS[Math.floor(Math.random() * MATERIALS.length)].id;
+  const pool = getFlagPoolByDifficulty(state.roomData.flagDiff || "random");
+  const nextFlag = pool[Math.floor(Math.random() * pool.length)].code;
+
   await ensureAuth();
-  if (firebaseReady && db) db.ref(`rooms/${state.roomId}`).update({ round: nextR, targetCode: nextCountry.code }).catch((err) => reportDbError("room_next", err));
-  else { const rooms = getLocalRooms(); if (rooms[state.roomId]) { rooms[state.roomId].round = nextR; rooms[state.roomId].targetCode = nextCountry.code; saveLocalRooms(rooms); syncRoomState(rooms[state.roomId]); } }
+  if (firebaseReady && db) {
+    db.ref(`rooms/${state.roomId}`).update({ round: nextR, matId: nextMat, flagCode: nextFlag }).catch(err => reportDbError("room_next", err));
+  } else {
+    const rooms = getLocalRooms();
+    if (rooms[state.roomId]) {
+      rooms[state.roomId].round = nextR; rooms[state.roomId].matId = nextMat; rooms[state.roomId].flagCode = nextFlag;
+      saveLocalRooms(rooms); syncRoomState(rooms[state.roomId]);
+    }
+  }
 });
+
 async function submitRoomScore(earned, isCorrect) {
   if (!state.roomId || isNameBanned(getPlayerName())) return;
-  const me = getPlayerName(), payload = { name: me, score: state.score, lastEarned: earned, lastCorrect: isCorrect, answeredRound: state.roomData?.round || state.round };
+  const me = getPlayerName();
+  const payload = { name: me, score: state.score, lastEarned: earned, lastCorrect: isCorrect };
   await ensureAuth();
-  if (firebaseReady && db) db.ref(`rooms/${state.roomId}/players/${safeKey(me)}`).set(payload).catch((err) => reportDbError("room_score", err));
-  else { const rooms = getLocalRooms(); if (rooms[state.roomId]) { rooms[state.roomId].players = rooms[state.roomId].players || {}; rooms[state.roomId].players[safeKey(me)] = payload; saveLocalRooms(rooms); } }
+  if (firebaseReady && db) db.ref(`rooms/${state.roomId}/players/${safeKey(me)}`).set(payload).catch(err => reportDbError("room_score", err));
 }
+
 document.getElementById("leaveRoomBtn").addEventListener("click", leaveRoom);
 function leaveRoom() {
   if (state.roomRef) { state.roomRef.off(); state.roomRef = null; }
@@ -1141,70 +1689,114 @@ function leaveRoom() {
   document.getElementById("roomNextBtn").classList.add("hidden");
 }
 
+/* ==================== ADMIN PANELİ ==================== */
 const adminModal = document.getElementById("adminModal"), ADMIN_PASS = "sandalye4664";
 let isAdminLoggedIn = false;
-document.getElementById("openAdminBtn").addEventListener("click", () => { adminModal.classList.add("open"); document.getElementById("adminLoginErr").textContent = ""; if (isAdminLoggedIn) refreshAdminStats(); });
+
+document.getElementById("openAdminBtn").addEventListener("click", () => {
+  adminModal.classList.add("open");
+  document.getElementById("adminLoginErr").textContent = "";
+  if (isAdminLoggedIn) refreshAdminStats();
+});
 document.getElementById("closeAdminBtn").addEventListener("click", () => adminModal.classList.remove("open"));
 document.getElementById("adminLoginBtn").addEventListener("click", () => {
   if (document.getElementById("adminPassInput").value === ADMIN_PASS) {
-    isAdminLoggedIn = true; document.getElementById("adminLoginBox").classList.add("hidden"); document.getElementById("adminPanelBox").classList.remove("hidden"); refreshAdminStats();
-  } else document.getElementById("adminLoginErr").textContent = "Hatalı şifre.";
+    isAdminLoggedIn = true;
+    document.getElementById("adminLoginBox").classList.add("hidden");
+    document.getElementById("adminPanelBox").classList.remove("hidden");
+    refreshAdminStats();
+  } else {
+    document.getElementById("adminLoginErr").textContent = "Hatalı şifre.";
+  }
 });
 document.getElementById("adminLogoutBtn").addEventListener("click", () => {
-  isAdminLoggedIn = false; document.getElementById("adminPassInput").value = ""; document.getElementById("adminPanelBox").classList.add("hidden"); document.getElementById("adminLoginBox").classList.remove("hidden");
+  isAdminLoggedIn = false;
+  document.getElementById("adminPassInput").value = "";
+  document.getElementById("adminPanelBox").classList.add("hidden");
+  document.getElementById("adminLoginBox").classList.remove("hidden");
 });
 document.getElementById("admRefreshAllBtn").addEventListener("click", refreshAdminStats);
 
 async function applyBanToExistingData(targetName) {
   const norm = normalizeName(targetName); if (!norm) return;
   saveLocalLeaderboard(getLocalLeaderboard().filter(item => normalizeName(item.name) !== norm));
-  const localRooms = getLocalRooms();
-  Object.keys(localRooms).forEach(rId => {
-    if (localRooms[rId]?.players) Object.keys(localRooms[rId].players).forEach(pKey => { if (normalizeName(localRooms[rId].players[pKey]?.name) === norm) delete localRooms[rId].players[pKey]; });
-  });
-  saveLocalRooms(localRooms);
   await ensureAuth();
   if (firebaseReady && db) {
-    db.ref(`dailyLeaderboard/${todayKey()}`).once("value").then(snap => Object.entries(snap.val() || {}).forEach(([k, item]) => { if (item && normalizeName(item.name) === norm) db.ref(`dailyLeaderboard/${todayKey()}/${k}`).remove().catch((err) => reportDbError("ban_score_clean", err)); })).catch((err) => reportDbError("ban_score_read", err));
-    db.ref("rooms").once("value").then(snap => Object.entries(snap.val() || {}).forEach(([rId, room]) => { if (room?.players) Object.entries(room.players).forEach(([pKey, pData]) => { if (pData && normalizeName(pData.name) === norm) db.ref(`rooms/${rId}/players/${pKey}`).remove().catch((err) => reportDbError("ban_room_clean", err)); }); })).catch((err) => reportDbError("ban_room_read", err));
+    db.ref(`dailyLeaderboard/${todayKey()}`).once("value").then(snap => {
+      Object.entries(snap.val() || {}).forEach(([k, item]) => {
+        if (item && normalizeName(item.name) === norm) db.ref(`dailyLeaderboard/${todayKey()}/${k}`).remove().catch(() => {});
+      });
+    }).catch(() => {});
+    db.ref("rooms").once("value").then(snap => {
+      Object.entries(snap.val() || {}).forEach(([rId, room]) => {
+        if (room?.players) Object.entries(room.players).forEach(([pKey, pData]) => {
+          if (pData && normalizeName(pData.name) === norm) db.ref(`rooms/${rId}/players/${pKey}`).remove().catch(() => {});
+        });
+      });
+    }).catch(() => {});
   }
 }
+
 async function banPlayerName(rawName, reason = "") {
   const cleanName = String(rawName || "").trim(); if (!cleanName) return;
-  const key = safeKey(cleanName), banEntry = { name: cleanName, reason: String(reason || "").trim() || "Admin tarafından engellendi", bannedAt: Date.now() };
-  const localBans = getLocalBannedNames(); localBans[key] = banEntry; saveLocalBannedNames(localBans); remoteBannedNames[key] = banEntry;
-  await applyBanToExistingData(cleanName); syncBanUIForCurrentPlayer(); renderLeaderboard(latestLeaderboardList);
+  const key = safeKey(cleanName);
+  const banEntry = { name: cleanName, reason: String(reason || "").trim() || "Admin tarafından engellendi", bannedAt: Date.now() };
+  const localBans = getLocalBannedNames(); localBans[key] = banEntry; saveLocalBannedNames(localBans);
+  remoteBannedNames[key] = banEntry;
+  await applyBanToExistingData(cleanName);
+  syncBanUIForCurrentPlayer();
+  renderLeaderboard(latestLeaderboardList);
   await ensureAuth();
-  if (firebaseReady && db) db.ref(`bannedNames/${key}`).set(banEntry).then(refreshAdminStats).catch((err) => { reportDbError("ban_write", err); refreshAdminStats(); }); else refreshAdminStats();
+  if (firebaseReady && db) db.ref(`bannedNames/${key}`).set(banEntry).then(refreshAdminStats).catch(refreshAdminStats);
+  else refreshAdminStats();
 }
+
 async function unbanPlayerKey(key) {
-  const localBans = getLocalBannedNames(); delete localBans[key]; saveLocalBannedNames(localBans); delete remoteBannedNames[key];
-  syncBanUIForCurrentPlayer(); renderLeaderboard(latestLeaderboardList);
+  const localBans = getLocalBannedNames(); delete localBans[key]; saveLocalBannedNames(localBans);
+  delete remoteBannedNames[key];
+  syncBanUIForCurrentPlayer();
+  renderLeaderboard(latestLeaderboardList);
   await ensureAuth();
-  if (firebaseReady && db) db.ref(`bannedNames/${key}`).remove().then(refreshAdminStats).catch((err) => { reportDbError("unban_write", err); refreshAdminStats(); }); else refreshAdminStats();
+  if (firebaseReady && db) db.ref(`bannedNames/${key}`).remove().then(refreshAdminStats).catch(refreshAdminStats);
+  else refreshAdminStats();
 }
+
 document.getElementById("banPlayerBtn").addEventListener("click", () => {
   const nameEl = document.getElementById("banNameInput"), reasonEl = document.getElementById("banReasonInput");
   if (!nameEl.value.trim()) return;
-  banPlayerName(nameEl.value.trim(), reasonEl.value.trim()); nameEl.value = ""; reasonEl.value = "";
+  banPlayerName(nameEl.value.trim(), reasonEl.value.trim());
+  nameEl.value = ""; reasonEl.value = "";
 });
+
 async function refreshAdminStats() {
-  document.getElementById("admCountryCount").textContent = COUNTRIES.length;
+  document.getElementById("admMatCount").textContent = MATERIALS.length;
   const localRooms = getLocalRooms(), localScores = getLocalLeaderboard(), bans = getAllBannedNames();
   document.getElementById("admRoomCount").textContent = Object.keys(localRooms).length;
   document.getElementById("admScoreCount").textContent = localScores.length;
   document.getElementById("admBanCount").textContent = Object.keys(bans).length;
   renderAdminBans(bans); renderAdminRooms(localRooms); renderAdminScores(localScores);
+
   await ensureAuth();
   if (firebaseReady && db) {
-    db.ref("bannedNames").once("value").then(snap => { remoteBannedNames = snap.val() || {}; const m = getAllBannedNames(); document.getElementById("admBanCount").textContent = Object.keys(m).length; renderAdminBans(m); syncBanUIForCurrentPlayer(); }).catch((err) => reportDbError("admin_bans", err));
-    db.ref("rooms").once("value").then(snap => { const r = snap.val() || {}; document.getElementById("admRoomCount").textContent = Object.keys(r).length; renderAdminRooms(r); }).catch((err) => { reportDbError("admin_rooms", err); document.getElementById("adminRoomsList").innerHTML = `<div class="muted" style="color:var(--bad);">Odalar okunamadı (${escapeHtml(err?.code || "kural/bağlantı")}).</div>`; });
+    db.ref("bannedNames").once("value").then(snap => {
+      remoteBannedNames = snap.val() || {};
+      const m = getAllBannedNames();
+      document.getElementById("admBanCount").textContent = Object.keys(m).length;
+      renderAdminBans(m); syncBanUIForCurrentPlayer();
+    }).catch(() => {});
+    db.ref("rooms").once("value").then(snap => {
+      const r = snap.val() || {};
+      document.getElementById("admRoomCount").textContent = Object.keys(r).length;
+      renderAdminRooms(r);
+    }).catch(() => {});
     db.ref(`dailyLeaderboard/${todayKey()}`).once("value").then(snap => {
       const arr = Object.entries(snap.val() || {}).map(([k, v]) => ({ ...v, _key: k })).sort((a, b) => (b.score || 0) - (a.score || 0));
-      document.getElementById("admScoreCount").textContent = arr.length; renderAdminScores(arr);
-    }).catch((err) => reportDbError("admin_scores", err));
+      document.getElementById("admScoreCount").textContent = arr.length;
+      renderAdminScores(arr);
+    }).catch(() => {});
   }
 }
+
 function renderAdminBans(bansObj) {
   const box = document.getElementById("adminBanList"), entries = Object.entries(bansObj || {});
   if (entries.length === 0) { box.innerHTML = `<div class="muted">Banlı oyuncu adı bulunmuyor.</div>`; return; }
@@ -1216,6 +1808,7 @@ function renderAdminBans(bansObj) {
   });
   box.querySelectorAll(".unban-btn").forEach(btn => btn.addEventListener("click", () => unbanPlayerKey(btn.dataset.key)));
 }
+
 function renderAdminRooms(roomsObj) {
   const box = document.getElementById("adminRoomsList"), entries = Object.entries(roomsObj || {});
   if (entries.length === 0) { box.innerHTML = `<div class="muted">Açık oda bulunmuyor.</div>`; return; }
@@ -1223,15 +1816,16 @@ function renderAdminRooms(roomsObj) {
   entries.forEach(([id, room]) => {
     const pNames = Object.values(room.players || {}).filter(Boolean).map(p => `${p.name || "Oyuncu"} (${p.score || 0}p)`).join(", ") || "Oyuncu yok";
     const row = document.createElement("div"); row.className = "room-item";
-    row.innerHTML = `<div style="flex:1; min-width:220px;"><strong>${escapeHtml(room.name || id)}</strong> <span class="muted">(${escapeHtml(id)})</span><div class="muted">Mod: ${escapeHtml(room.mode || "country")} • Tur: ${room.round || 1}/${room.maxRounds || 5} • Kurucu: ${escapeHtml(room.host || "-")}</div><div class="muted">Oyuncular: ${escapeHtml(pNames)}</div></div><button class="btn danger sm del-room-btn" data-id="${escapeHtml(id)}">Odayı Sil</button>`;
+    row.innerHTML = `<div style="flex:1; min-width:220px;"><strong>${escapeHtml(room.name || id)}</strong> <span class="muted">(${escapeHtml(id)})</span><div class="muted">Oyun: ${escapeHtml(room.mode || "-")} • Tur: ${room.round || 1}/${room.maxRounds || 5} • Kurucu: ${escapeHtml(room.host || "-")}</div><div class="muted">Oyuncular: ${escapeHtml(pNames)}</div></div><button class="btn danger sm del-room-btn" data-id="${escapeHtml(id)}">Odayı Sil</button>`;
     box.appendChild(row);
   });
   box.querySelectorAll(".del-room-btn").forEach(btn => btn.addEventListener("click", async () => {
     const lr = getLocalRooms(); delete lr[btn.dataset.id]; saveLocalRooms(lr);
     await ensureAuth();
-    if (firebaseReady && db) db.ref(`rooms/${btn.dataset.id}`).remove().then(refreshAdminStats).catch((err) => reportDbError("del_room", err)); else refreshAdminStats();
+    if (firebaseReady && db) db.ref(`rooms/${btn.dataset.id}`).remove().then(refreshAdminStats); else refreshAdminStats();
   }));
 }
+
 function renderAdminScores(scoresArr) {
   const box = document.getElementById("adminScoresList");
   if (!scoresArr || scoresArr.length === 0) { box.innerHTML = `<div class="muted">Bugünkü sıralamada oyuncu kaydı yok.</div>`; return; }
@@ -1239,7 +1833,7 @@ function renderAdminScores(scoresArr) {
   scoresArr.forEach(item => {
     const pName = item.name || "Oyuncu", pKey = item._key || safeKey(pName);
     const row = document.createElement("div"); row.className = "room-item";
-    row.innerHTML = `<div><strong>${escapeHtml(pName)}</strong><span class="muted">• ${item.score || 0} puan • ${item.correct || 0} doğru</span></div><div class="row"><button class="btn warn sm ban-score-user-btn" data-name="${escapeHtml(pName)}">İsmi Banla</button><button class="btn danger sm del-score-user-btn" data-key="${escapeHtml(pKey)}" data-name="${escapeHtml(pName)}">Skoru Sil</button></div>`;
+    row.innerHTML = `<div><strong>${escapeHtml(pName)}</strong> <span class="muted">• ${item.score || 0} puan • ${item.correct || 0} başarı</span></div><div class="row"><button class="btn warn sm ban-score-user-btn" data-name="${escapeHtml(pName)}">İsmi Banla</button><button class="btn danger sm del-score-user-btn" data-key="${escapeHtml(pKey)}" data-name="${escapeHtml(pName)}">Skoru Sil</button></div>`;
     box.appendChild(row);
   });
   box.querySelectorAll(".ban-score-user-btn").forEach(btn => btn.addEventListener("click", () => banPlayerName(btn.dataset.name, "Sıralamadan engellendi")));
@@ -1247,24 +1841,24 @@ function renderAdminScores(scoresArr) {
     const updated = getLocalLeaderboard().filter(x => normalizeName(x.name) !== normalizeName(btn.dataset.name));
     saveLocalLeaderboard(updated); renderLeaderboard(updated);
     await ensureAuth();
-    if (firebaseReady && db) db.ref(`dailyLeaderboard/${todayKey()}/${btn.dataset.key}`).remove().then(refreshAdminStats).catch((err) => reportDbError("del_score", err)); else refreshAdminStats();
+    if (firebaseReady && db) db.ref(`dailyLeaderboard/${todayKey()}/${btn.dataset.key}`).remove().then(refreshAdminStats); else refreshAdminStats();
   }));
 }
+
 document.getElementById("admClearTodayBtn").addEventListener("click", async () => {
   saveLocalLeaderboard([]); renderLeaderboard([]);
   await ensureAuth();
-  if (firebaseReady && db) db.ref(`dailyLeaderboard/${todayKey()}`).remove().then(refreshAdminStats).catch((err) => reportDbError("clear_today", err)); else refreshAdminStats();
+  if (firebaseReady && db) db.ref(`dailyLeaderboard/${todayKey()}`).remove().then(refreshAdminStats); else refreshAdminStats();
 });
 document.getElementById("admResetLocalBtn").addEventListener("click", () => {
   state.score = 0; state.correct = 0; state.streak = 0; state.round = 1;
-  updateStatsUI(); saveLocalLeaderboard([]); renderLeaderboard([]); refreshAdminStats();
+  updateStatsUI("-"); saveLocalLeaderboard([]); renderLeaderboard([]); refreshAdminStats();
 });
-function safeKey(str) { return String(str || "oyuncu").toLowerCase().replace(/[^a-z0-9_-]/g, "_").slice(0, 32) || "oyuncu"; }
-function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
+/* ==================== BAŞLANGIÇ ==================== */
 syncBanUIForCurrentPlayer();
 renderLeaderboard(getLocalLeaderboard());
-setMode("country");
+setMode("weight");
 </script>
 </body>
 </html>
