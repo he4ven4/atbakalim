@@ -14,444 +14,389 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   :root {
-    --bg: #080712;
-    --bg-grad:
-      radial-gradient(circle at 12% 8%, rgba(139, 92, 246, 0.24) 0%, transparent 42%),
-      radial-gradient(circle at 52% 0%, rgba(168, 85, 247, 0.18) 0%, transparent 46%),
-      radial-gradient(circle at 90% 16%, rgba(99, 102, 241, 0.22) 0%, transparent 44%),
-      #080712;
-    --card: rgba(17, 15, 34, 0.92);
-    --card-soft: rgba(29, 25, 56, 0.88);
-    --text: #f8fafc;
-    --muted: #b3add1;
-    --line: rgba(167, 139, 250, 0.16);
-    --line-strong: rgba(167, 139, 250, 0.36);
-    --accent: #a855f7;
-    --accent-2: #6366f1;
-    --accent-soft: rgba(168, 85, 247, 0.16);
-    --accent-border: rgba(192, 132, 252, 0.42);
+    --bg: #0b0f17;
+    --card: #111827;
+    --card-2: #161f33;
+    --card-soft: #1b253b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --line: #243049;
+    --line-strong: #334155;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.12);
+    --accent-border: rgba(56, 189, 248, 0.35);
+    --lime: #84cc16;
+    --lime-hover: #9ae61e;
+    --lime-text: #0b1304;
     --ok: #22c55e;
-    --ok-soft: rgba(34, 197, 94, 0.16);
-    --ok-border: rgba(34, 197, 94, 0.45);
+    --ok-soft: rgba(34, 197, 94, 0.14);
+    --ok-border: rgba(34, 197, 94, 0.42);
     --ok-text: #86efac;
     --warn: #eab308;
-    --warn-soft: rgba(234, 179, 8, 0.16);
-    --bad: #ec4899;
-    --bad-soft: rgba(236, 72, 153, 0.16);
-    --bad-border: rgba(244, 114, 182, 0.45);
-    --bad-text: #f9a8d4;
-    --shadow: 0 20px 48px rgba(4, 2, 14, 0.65);
-    --radius: 18px;
+    --warn-soft: rgba(234, 179, 8, 0.14);
+    --bad: #ef4444;
+    --bad-soft: rgba(239, 68, 68, 0.14);
+    --bad-border: rgba(239, 68, 68, 0.42);
+    --bad-text: #fca5a5;
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+    --radius: 14px;
   }
 
   [data-theme="light"] {
-    --bg: #f3effc;
-    --bg-grad:
-      radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.14) 0%, transparent 42%),
-      radial-gradient(circle at 90% 12%, rgba(99, 102, 241, 0.14) 0%, transparent 42%),
-      #f3effc;
-    --card: rgba(255, 255, 255, 0.96);
-    --card-soft: #f7f5fc;
-    --text: #141026;
-    --muted: #645d82;
-    --line: #e4def3;
-    --line-strong: #cbc0e6;
-    --accent: #7c3aed;
-    --accent-2: #4f46e5;
-    --accent-soft: rgba(124, 58, 237, 0.11);
-    --accent-border: rgba(124, 58, 237, 0.34);
+    --bg: #eef2f7;
+    --card: #ffffff;
+    --card-2: #f8fafc;
+    --card-soft: #f1f5f9;
+    --text: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --line-strong: #cbd5e1;
+    --accent: #0284c7;
+    --accent-soft: rgba(2, 132, 199, 0.1);
+    --accent-border: rgba(2, 132, 199, 0.3);
+    --lime: #65a30d;
+    --lime-hover: #4d7c0f;
+    --lime-text: #ffffff;
     --ok: #16a34a;
     --ok-soft: #f0fdf4;
     --ok-border: #86efac;
     --ok-text: #14532d;
     --warn: #ca8a04;
     --warn-soft: #fefce8;
-    --bad: #db2777;
-    --bad-soft: #fdf2f8;
-    --bad-border: #f9a8d4;
-    --bad-text: #831843;
-    --shadow: 0 12px 32px rgba(20, 16, 38, 0.08);
+    --bad: #dc2626;
+    --bad-soft: #fef2f2;
+    --bad-border: #fca5a5;
+    --bad-text: #7f1d1d;
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
   }
 
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     background: var(--bg);
-    background-image: var(--bg-grad);
-    background-attachment: fixed;
     color: var(--text);
-    line-height: 1.4;
+    line-height: 1.45;
     overflow-x: hidden;
   }
 
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 12px 14px 36px; }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 12px 16px 36px; }
 
   .topbar {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 10px; margin-bottom: 12px;
-    background: var(--card); border: 1px solid var(--line-strong);
-    border-radius: 16px; padding: 10px 14px; box-shadow: var(--shadow);
-    backdrop-filter: blur(12px);
+    gap: 10px; margin-bottom: 14px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 10px 14px; box-shadow: var(--shadow);
   }
   .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
   .logo {
-    width: 40px; height: 40px; border-radius: 12px;
-    background: linear-gradient(135deg, #8b5cf6, #c084fc, #6366f1);
-    color: #fff; font-weight: 900; font-size: 18px;
-    display: grid; place-items: center; box-shadow: 0 0 22px rgba(168, 85, 247, 0.38);
+    width: 34px; height: 34px; border-radius: 9px;
+    background: #16a34a; color: #fff; font-weight: 900; font-size: 15px;
+    display: grid; place-items: center;
   }
-  .title {
-    font-size: 19px; font-weight: 900; letter-spacing: .03em;
-    background: linear-gradient(90deg, #c084fc, #a855f7, #818cf8);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
+  .title { font-size: 15px; font-weight: 900; letter-spacing: .04em; color: var(--text); }
   .subtitle { font-size: 11px; color: var(--muted); }
   .top-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
 
   .nick-strip {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 10px; background: var(--card); border: 1px solid var(--line);
-    border-radius: 14px; padding: 10px 14px; margin-bottom: 12px;
+    border-radius: 12px; padding: 10px 14px; margin-bottom: 14px;
   }
 
-  .hub-layout { display: grid; grid-template-columns: 1.58fr 0.72fr; gap: 14px; align-items: start; }
+  .hub-layout { display: grid; grid-template-columns: 1.65fr 0.75fr; gap: 14px; align-items: start; }
   @media (max-width: 960px) {
     .hub-layout { grid-template-columns: 1fr; }
     .desktop-board-card { display: none; }
   }
-  @media (min-width: 961px) {
-    #openMobileBoardBtn { display: none; }
-  }
+  @media (min-width: 961px) { #openMobileBoardBtn { display: none; } }
 
-  .hub-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
+  .hub-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   @media (max-width: 660px) { .hub-cards { grid-template-columns: 1fr; } }
 
-  /* MOR & GEÇİŞLİ KART TEMALARI (TURKUAZ YOK) */
   .game-hub-card {
     background: var(--card); border: 1px solid var(--line);
     border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
     display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-    transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
-    position: relative; overflow: hidden;
+    transition: border-color .15s ease, transform .15s ease;
   }
-  .game-hub-card:hover { transform: translateY(-3px); }
-
-  .card-theme-violet {
-    border-color: rgba(168, 85, 247, 0.36);
-    background-image: linear-gradient(155deg, rgba(168, 85, 247, 0.16), rgba(99, 102, 241, 0.08) 55%), var(--card);
+  .game-hub-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+  .hub-top { display: flex; align-items: flex-start; gap: 12px; }
+  .hub-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--card-soft); border: 1px solid var(--line);
+    display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
   }
-  .card-theme-violet:hover { border-color: #c084fc; box-shadow: 0 18px 38px rgba(168, 85, 247, 0.2); }
-  .card-theme-violet .hub-icon-box { background: linear-gradient(135deg, rgba(168,85,247,.32), rgba(99,102,241,.24)); border-color: rgba(192,132,252,.45); }
-
-  .card-theme-indigo {
-    border-color: rgba(129, 140, 248, 0.36);
-    background-image: linear-gradient(155deg, rgba(99, 102, 241, 0.17), rgba(192, 132, 252, 0.08) 55%), var(--card);
-  }
-  .card-theme-indigo:hover { border-color: #818cf8; box-shadow: 0 18px 38px rgba(99, 102, 241, 0.2); }
-  .card-theme-indigo .hub-icon-box { background: linear-gradient(135deg, rgba(99,102,241,.32), rgba(139,92,246,.24)); border-color: rgba(129,140,248,.45); }
-
-  .card-theme-plum {
-    border-color: rgba(217, 70, 239, 0.35);
-    background-image: linear-gradient(155deg, rgba(217, 70, 239, 0.15), rgba(139, 92, 246, 0.09) 55%), var(--card);
-  }
-  .card-theme-plum:hover { border-color: #e879f9; box-shadow: 0 18px 38px rgba(217, 70, 239, 0.19); }
-  .card-theme-plum .hub-icon-box { background: linear-gradient(135deg, rgba(217,70,239,.3), rgba(139,92,246,.22)); border-color: rgba(232,121,249,.45); }
-
-  .card-theme-berry {
-    border-color: rgba(236, 72, 153, 0.35);
-    background-image: linear-gradient(155deg, rgba(236, 72, 153, 0.15), rgba(168, 85, 247, 0.09) 55%), var(--card);
-  }
-  .card-theme-berry:hover { border-color: #f472b6; box-shadow: 0 18px 38px rgba(236, 72, 153, 0.19); }
-  .card-theme-berry .hub-icon-box { background: linear-gradient(135deg, rgba(236,72,153,.3), rgba(168,85,247,.22)); border-color: rgba(244,114,182,.45); }
-
-  .hub-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .hub-icon-box {
-    width: 46px; height: 46px; border-radius: 13px; border: 1px solid var(--line-strong);
-    display: grid; place-items: center; font-size: 23px; flex-shrink: 0;
-  }
-  .hub-title { font-size: 16px; font-weight: 900; margin: 0; }
+  .hub-title { font-size: 15.5px; font-weight: 800; margin: 0; }
   .hub-desc { font-size: 12.5px; color: var(--muted); margin: 4px 0 0; }
   .hub-actions { display: flex; flex-direction: column; gap: 7px; }
   .hub-sub-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
 
-  .btn-violet { background: linear-gradient(135deg, #8b5cf6, #6366f1); color: #fff; border: none; font-weight: 800; }
-  .btn-indigo { background: linear-gradient(135deg, #6366f1, #a855f7); color: #fff; border: none; font-weight: 800; }
-  .btn-plum { background: linear-gradient(135deg, #c026d3, #7c3aed); color: #fff; border: none; font-weight: 800; }
-  .btn-berry { background: linear-gradient(135deg, #db2777, #9333ea); color: #fff; border: none; font-weight: 800; }
-  .btn-grad { background: linear-gradient(135deg, #9333ea, #6366f1); color: #fff; border: none; font-weight: 800; }
+  .btn {
+    border: 1px solid var(--line-strong); background: var(--card-soft); color: var(--text);
+    padding: 9px 13px; border-radius: 10px; font-weight: 700; font-size: 13px;
+    cursor: pointer; transition: all .14s ease;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--accent); background: var(--card-2); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn.lime { background: var(--lime); color: var(--lime-text); border: none; font-weight: 800; }
+  .btn.lime:hover:not(:disabled) { background: var(--lime-hover); }
+  .btn.ok { background: #16a34a; color: #fff; border: none; font-weight: 800; }
+  .btn.warn { background: #ca8a04; color: #fff; border: none; font-weight: 800; }
+  .btn.danger { background: #dc2626; color: #fff; border: none; font-weight: 800; }
+  .btn.soft { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+  .btn.sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+  .btn.active-chip { background: var(--lime); color: var(--lime-text); border: none; font-weight: 800; }
+
+  .input, .select {
+    border: 1px solid var(--line-strong); border-radius: 9px; padding: 8px 11px;
+    font-size: 13px; background: var(--card-2); color: var(--text); outline: none;
+  }
+  .input:focus, .select:focus { border-color: var(--lime); }
 
   .card {
     background: var(--card); border: 1px solid var(--line);
     border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 12px;
   }
   .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-  .card-title { font-size: 17px; font-weight: 900; margin: 0; }
+  .card-title { font-size: 17px; font-weight: 800; margin: 0; }
   .muted { color: var(--muted); font-size: 12.5px; }
 
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
-  .stat {
-    background: var(--card-soft); border: 1px solid var(--line);
-    border-radius: 12px; padding: 8px 10px; text-align: center;
+  /* ÜST SKOR ŞERİDİ */
+  .top-score-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px;
   }
-  .stat .k { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 800; }
-  .stat .v { font-size: 17px; font-weight: 900; margin-top: 2px; color: #c084fc; }
+  @media (max-width: 640px) { .top-score-bar { grid-template-columns: repeat(2, 1fr); } }
+  .score-box {
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px;
+  }
+  .score-box .k { font-size: 10.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+  .score-box .v { font-size: 16px; font-weight: 900; color: var(--lime); margin-top: 2px; }
 
-  .btn {
-    border: 1px solid var(--line-strong); background: var(--card-soft); color: var(--text);
-    padding: 9px 13px; border-radius: 11px; font-weight: 700; font-size: 13px;
-    cursor: pointer; transition: all .14s ease;
+  /* 1. OYUN: "BİR EŞYA SEÇ" EKRANI (EKRAN GÖRÜNTÜSÜNE UYGUN) */
+  .picker-shell {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
   }
-  .btn:hover:not(:disabled) { border-color: #c084fc; filter: brightness(1.06); }
-  .btn:disabled { opacity: .42; cursor: not-allowed; }
-  .btn.ok { background: linear-gradient(135deg, #7c3aed, #22c55e); color: #fff; border: none; }
-  .btn.warn { background: linear-gradient(135deg, #d97706, #9333ea); color: #fff; border: none; }
-  .btn.danger { background: linear-gradient(135deg, #db2777, #9d174d); color: #fff; border: none; }
-  .btn.soft { background: var(--accent-soft); color: #d8b4fe; border-color: var(--accent-border); }
-  [data-theme="light"] .btn.soft { color: #6d28d9; }
-  .btn.sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
-  .btn.active-chip { background: linear-gradient(135deg, #9333ea, #6366f1); color: #fff; border-color: transparent; font-weight: 800; }
-
-  .input, .select {
-    border: 1px solid var(--line-strong); border-radius: 11px; padding: 9px 12px;
-    font-size: 13.5px; background: var(--card-soft); color: var(--text); outline: none;
-  }
-  .input:focus, .select:focus { border-color: #c084fc; box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2); }
-
-  .inline-room-box {
-    margin-top: 14px; padding: 12px 14px; border-radius: 14px;
-    background: linear-gradient(135deg, rgba(139,92,246,.14), rgba(99,102,241,.14));
-    border: 1px solid var(--accent-border);
-  }
-
-  /* 1. OYUN */
-  .cat-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; margin-bottom: 8px; scrollbar-width: none; }
-  .cat-tabs::-webkit-scrollbar { display: none; }
-  .cat-tabs .btn { white-space: nowrap; flex-shrink: 0; }
-
-  .mat-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-    gap: 8px; margin-bottom: 10px; max-height: 168px; overflow-y: auto; padding-right: 3px;
-  }
-  @media (max-width: 640px) {
-    .mat-grid { display: flex; overflow-x: auto; max-height: none; gap: 7px; padding-bottom: 5px; scrollbar-width: none; }
-    .mat-grid::-webkit-scrollbar { display: none; }
-    .mat-card { min-width: 168px; flex-shrink: 0; }
-  }
-  .mat-card {
-    border: 1px solid var(--line-strong); background: var(--card-soft); color: var(--text);
-    padding: 9px 11px; border-radius: 13px; cursor: pointer; text-align: left;
-    transition: all .14s ease; display: flex; align-items: center; gap: 10px;
-  }
-  .mat-card:hover { border-color: #c084fc; transform: translateY(-1px); }
-  .mat-card.selected { background: linear-gradient(135deg, rgba(147,51,234,.26), rgba(99,102,241,.22)); border-color: #d8b4fe; }
-  .mat-icon { font-size: 25px; flex-shrink: 0; }
-  .mat-name { font-weight: 800; font-size: 13px; display: block; line-height: 1.25; }
-  .mat-meta { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
-
-  /* TAHMİN ÇUBUĞU: GÖZ ÖNÜNDE + RASTGELE & KİLİTLE TUŞLARI YAN YANA */
-  .guess-bar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 10px; padding: 13px 15px; border-radius: 15px;
-    background: linear-gradient(135deg, rgba(147, 51, 234, 0.24), rgba(99, 102, 241, 0.2), rgba(217, 70, 239, 0.14));
-    border: 1.5px solid rgba(192, 132, 252, 0.55);
-    box-shadow: 0 10px 26px rgba(124, 58, 237, 0.22);
+  .picker-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     margin-bottom: 12px;
   }
-  .guess-input-lg {
-    width: 145px; font-size: 15px; font-weight: 800; padding: 10px 12px;
-    border-color: rgba(216, 180, 254, 0.55);
+  .picker-search-row { display: flex; align-items: center; gap: 10px; }
+  .picker-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+    max-height: 410px; overflow-y: auto; padding-right: 4px;
   }
-  .guess-btn-group {
-    display: flex; align-items: center; gap: 6px;
+  @media (max-width: 1024px) { .picker-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 600px) { .picker-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .pick-item-btn {
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 10px; color: var(--text); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    text-align: center; transition: all .14s ease; min-height: 92px;
+  }
+  .pick-item-btn:hover { border-color: var(--line-strong); background: var(--card-soft); }
+  .pick-item-btn.selected {
+    background: rgba(132, 204, 22, 0.14); border-color: var(--lime);
+    box-shadow: inset 0 0 0 1px var(--lime);
+  }
+  .pick-item-icon { font-size: 24px; line-height: 1; }
+  .pick-item-name { font-size: 12.5px; font-weight: 700; line-height: 1.25; }
+
+  .picker-footer {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);
   }
 
+  /* 1. OYUN: TEST SAHNESİ + YAN PANEL */
+  .weight-play-layout {
+    display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 14px; align-items: start;
+  }
+  @media (max-width: 920px) { .weight-play-layout { grid-template-columns: 1fr; } }
+
+  .stage-main-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px;
+  }
   .drop-arena {
-    border: 2px dashed rgba(192, 132, 252, 0.35);
-    background: radial-gradient(circle at 50% 85%, rgba(147,51,234,.18), rgba(99,102,241,.1), rgba(8,7,18,.78));
-    border-radius: 18px; padding: 14px; text-align: center;
-    transition: border-color .18s ease, box-shadow .18s ease;
+    border: 1px solid var(--line);
+    background: var(--card-2);
+    border-radius: 12px; padding: 16px; text-align: center;
     position: relative; min-height: 255px; overflow: hidden;
     display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    transition: border-color .16s ease;
   }
-  [data-theme="light"] .drop-arena { background: radial-gradient(circle at 50% 85%, rgba(124,58,237,.13), rgba(99,102,241,.07), #f3effc); }
-  .drop-arena.drag-over { border-color: #d8b4fe; box-shadow: inset 0 0 32px rgba(192,132,252,.28); }
-  .drop-arena.broken { border-color: var(--bad); animation: arenaShake .38s ease; }
+  .drop-arena.drag-over { border-color: var(--lime); }
+  .drop-arena.broken { border-color: var(--bad); animation: arenaShake .36s ease; }
 
   @keyframes arenaShake {
     0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-8px) rotate(-0.7deg); }
-    40% { transform: translateX(8px) rotate(0.7deg); }
-    60% { transform: translateX(-5px); }
-    80% { transform: translateX(5px); }
+    25% { transform: translateX(-7px); }
+    50% { transform: translateX(7px); }
+    75% { transform: translateX(-4px); }
   }
 
-  .rig-stage { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 170px; position: relative; padding-bottom: 6px; }
+  .rig-stage { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 168px; position: relative; padding-bottom: 6px; }
   .stacked-plates { display: flex; flex-direction: column-reverse; align-items: center; gap: 3px; z-index: 4; margin-bottom: -2px; }
   .placed-plate {
-    background: linear-gradient(180deg, #6d5dfc 0%, #3b2f82 55%, #19133b 100%);
-    color: #f8fafc; font-weight: 900; border-radius: 6px;
-    border-top: 1px solid #d8b4fe; border-bottom: 2px solid #09061a;
-    box-shadow: 0 5px 12px rgba(0,0,0,.5); display: grid; place-items: center;
-    animation: plateSlam .18s cubic-bezier(.2,.9,.3,1.2);
+    background: #334155; color: #f8fafc; font-weight: 800; border-radius: 5px;
+    border-top: 1px solid #64748b; border-bottom: 2px solid #0f172a;
+    display: grid; place-items: center; animation: plateSlam .16s ease-out;
   }
   @keyframes plateSlam {
-    from { transform: translateY(-38px) scale(1.06); opacity: 0; }
-    to { transform: translateY(0) scale(1); opacity: 1; }
+    from { transform: translateY(-28px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
   }
 
   .specimen-visual {
-    position: relative; width: 290px; max-width: 90%; min-height: 92px; padding: 10px 14px;
-    border-radius: 14px; display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    box-shadow: 0 14px 28px rgba(0,0,0,.5), inset 0 2px 5px rgba(255,255,255,.3);
-    transition: transform .16s ease, filter .2s ease; z-index: 3; overflow: hidden;
+    position: relative; width: 250px; max-width: 90%; min-height: 88px; padding: 10px 14px;
+    border-radius: 12px; background: var(--card-soft); border: 1px solid var(--line-strong);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: transform .15s ease, filter .2s ease; z-index: 3; overflow: hidden;
   }
-  .specimen-visual .spec-emoji { font-size: 40px; line-height: 1.05; filter: drop-shadow(0 4px 8px rgba(0,0,0,.45)); }
+  .specimen-visual .spec-emoji { font-size: 38px; line-height: 1.05; }
   .specimen-visual .spec-label {
-    font-size: 14px; font-weight: 900; margin-top: 6px; padding: 3px 10px;
-    border-radius: 8px; background: rgba(10,6,24,.58); color: #fff;
+    font-size: 13px; font-weight: 800; margin-top: 5px; padding: 2px 9px;
+    border-radius: 6px; background: rgba(11, 15, 23, 0.72); color: #fff;
     max-width: 96%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-
-  .tex-glass { background: linear-gradient(135deg, rgba(216,180,254,.55), rgba(129,140,248,.28) 50%, rgba(243,232,255,.6)); border: 2px solid rgba(216,180,254,.85); backdrop-filter: blur(5px); }
-  .tex-ceramic { background: linear-gradient(135deg, #ffffff, #ede9fe 60%, #ddd6fe); border: 2px solid #a78bfa; }
-  .tex-paper { background: repeating-linear-gradient(90deg, #d97706, #d97706 7px, #b45309 7px, #b45309 14px); border: 2px solid #92400e; }
-  .tex-plastic { background: linear-gradient(135deg, #a855f7, #4f46e5); border: 2px solid #d8b4fe; }
-  .tex-electro { background: linear-gradient(135deg, #1e1b4b, #0f0a24); border: 2px solid #a855f7; }
-  .tex-wood { background: repeating-linear-gradient(0deg, #92400e, #92400e 6px, #78350f 6px, #78350f 12px); border: 2px solid #b45309; }
-  .tex-concrete { background: linear-gradient(135deg, #9ca3af, #6b7280 55%, #4b5563); border: 2px solid #d1d5db; }
-  .tex-stone { background: linear-gradient(135deg, #e5e7eb, #9ca3af 48%, #6b7280 52%, #d1d5db); border: 2px solid #f3f4f6; }
-  .tex-auto { background: linear-gradient(135deg, #475569, #1e1b4b 50%, #312e81); border: 2px solid #c084fc; }
-  .tex-toy { background: linear-gradient(135deg, #ec4899, #8b5cf6); border: 2px solid #f9a8d4; }
-
   .crack-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .15s ease; }
-  .specimen-visual.stressed .crack-svg { opacity: 0.65; }
-  .specimen-visual.cracked { transform: translateY(10px) scaleY(0.84) rotate(3deg); filter: brightness(0.82) contrast(1.25); }
+  .specimen-visual.stressed .crack-svg { opacity: 0.55; }
+  .specimen-visual.cracked { transform: translateY(8px) scaleY(0.86); filter: brightness(0.85); }
   .specimen-visual.cracked .crack-svg { opacity: 1; }
+  .pedestal-base { width: 290px; max-width: 96%; height: 11px; border-radius: 6px; background: #334155; }
 
-  .pedestal-base { width: 330px; max-width: 96%; height: 13px; border-radius: 7px; background: linear-gradient(90deg, #1e1b4b, #5b21b6, #1e1b4b); border-top: 1px solid #c084fc; }
-
-  .shatter-particle { position: absolute; width: 9px; height: 9px; border-radius: 2px; pointer-events: none; z-index: 10; animation: shardFly .58s ease-out forwards; }
+  .shatter-particle { position: absolute; width: 8px; height: 8px; border-radius: 2px; pointer-events: none; z-index: 10; animation: shardFly .55s ease-out forwards; }
   @keyframes shardFly {
     0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
-    100% { transform: translate(var(--dx), var(--dy)) rotate(260deg) scale(0.25); opacity: 0; }
+    100% { transform: translate(var(--dx), var(--dy)) rotate(240deg) scale(0.25); opacity: 0; }
   }
 
-  .plate-rack { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; align-items: center; margin-top: 12px; }
+  .plate-rack { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; margin-top: 12px; }
   .weight-plate {
     user-select: none; touch-action: manipulation; cursor: grab;
-    background: linear-gradient(180deg, #5b46b8, #281d5c 65%, #120c2e 100%);
-    color: #f8fafc; border: 1px solid #8b5cf6; border-radius: 10px;
-    font-weight: 900; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,.42);
-    transition: transform .12s ease, border-color .12s ease; display: grid; place-items: center;
+    background: var(--card-soft); color: var(--text); border: 1px solid var(--line-strong);
+    border-radius: 8px; font-weight: 800; display: grid; place-items: center;
+    transition: all .12s ease;
   }
-  .weight-plate:hover { border-color: #e879f9; transform: translateY(-2px); }
+  .weight-plate:hover { border-color: var(--lime); color: var(--lime); }
+
+  /* SAĞ TAHMİN & PUAN PANELİ */
+  .side-panel { display: flex; flex-direction: column; gap: 12px; }
+  .guess-side-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 15px;
+  }
+  .trial-summary-box {
+    background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.28);
+    border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 12.5px;
+  }
+  .trial-summary-box strong { color: var(--ok-text); }
+  .guess-side-input {
+    width: 100%; margin: 8px 0 10px; padding: 10px 12px; font-size: 15px; font-weight: 800;
+  }
+  .rule-hint-box {
+    margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+    background: var(--card-2); border: 1px solid var(--line); font-size: 12px; color: var(--muted);
+  }
+  .rule-hint-box strong { color: var(--accent); display: block; margin-bottom: 3px; }
 
   /* 2. OYUN */
   .blind-current-box {
-    background: linear-gradient(135deg, rgba(139,92,246,.22), rgba(99,102,241,.18));
-    border: 1px solid rgba(192,132,252,.45); border-radius: 15px; padding: 14px; text-align: center; margin-bottom: 12px;
+    background: var(--card-2); border: 1px solid var(--line-strong);
+    border-radius: 12px; padding: 14px; text-align: center; margin-bottom: 12px;
   }
-  .blind-num { font-size: 40px; font-weight: 900; color: #e879f9; line-height: 1.05; }
+  .blind-num { font-size: 38px; font-weight: 900; color: var(--lime); line-height: 1.1; }
   .slots-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
   .slot-btn {
-    border: 1px solid var(--line-strong); background: var(--card-soft); color: var(--text);
-    border-radius: 12px; padding: 12px 6px; cursor: pointer; text-align: center;
-    transition: all .12s ease; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    border: 1px solid var(--line-strong); background: var(--card-2); color: var(--text);
+    border-radius: 10px; padding: 11px 6px; cursor: pointer; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
   }
-  .slot-btn:hover:not(:disabled) { border-color: #c084fc; background: rgba(168,85,247,.14); }
+  .slot-btn:hover:not(:disabled) { border-color: var(--lime); }
   .slot-btn.filled { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok-text); }
   .slot-btn.bad-slot { background: var(--bad-soft); border-color: var(--bad-border); color: var(--bad-text); }
   .slot-idx { font-size: 11px; font-weight: 800; color: var(--muted); }
-  .slot-val { font-size: 20px; font-weight: 900; }
+  .slot-val { font-size: 19px; font-weight: 900; }
 
   /* 3. OYUN */
   .flag-stage {
-    background: linear-gradient(135deg, rgba(139,92,246,.16), rgba(79,70,229,.12));
-    border: 1px solid rgba(167,139,250,.38); border-radius: 15px; padding: 16px; text-align: center; margin-bottom: 12px;
+    background: var(--card-2); border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px; text-align: center; margin-bottom: 12px;
   }
-  .flag-img { width: 215px; height: 143px; object-fit: cover; border-radius: 12px; border: 1px solid var(--line-strong); box-shadow: 0 10px 24px rgba(0,0,0,.4); display: inline-block; }
+  .flag-img { width: 210px; height: 140px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line-strong); display: inline-block; }
   .options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .opt-btn {
-    border: 1px solid var(--line-strong); background: var(--card-soft); border-radius: 12px;
+    border: 1px solid var(--line-strong); background: var(--card-2); border-radius: 10px;
     padding: 12px 14px; text-align: left; font-weight: 700; font-size: 13.5px;
-    cursor: pointer; transition: all .12s ease; color: var(--text);
+    cursor: pointer; color: var(--text);
   }
-  .opt-btn:hover:not(:disabled) { border-color: #c084fc; background: rgba(139,92,246,.16); }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
   .opt-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
   .opt-btn.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad-text); }
 
   /* 4. OYUN */
   .odd-board-wrap {
     width: 100%; display: flex; justify-content: center; align-items: center;
-    background: linear-gradient(135deg, rgba(217,70,239,.12), rgba(139,92,246,.1));
-    border: 1px solid rgba(232,121,249,.35); border-radius: 15px; padding: 10px;
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px;
   }
-  .odd-grid { display: grid; width: min(100%, 450px); aspect-ratio: 1 / 1; gap: 2px; }
+  .odd-grid { display: grid; width: min(100%, 440px); aspect-ratio: 1 / 1; gap: 2px; }
   .odd-cell {
     border: 1px solid var(--line-strong); background: var(--card); color: var(--text);
     border-radius: 4px; font-weight: 800; cursor: pointer;
     display: grid; place-items: center; padding: 0; min-width: 0; min-height: 0;
     overflow: hidden; line-height: 1; user-select: none;
   }
-  .odd-cell:hover:not(:disabled) { border-color: #e879f9; background: rgba(217,70,239,.16); }
+  .odd-cell:hover:not(:disabled) { border-color: var(--lime); }
   .odd-cell.found-ok { background: var(--ok) !important; color: #fff !important; border-color: var(--ok) !important; }
   .odd-cell.found-bad { background: var(--bad) !important; color: #fff !important; border-color: var(--bad) !important; }
 
-  .feedback { margin-top: 10px; padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; display: none; }
+  .feedback { margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; display: none; }
   .feedback.show { display: block; }
   .feedback.ok { background: var(--ok-soft); color: var(--ok-text); border: 1px solid var(--ok-border); }
   .feedback.bad { background: var(--bad-soft); color: var(--bad-text); border: 1px solid var(--bad-border); }
-  .feedback.info { background: var(--accent-soft); color: #e9d5ff; border: 1px solid var(--accent-border); }
-  [data-theme="light"] .feedback.info { color: #5b21b6; }
+  .feedback.info { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
 
   .ranking { display: flex; flex-direction: column; gap: 7px; }
   .rank-row {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 9px 11px; border-radius: 12px; border: 1px solid var(--line); background: var(--card-soft); font-size: 13px;
+    padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--card-2); font-size: 13px;
   }
   .rank-row.me { background: var(--accent-soft); border-color: var(--accent-border); }
   .rank-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
   .pos {
-    width: 24px; height: 24px; border-radius: 8px; background: var(--line-strong);
-    display: grid; place-items: center; font-weight: 900; font-size: 11.5px; flex-shrink: 0;
+    width: 24px; height: 24px; border-radius: 7px; background: var(--card-soft); border: 1px solid var(--line-strong);
+    display: grid; place-items: center; font-weight: 800; font-size: 11.5px; flex-shrink: 0;
   }
-  .rank-row:nth-child(1) .pos { background: linear-gradient(135deg, #f3e8ff, #a855f7); color: #1e0b36; }
-  .rank-row:nth-child(2) .pos { background: linear-gradient(135deg, #e0e7ff, #6366f1); color: #111827; }
-  .rank-row:nth-child(3) .pos { background: linear-gradient(135deg, #fae8ff, #d946ef); color: #2e0736; }
   .r-name { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .r-sub { font-size: 11px; color: var(--muted); }
-  .r-score { font-weight: 900; font-size: 14px; color: #c084fc; flex-shrink: 0; }
-  [data-theme="light"] .r-score { color: #6d28d9; }
+  .r-score { font-weight: 900; font-size: 14px; color: var(--lime); flex-shrink: 0; }
 
   .pill {
-    display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px;
-    border-radius: 999px; font-size: 11px; font-weight: 800; background: var(--card-soft); color: var(--text);
-    border: 1px solid var(--line-strong);
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px;
+    border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--card-2); color: var(--muted);
+    border: 1px solid var(--line);
   }
   .pill.live { background: var(--ok-soft); color: var(--ok-text); border-color: var(--ok-border); }
   .pill.warn { background: var(--warn-soft); color: var(--warn); }
   .pill.bad { background: var(--bad-soft); color: var(--bad-text); border-color: var(--bad-border); }
 
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(6, 4, 18, .78); backdrop-filter: blur(5px);
+    position: fixed; inset: 0; background: rgba(2, 6, 23, .75); backdrop-filter: blur(4px);
     display: none; align-items: center; justify-content: center; padding: 12px; z-index: 50;
   }
   .modal-backdrop.open { display: flex; }
   .modal {
     width: 100%; max-width: 740px; max-height: 86vh; overflow: auto;
     background: var(--card); color: var(--text); border: 1px solid var(--line-strong);
-    border-radius: 18px; padding: 18px; box-shadow: 0 24px 60px rgba(0,0,0,.6);
+    border-radius: 16px; padding: 18px; box-shadow: 0 24px 60px rgba(0,0,0,.55);
   }
   .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
   .room-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
   .room-item {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-    padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card-soft);
+    padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card-2);
   }
   .ban-banner {
     background: var(--bad-soft); border: 1px solid var(--bad-border); color: var(--bad-text);
-    border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: 12.5px; font-weight: 700;
+    border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; font-size: 12.5px; font-weight: 700;
   }
   .divider { height: 1px; background: var(--line); margin: 12px 0; }
   .row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
@@ -501,7 +446,7 @@
       </div>
       <div class="row">
         <span id="roomPlayersLive" class="muted"></span>
-        <button id="roomNextBtn" class="btn btn-grad sm hidden">Sonraki Tur</button>
+        <button id="roomNextBtn" class="btn lime sm hidden">Sonraki Tur</button>
         <button id="leaveRoomBtn" class="btn danger sm">Çık</button>
       </div>
     </div>
@@ -510,55 +455,46 @@
   <!-- ANA MENÜ -->
   <div id="homeMenuView" class="hub-layout">
     <div class="hub-cards">
-      <div class="game-hub-card card-theme-violet">
+      <div class="game-hub-card">
         <div>
-          <div class="hub-card-top">
-            <div class="row" style="gap:10px;">
-              <div class="hub-icon-box">⚖️</div>
-              <div>
-                <h3 class="hub-title">Ne Kadar Taşır?</h3>
-                <p class="hub-desc">100 eşyanın kırılma eşiğini tahmin et, orantılı plakaları yükle.</p>
-              </div>
+          <div class="hub-top">
+            <div class="hub-icon">⚖️</div>
+            <div>
+              <h3 class="hub-title">Ne Kadar Taşır?</h3>
+              <p class="hub-desc">100 eşyanın kırılma eşiğini tahmin et, plakaları yükle.</p>
             </div>
-            <span class="pill">100 Eşya</span>
           </div>
         </div>
         <div class="hub-actions">
-          <button id="hubWeightSoloBtn" class="btn btn-violet">Tek Başına Oyna</button>
+          <button id="hubWeightSoloBtn" class="btn lime">Tek Başına Oyna</button>
           <button id="hubWeightRoomBtn" class="btn soft">Oda Kur / Kodla Katıl</button>
         </div>
       </div>
 
-      <div class="game-hub-card card-theme-indigo">
+      <div class="game-hub-card">
         <div>
-          <div class="hub-card-top">
-            <div class="row" style="gap:10px;">
-              <div class="hub-icon-box">🔢</div>
-              <div>
-                <h3 class="hub-title">10 Kutu Kör Sıralama</h3>
-                <p class="hub-desc">Gelen sayıları 10 kutuya küçükten büyüğe diz.</p>
-              </div>
+          <div class="hub-top">
+            <div class="hub-icon">🔢</div>
+            <div>
+              <h3 class="hub-title">10 Kutu Kör Sıralama</h3>
+              <p class="hub-desc">Gelen sayıları 10 kutuya küçükten büyüğe diz.</p>
             </div>
-            <span class="pill">1–100</span>
           </div>
         </div>
         <div class="hub-actions">
-          <button id="hubBlind100Btn" class="btn btn-indigo">Oyuna Gir (1–100)</button>
+          <button id="hubBlind100Btn" class="btn lime">Oyuna Gir (1–100)</button>
           <button id="hubBlind50Btn" class="btn soft">1–50 Aralığıyla Oyna</button>
         </div>
       </div>
 
-      <div class="game-hub-card card-theme-plum">
+      <div class="game-hub-card">
         <div>
-          <div class="hub-card-top">
-            <div class="row" style="gap:10px;">
-              <div class="hub-icon-box">🌍</div>
-              <div>
-                <h3 class="hub-title">Bayrak Bilmece</h3>
-                <p class="hub-desc">Kolay, Orta, Zor veya Rastgele modda 10 saniyede bayrağı bil.</p>
-              </div>
+          <div class="hub-top">
+            <div class="hub-icon">🌍</div>
+            <div>
+              <h3 class="hub-title">Bayrak Bilmece</h3>
+              <p class="hub-desc">Kolay, Orta, Zor veya Rastgele modda 10 saniyede bayrağı bil.</p>
             </div>
-            <span class="pill">10 sn</span>
           </div>
         </div>
         <div class="hub-actions">
@@ -568,25 +504,22 @@
             <button class="btn sm soft hub-flag-diff" data-diff="hard">Zor</button>
             <button class="btn sm soft hub-flag-diff" data-diff="random">Rastgele</button>
           </div>
-          <button id="hubFlagSoloBtn" class="btn btn-plum">Tek Başına Oyna</button>
+          <button id="hubFlagSoloBtn" class="btn lime">Tek Başına Oyna</button>
         </div>
       </div>
 
-      <div class="game-hub-card card-theme-berry">
+      <div class="game-hub-card">
         <div>
-          <div class="hub-card-top">
-            <div class="row" style="gap:10px;">
-              <div class="hub-icon-box">🔍</div>
-              <div>
-                <h3 class="hub-title">Farklı Sayıyı Bul</h3>
-                <p class="hub-desc">4×4'ten 25×25'e kadar ters/farklı sayıyı 15 saniyede yakala.</p>
-              </div>
+          <div class="hub-top">
+            <div class="hub-icon">🔍</div>
+            <div>
+              <h3 class="hub-title">Farklı Sayıyı Bul</h3>
+              <p class="hub-desc">4×4'ten 25×25'e kadar ters/farklı sayıyı 15 saniyede yakala.</p>
             </div>
-            <span class="pill">4×4 → 25×25</span>
           </div>
         </div>
         <div class="hub-actions">
-          <button id="hubOddStartBtn" class="btn btn-berry">4×4'ten Başla</button>
+          <button id="hubOddStartBtn" class="btn lime">4×4'ten Başla</button>
         </div>
       </div>
     </div>
@@ -600,74 +533,131 @@
     </div>
   </div>
 
-  <!-- GENİŞ OYUN SAHNESİ -->
+  <!-- OYUN SAHNESİ -->
   <div id="gameStageView" class="hidden">
     <div class="card">
       <div class="card-head">
         <div class="row" style="gap:10px;">
-          <button id="backToMenuBtn" class="btn sm soft">← Ana Menü</button>
+          <button id="backToMenuBtn" class="btn sm soft">← Modlara dön</button>
           <h2 id="gameHeading" class="card-title">Ne Kadar Taşır?</h2>
         </div>
         <div class="row">
           <span id="roundPill" class="pill">Tur 1</span>
-          <span id="modeScopePill" class="pill">Canlı Tur</span>
+          <button id="openPickerFromPlayBtn" class="btn sm">Eşya Seç</button>
         </div>
       </div>
 
-      <div class="stats">
-        <div class="stat"><div class="k">Toplam Puan</div><div id="scoreVal" class="v">0</div></div>
-        <div class="stat"><div class="k">Başarı</div><div id="correctVal" class="v">0</div></div>
-        <div class="stat"><div class="k">Seri</div><div id="streakVal" class="v">0</div></div>
-        <div class="stat"><div class="k">Durum / Süre</div><div id="timerVal" class="v">-</div></div>
+      <!-- ÜSTTE NET PUAN / BAŞARI / SERİ / DURUM -->
+      <div class="top-score-bar">
+        <div class="score-box"><div class="k">Toplam Puan</div><div id="scoreVal" class="v">0</div></div>
+        <div class="score-box"><div class="k">Başarı</div><div id="correctVal" class="v">0</div></div>
+        <div class="score-box"><div class="k">Seri</div><div id="streakVal" class="v">0</div></div>
+        <div class="score-box"><div class="k">Durum / Süre</div><div id="timerVal" class="v">-</div></div>
       </div>
 
       <!-- 1. OYUN -->
       <div id="gameWeight">
-        <!-- TAHMİN ALANI ÜSTTE VE BELİRGİN; RASTGELE & KİLİTLE TUŞLARI YAKIN -->
-        <div class="guess-bar">
-          <div style="flex:1; min-width:210px;">
-            <div style="font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:#e9d5ff; font-weight:800;">Kırılma Eşiği Tahmini</div>
-            <strong id="selectedMatTitle" style="font-size:15.5px;">-</strong>
+        <!-- EŞYA SEÇME EKRANI -->
+        <div id="weightPickerView" class="picker-shell">
+          <div class="picker-top">
+            <div>
+              <h3 style="margin:0; font-size:16px; font-weight:800;">Bir eşya seç</h3>
+              <div class="muted">Adını veya kategorisini aratabilir ya da listeden seçebilirsin.</div>
+            </div>
+            <div class="picker-search-row">
+              <input id="pickerSearchInput" class="input" style="width:190px;" placeholder="Eşya ara..." />
+              <span id="pickerCountBadge" class="muted" style="font-weight:700;">100/100</span>
+            </div>
           </div>
-          <div class="row" style="gap:8px;">
-            <input id="weightGuessInput" type="number" min="1" max="10000" class="input guess-input-lg" placeholder="Kaç kg?" />
-            <div class="guess-btn-group">
-              <button id="lockGuessBtn" class="btn btn-violet">Kilitle</button>
-              <button id="randomMatBtn" class="btn soft">🎲 Rastgele Eşya</button>
+
+          <div id="pickerGrid" class="picker-grid"></div>
+
+          <div class="picker-footer">
+            <div style="font-size:13px;">
+              <span class="muted">Seçilen eşya:</span>
+              <strong id="pickerSelectedLabel">Henüz seçilmedi</strong>
+            </div>
+            <div class="row">
+              <button id="pickerRandomBtn" class="btn sm">Rastgele</button>
+              <button id="pickerStartBtn" class="btn lime sm">Bu eşyayla başla</button>
             </div>
           </div>
         </div>
 
-        <div id="categoryTabs" class="cat-tabs"></div>
-        <div id="materialGrid" class="mat-grid"></div>
-
-        <div id="dropArena" class="drop-arena">
-          <div class="row" style="justify-content:space-between; width:100%;">
-            <span id="guessStatusBadge" class="pill warn">Tahmin bekleniyor</span>
-            <span id="currentLoadBadge" class="pill">Yük: 0 kg</span>
-          </div>
-
-          <div class="rig-stage">
-            <div id="stackedPlates" class="stacked-plates"></div>
-            <div id="specimenVisual" class="specimen-visual tex-glass">
-              <svg class="crack-svg" viewBox="0 0 240 70" preserveAspectRatio="none">
-                <path d="M95,0 L108,24 L98,42 L116,70 M142,0 L132,28 L146,50 L138,70 M60,34 L108,24 M132,28 L185,20"
-                      stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round" />
-              </svg>
-              <span id="specEmoji" class="spec-emoji">🍷</span>
-              <span id="specLabel" class="spec-label">Cam şarap kadehi</span>
+        <!-- TEST SAHNESİ + YAN PANEL -->
+        <div id="weightPlayView" class="weight-play-layout hidden">
+          <div class="stage-main-card">
+            <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+              <div>
+                <h3 id="selectedMatTitle" style="margin:0; font-size:16px; font-weight:800;">-</h3>
+                <div id="selectedMatCat" class="muted">-</div>
+              </div>
+              <button id="changeMatBtn" class="btn sm">Eşya değiştir</button>
             </div>
-            <div class="pedestal-base"></div>
+
+            <div id="dropArena" class="drop-arena">
+              <div class="row" style="justify-content:space-between; width:100%;">
+                <span id="guessStatusBadge" class="pill warn">Tahmin bekleniyor</span>
+                <span id="currentLoadBadge" class="pill">Yük: 0 kg</span>
+              </div>
+
+              <div class="rig-stage">
+                <div id="stackedPlates" class="stacked-plates"></div>
+                <div id="specimenVisual" class="specimen-visual">
+                  <svg class="crack-svg" viewBox="0 0 240 70" preserveAspectRatio="none">
+                    <path d="M95,0 L108,24 L98,42 L116,70 M142,0 L132,28 L146,50 L138,70 M60,34 L108,24 M132,28 L185,20"
+                          stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round" />
+                  </svg>
+                  <span id="specEmoji" class="spec-emoji">🍷</span>
+                  <span id="specLabel" class="spec-label">Cam şarap kadehi</span>
+                </div>
+                <div class="pedestal-base"></div>
+              </div>
+
+              <div class="muted" style="font-size:12px;">Ağırlığına göre orantılı plakaları sürükle veya dokun</div>
+            </div>
+
+            <div id="plateRack" class="plate-rack"></div>
+
+            <div class="row" style="justify-content:space-between; margin-top:12px;">
+              <button id="resetWeightRoundBtn" class="btn sm">Sıfırla</button>
+              <button id="finishWeightTestBtn" class="btn ok sm" disabled>Testi Bitir &amp; Puanla</button>
+            </div>
+
+            <div id="selectedMatNote" class="muted" style="margin-top:10px; font-size:12px;"></div>
           </div>
 
-          <div class="muted" style="font-size:12px;">Ağırlığına göre orantılı plakaları sürükle veya dokun</div>
-        </div>
+          <div class="side-panel">
+            <div class="guess-side-card">
+              <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+                <strong style="font-size:13.5px;" id="sidePlayerName">Oyuncu</strong>
+                <span class="pill">Tahmin Paneli</span>
+              </div>
+              <div class="trial-summary-box">
+                <div>Bu deneme: <strong id="sideLastEarned">0 puan</strong></div>
+                <div class="muted" style="margin-top:2px;">Toplam: <span id="sideTotalSummary">0 puan • 0 deneme</span></div>
+              </div>
 
-        <div id="plateRack" class="plate-rack"></div>
+              <label for="weightGuessInput" style="font-size:13px; font-weight:700; display:block;">
+                Sence kaç kg taşır?
+              </label>
+              <input id="weightGuessInput" type="number" min="1" max="10000" class="input guess-side-input" placeholder="Örn. 145" />
+              <button id="lockGuessBtn" class="btn lime" style="width:100%;">Tahminimi kilitle</button>
 
-        <div class="row" style="justify-content:space-between; margin-top:12px;">
-          <button id="resetWeightRoundBtn" class="btn sm">Sıfırla</button>
-          <button id="finishWeightTestBtn" class="btn ok sm" disabled>Testi Bitir &amp; Puanla</button>
+              <div class="rule-hint-box">
+                <strong>Puan nasıl kazanılır?</strong>
+                Gerçek kırılma eşiğine yaklaştıkça daha fazla puan alırsın. Tam isabette ekstra bonus gelir.
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-head" style="margin-bottom:8px;">
+                <strong style="font-size:13.5px;">🏆 Bugünün En İyileri</strong>
+                <span class="pill live">CANLI</span>
+              </div>
+              <div id="sideLeaderboardList" class="ranking"></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -678,7 +668,7 @@
             <button id="blindRange50Btn" class="btn sm">1 - 50</button>
             <button id="blindRange100Btn" class="btn sm active-chip">1 - 100</button>
           </div>
-          <button id="newBlindGameBtn" class="btn btn-indigo sm">Yeni Oyun</button>
+          <button id="newBlindGameBtn" class="btn lime sm">Yeni Oyun</button>
         </div>
         <div class="blind-current-box">
           <div class="muted" style="font-weight:800; font-size:11.5px;">GELEN SAYI (KÜÇÜKTEN BÜYÜĞE DİZ • 10 KUTU)</div>
@@ -701,7 +691,7 @@
               <input id="flagAutoNextChk" type="checkbox" checked />
               <span>Oto-Geç</span>
             </label>
-            <button id="flagManualNextBtn" class="btn btn-plum sm">Sonraki</button>
+            <button id="flagManualNextBtn" class="btn lime sm">Sonraki</button>
           </div>
         </div>
         <div class="flag-stage">
@@ -718,33 +708,10 @@
             <span id="oddGridSizePill" class="pill live">4 × 4</span>
             <span id="oddPairPill" class="pill">Hedef: -</span>
           </div>
-          <button id="restartOddBtn" class="btn btn-berry sm">4×4 Başlat</button>
+          <button id="restartOddBtn" class="btn lime sm">4×4 Başlat</button>
         </div>
         <div class="odd-board-wrap">
           <div id="oddGrid" class="odd-grid"></div>
-        </div>
-      </div>
-
-      <!-- OYUN ALTI HIZLI ODA KUTUSU -->
-      <div id="inlineRoomBar" class="inline-room-box hidden">
-        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-          <strong style="font-size:13px;">🎮 Arkadaşlarınla Oda Kur veya Kodla Katıl</strong>
-          <button id="inlineOpenRoomsModalBtn" class="btn sm soft">Tüm Odaları Gör</button>
-        </div>
-        <div class="row">
-          <input id="quickRoomNameInp" class="input" style="flex:1; min-width:130px;" maxlength="24" placeholder="Oda adı" />
-          <select id="quickRoomVisSel" class="select">
-            <option value="public">Herkese Açık</option>
-            <option value="password">Şifreli Oda</option>
-            <option value="hidden">Gizli (Listede Görünmez)</option>
-          </select>
-          <input id="quickRoomPassInp" type="password" class="input" style="width:110px;" maxlength="16" placeholder="Şifre" />
-          <button id="quickCreateRoomBtn" class="btn btn-grad sm">Oda Kur</button>
-        </div>
-        <div class="row" style="margin-top:8px;">
-          <input id="quickJoinCodeInp" class="input" style="width:135px; text-transform:uppercase;" maxlength="8" placeholder="Oda Kodu" />
-          <input id="quickJoinPassInp" type="password" class="input" style="width:110px;" maxlength="16" placeholder="Oda Şifresi" />
-          <button id="quickJoinCodeBtn" class="btn ok sm">Kodla Katıl</button>
         </div>
       </div>
 
@@ -793,11 +760,11 @@
         <option value="hidden">Gizli Oda (Listede Görünmez)</option>
       </select>
       <input id="newRoomPassword" type="password" class="input" style="width:140px;" maxlength="16" placeholder="Şifre (opsiyonel)" />
-      <button id="createRoomBtn" class="btn btn-grad sm">Oda Kur</button>
+      <button id="createRoomBtn" class="btn lime sm">Oda Kur</button>
     </div>
 
     <div class="divider"></div>
-    <strong>Kod veya Davet Linki ile Katıl (Gizli &amp; Şifreli Odalar Dahil)</strong>
+    <strong>Kod veya Davet Linki ile Katıl</strong>
     <div class="row" style="margin-top:6px;">
       <input id="modalJoinCodeInput" class="input" style="width:150px; text-transform:uppercase;" maxlength="8" placeholder="6 Haneli Kod" />
       <input id="modalJoinPassInput" type="password" class="input" style="width:140px;" maxlength="16" placeholder="Şifre varsa gir" />
@@ -823,7 +790,7 @@
     <div id="adminLoginBox">
       <div class="row">
         <input id="adminPassInput" type="password" class="input" placeholder="Erişim anahtarı" />
-        <button id="adminLoginBtn" class="btn btn-grad sm">Doğrula</button>
+        <button id="adminLoginBtn" class="btn lime sm">Doğrula</button>
       </div>
       <div id="adminLoginErr" class="muted" style="color:var(--bad); margin-top:6px;"></div>
     </div>
@@ -835,11 +802,11 @@
           <button id="adminLogoutBtn" class="btn sm">Çıkış</button>
         </div>
       </div>
-      <div class="stats">
-        <div class="stat"><div class="k">Eşya</div><div id="admMatCount" class="v">0</div></div>
-        <div class="stat"><div class="k">Oda</div><div id="admRoomCount" class="v">0</div></div>
-        <div class="stat"><div class="k">Oyuncu</div><div id="admScoreCount" class="v">0</div></div>
-        <div class="stat"><div class="k">Ban</div><div id="admBanCount" class="v">0</div></div>
+      <div class="top-score-bar">
+        <div class="score-box"><div class="k">Eşya</div><div id="admMatCount" class="v">0</div></div>
+        <div class="score-box"><div class="k">Oda</div><div id="admRoomCount" class="v">0</div></div>
+        <div class="score-box"><div class="k">Oyuncu</div><div id="admScoreCount" class="v">0</div></div>
+        <div class="score-box"><div class="k">Ban</div><div id="admBanCount" class="v">0</div></div>
       </div>
       <div class="divider"></div>
       <strong>Oyuncu Banla</strong>
@@ -881,7 +848,7 @@ themeToggleBtn.addEventListener("click", () => {
   applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
 });
 
-/* ==================== 1. OYUN VERİSİ: 100 EŞYA ==================== */
+/* ==================== 100 EŞYA ==================== */
 const itemGroups = [
   `Cam şarap kadehi|Cam eşyalar|🍷|8|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 İnce belli çay bardağı|Cam eşyalar|🥛|15|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
@@ -994,27 +961,12 @@ Plastik yapboz kutusu|Oyuncaklar|🧩|35|Yaklaşık oyun eşiği; ürün ölçü
 Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.`
 ];
 
-const CATEGORY_TEXTURE = {
-  "Cam eşyalar": { cls: "tex-glass", shard: "#e9d5ff" },
-  "Seramik eşyalar": { cls: "tex-ceramic", shard: "#ede9fe" },
-  "Ambalaj ve kâğıt": { cls: "tex-paper", shard: "#d97706" },
-  "Plastik eşyalar": { cls: "tex-plastic", shard: "#c084fc" },
-  "Elektronik eşyalar": { cls: "tex-electro", shard: "#a855f7" },
-  "Ahşap eşyalar": { cls: "tex-wood", shard: "#b45309" },
-  "Yapı malzemeleri": { cls: "tex-concrete", shard: "#9ca3af" },
-  "Taş ve karo": { cls: "tex-stone", shard: "#d1d5db" },
-  "Otomotiv parçaları": { cls: "tex-auto", shard: "#c084fc" },
-  "Oyuncaklar": { cls: "tex-toy", shard: "#ec4899" }
-};
-
 const MATERIALS = itemGroups
   .join("\n").split("\n").map(l => l.trim()).filter(Boolean)
   .map((line, idx) => {
     const [name, category, icon, weightStr, note] = line.split("|");
     return { id: `mat_${idx + 1}`, name: name.trim(), category: category.trim(), icon: icon.trim(), breakWeight: Number(weightStr.trim()), note: note.trim() };
   });
-
-const CATEGORIES = ["Tümü", ...Array.from(new Set(MATERIALS.map(m => m.category)))];
 
 const WEIGHT_PLATES = [
   { kg: 1, w: 44, h: 22, font: 10 },
@@ -1029,7 +981,7 @@ const WEIGHT_PLATES = [
   { kg: 1000, w: 170, h: 44, font: 14.5 }
 ];
 
-/* ==================== 3. OYUN: BAYRAK HAVUZU ==================== */
+/* ==================== BAYRAK HAVUZU ==================== */
 const FLAGS_EASY = [
   { code: "TR", name: "Türkiye" }, { code: "DE", name: "Almanya" }, { code: "FR", name: "Fransa" },
   { code: "IT", name: "İtalya" }, { code: "ES", name: "İspanya" }, { code: "GB", name: "Birleşik Krallık" },
@@ -1135,7 +1087,6 @@ function generateJoinCode() {
   for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
   return code;
 }
-
 async function sha256Hex(str) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(str)));
   return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
@@ -1154,10 +1105,17 @@ const playerNameInput = document.getElementById("playerNameInput");
 playerNameInput.value = localStorage.getItem("atbakalim_name") || "Oyuncu";
 function getPlayerName() { return (playerNameInput.value || "").trim() || "Oyuncu"; }
 
+function syncSidePanelPlayer() {
+  const name = getPlayerName();
+  document.getElementById("sidePlayerName").textContent = name;
+  document.getElementById("sideTotalSummary").textContent = `${state.score} puan • ${state.attempts} deneme`;
+}
+
 function syncBanUIForCurrentPlayer() {
   const cur = getPlayerName(), banned = isNameBanned(cur);
   document.getElementById("bannedNameText").textContent = cur;
   document.getElementById("banNotice").classList.toggle("hidden", !banned);
+  syncSidePanelPlayer();
   if (banned && state.roomId) leaveRoom();
 }
 playerNameInput.addEventListener("change", () => {
@@ -1169,7 +1127,7 @@ playerNameInput.addEventListener("input", syncBanUIForCurrentPlayer);
 
 /* ==================== OYUN DURUMU ==================== */
 const state = {
-  view: "home", mode: "weight", score: 0, correct: 0, streak: 0, round: 1,
+  view: "home", mode: "weight", score: 0, correct: 0, attempts: 0, streak: 0, round: 1,
   timerId: null, autoNextTimer: null, timeLeft: 0,
   roomId: null, roomData: null, roomRef: null, isRoomHost: false
 };
@@ -1185,6 +1143,7 @@ function updateStatsUI(timerText = "-") {
   document.getElementById("streakVal").textContent = state.streak;
   document.getElementById("roundPill").textContent = `Tur ${state.round}`;
   document.getElementById("timerVal").textContent = timerText;
+  document.getElementById("sideTotalSummary").textContent = `${state.score} puan • ${state.attempts} deneme`;
 }
 function showFeedback(msg, type = "info") {
   const box = document.getElementById("feedbackBox");
@@ -1199,8 +1158,10 @@ function addPoints(basePts, extraBonus = 0, isSuccess = true, modeTag = state.mo
   const cappedBase = Math.max(0, Math.min(100, Math.round(basePts)));
   const cappedBonus = Math.max(0, Math.min(100, Math.round(extraBonus)));
   const total = cappedBase + cappedBonus;
+  state.attempts += 1;
   if (total > 0) state.score += total;
   if (isSuccess) { state.correct += 1; state.streak += 1; } else { state.streak = 0; }
+  document.getElementById("sideLastEarned").textContent = `${total} puan`;
   updateStatsUI(document.getElementById("timerVal").textContent);
   saveScoreToLeaderboard(modeTag);
   if (state.roomId && state.roomData) submitRoomScore(total, isSuccess);
@@ -1220,30 +1181,29 @@ function openGameMode(newMode, fromRoom = false) {
   state.view = "game"; state.mode = newMode;
   document.getElementById("homeMenuView").classList.add("hidden");
   document.getElementById("gameStageView").classList.remove("hidden");
+  document.getElementById("openPickerFromPlayBtn").classList.toggle("hidden", newMode !== "weight");
 
   const titles = {
-    weight: "1. Ne Kadar Taşır?",
-    blind:  "2. 10 Kutu Kör Sıralama",
-    flag:   "3. Bayrak Bilmece",
-    oddone: "4. Farklı Sayıyı Bul"
+    weight: "Ne Kadar Taşır?",
+    blind:  "10 Kutu Kör Sıralama",
+    flag:   "Bayrak Bilmece",
+    oddone: "Farklı Sayıyı Bul"
   };
   document.getElementById("gameHeading").textContent = titles[newMode];
   document.getElementById("gameWeight").classList.toggle("hidden", newMode !== "weight");
   document.getElementById("gameBlind").classList.toggle("hidden", newMode !== "blind");
   document.getElementById("gameFlag").classList.toggle("hidden", newMode !== "flag");
   document.getElementById("gameOddOne").classList.toggle("hidden", newMode !== "oddone");
-  document.getElementById("inlineRoomBar").classList.toggle("hidden", !(newMode === "weight" || newMode === "flag"));
 
   if (!fromRoom && state.roomId && state.roomData && state.roomData.mode !== newMode) leaveRoom();
 
-  if (newMode === "weight") initWeightGame();
+  if (newMode === "weight") initWeightGame(null, fromRoom);
   else if (newMode === "blind") startBlindGame();
   else if (newMode === "flag") nextFlagQuestion();
   else if (newMode === "oddone") startOddOneGame(true);
 }
 
 document.getElementById("backToMenuBtn").addEventListener("click", showHomeMenu);
-
 document.getElementById("brandLogoBtn").addEventListener("click", () => {
   if (state.view !== "home") showHomeMenu();
 });
@@ -1287,68 +1247,112 @@ document.getElementById("hubOddStartBtn").addEventListener("click", () => openGa
 
 /* ==================== 1. OYUN: NE KADAR TAŞIR ==================== */
 const weightState = {
-  activeCategory: "Tümü", selectedMat: MATERIALS[0],
-  guessLocked: false, guessValue: 0, currentLoad: 0, broken: false, finished: false
+  pickedInList: MATERIALS[0],
+  activeMat: MATERIALS[0],
+  guessLocked: false,
+  guessValue: 0,
+  currentLoad: 0,
+  broken: false,
+  finished: false
 };
 
-function renderCategoryTabs() {
-  const box = document.getElementById("categoryTabs"); box.innerHTML = "";
-  CATEGORIES.forEach(cat => {
-    const btn = document.createElement("button");
-    btn.className = `btn sm ${weightState.activeCategory === cat ? "active-chip" : ""}`;
-    btn.textContent = cat;
-    btn.addEventListener("click", () => { weightState.activeCategory = cat; renderCategoryTabs(); renderMaterialList(); });
-    box.appendChild(btn);
-  });
+function showWeightPicker() {
+  clearFeedback();
+  document.getElementById("weightPickerView").classList.remove("hidden");
+  document.getElementById("weightPlayView").classList.add("hidden");
+  renderPickerGrid();
 }
 
-function renderMaterialList() {
-  const grid = document.getElementById("materialGrid"); grid.innerHTML = "";
-  const list = weightState.activeCategory === "Tümü" ? MATERIALS : MATERIALS.filter(m => m.category === weightState.activeCategory);
+function showWeightPlay(matId) {
+  clearFeedback();
+  document.getElementById("weightPickerView").classList.add("hidden");
+  document.getElementById("weightPlayView").classList.remove("hidden");
+  loadSpecimenIntoStage(matId);
+}
+
+function renderPickerGrid() {
+  const q = (document.getElementById("pickerSearchInput").value || "").trim().toLocaleLowerCase("tr");
+  const list = q
+    ? MATERIALS.filter(m => m.name.toLocaleLowerCase("tr").includes(q) || m.category.toLocaleLowerCase("tr").includes(q))
+    : MATERIALS;
+
+  document.getElementById("pickerCountBadge").textContent = `${list.length}/${MATERIALS.length}`;
+  const grid = document.getElementById("pickerGrid");
+  grid.innerHTML = "";
+
   list.forEach(mat => {
     const btn = document.createElement("button");
-    btn.className = `mat-card ${weightState.selectedMat?.id === mat.id ? "selected" : ""}`;
-    btn.innerHTML = `<span class="mat-icon">${mat.icon}</span><span><span class="mat-name">${escapeHtml(mat.name)}</span><span class="mat-meta">${escapeHtml(mat.category)}</span></span>`;
+    btn.className = `pick-item-btn ${weightState.pickedInList?.id === mat.id ? "selected" : ""}`;
+    btn.innerHTML = `<span class="pick-item-icon">${mat.icon}</span><span class="pick-item-name">${escapeHtml(mat.name)}</span>`;
     btn.addEventListener("click", () => {
-      if (state.roomId && !state.isRoomHost) { showFeedback("Odada malzemeyi kurucu seçer.", "info"); return; }
-      selectMaterial(mat.id);
+      weightState.pickedInList = mat;
+      document.getElementById("pickerSelectedLabel").textContent = `${mat.name} (${mat.category})`;
+      renderPickerGrid();
     });
     grid.appendChild(btn);
   });
+
+  if (weightState.pickedInList) {
+    document.getElementById("pickerSelectedLabel").textContent = `${weightState.pickedInList.name} (${weightState.pickedInList.category})`;
+  }
 }
 
-function initWeightGame(forcedMatId = null) {
-  renderCategoryTabs(); renderMaterialList();
-  const rack = document.getElementById("plateRack"); rack.innerHTML = "";
+document.getElementById("pickerSearchInput").addEventListener("input", renderPickerGrid);
+document.getElementById("pickerRandomBtn").addEventListener("click", () => {
+  const pick = MATERIALS[Math.floor(Math.random() * MATERIALS.length)];
+  weightState.pickedInList = pick;
+  renderPickerGrid();
+  showWeightPlay(pick.id);
+});
+document.getElementById("pickerStartBtn").addEventListener("click", () => {
+  const chosen = weightState.pickedInList || MATERIALS[0];
+  showWeightPlay(chosen.id);
+});
+document.getElementById("changeMatBtn").addEventListener("click", showWeightPicker);
+document.getElementById("openPickerFromPlayBtn").addEventListener("click", showWeightPicker);
+
+function initWeightGame(forcedMatId = null, jumpDirectlyToPlay = false) {
+  const rack = document.getElementById("plateRack");
+  rack.innerHTML = "";
   WEIGHT_PLATES.forEach(pl => {
     const plate = document.createElement("div");
-    plate.className = "weight-plate"; plate.draggable = true;
-    plate.style.width = `${pl.w}px`; plate.style.height = `${pl.h}px`; plate.style.fontSize = `${pl.font}px`;
+    plate.className = "weight-plate";
+    plate.draggable = true;
+    plate.style.width = `${pl.w}px`;
+    plate.style.height = `${pl.h}px`;
+    plate.style.fontSize = `${pl.font}px`;
     plate.textContent = `+${pl.kg}kg`;
     plate.addEventListener("dragstart", e => e.dataTransfer.setData("text/plain", String(pl.kg)));
     plate.addEventListener("click", () => dropPlateOnMaterial(pl.kg));
     rack.appendChild(plate);
   });
-  selectMaterial(forcedMatId || weightState.selectedMat?.id || MATERIALS[0].id);
+
+  syncSidePanelPlayer();
+  if (forcedMatId || jumpDirectlyToPlay) {
+    showWeightPlay(forcedMatId || weightState.activeMat.id);
+  } else {
+    showWeightPicker();
+  }
 }
 
-document.getElementById("randomMatBtn").addEventListener("click", () => {
-  if (state.roomId && !state.isRoomHost) return;
-  const pool = MATERIALS.filter(m => m.id !== weightState.selectedMat?.id);
-  const pick = pool[Math.floor(Math.random() * pool.length)];
-  weightState.activeCategory = "Tümü"; renderCategoryTabs(); selectMaterial(pick.id);
-});
-
-function selectMaterial(matId) {
+function loadSpecimenIntoStage(matId) {
   const found = MATERIALS.find(m => m.id === matId) || MATERIALS[0];
-  weightState.selectedMat = found;
-  weightState.guessLocked = false; weightState.guessValue = 0;
-  weightState.currentLoad = 0; weightState.broken = false; weightState.finished = false;
-  renderMaterialList();
+  weightState.activeMat = found;
+  weightState.pickedInList = found;
+  weightState.guessLocked = false;
+  weightState.guessValue = 0;
+  weightState.currentLoad = 0;
+  weightState.broken = false;
+  weightState.finished = false;
 
-  document.getElementById("selectedMatTitle").textContent = `${found.icon} ${found.name} (${found.category})`;
+  document.getElementById("selectedMatTitle").textContent = found.name;
+  document.getElementById("selectedMatCat").textContent = found.category;
+  document.getElementById("selectedMatNote").textContent = `Mekanik notu: ${found.note}`;
+
   const guessInp = document.getElementById("weightGuessInput");
-  guessInp.value = ""; guessInp.disabled = false; guessInp.focus();
+  guessInp.value = "";
+  guessInp.disabled = false;
+  guessInp.focus();
   document.getElementById("lockGuessBtn").disabled = false;
 
   document.getElementById("guessStatusBadge").textContent = "Tahmin bekleniyor";
@@ -1357,26 +1361,29 @@ function selectMaterial(matId) {
   document.getElementById("stackedPlates").innerHTML = "";
 
   const vis = document.getElementById("specimenVisual");
-  const tex = CATEGORY_TEXTURE[found.category] || { cls: "tex-concrete", shard: "#cbd5e1" };
-  vis.className = `specimen-visual ${tex.cls}`; vis.style.transform = "";
+  vis.className = "specimen-visual";
+  vis.style.transform = "";
   document.getElementById("specEmoji").textContent = found.icon;
   document.getElementById("specLabel").textContent = found.name;
 
   document.getElementById("dropArena").classList.remove("broken", "drag-over");
   document.getElementById("finishWeightTestBtn").disabled = true;
-  clearFeedback(); updateStatsUI("Tahmin");
+  clearFeedback();
+  updateStatsUI("Tahmin");
 }
 
 function lockGuessValue() {
   const val = Number(document.getElementById("weightGuessInput").value);
   if (!val || val < 1) { showFeedback("1 kg veya üzeri geçerli bir tahmin gir.", "bad"); return; }
-  weightState.guessLocked = true; weightState.guessValue = Math.round(val);
+  weightState.guessLocked = true;
+  weightState.guessValue = Math.round(val);
   document.getElementById("weightGuessInput").disabled = true;
   document.getElementById("lockGuessBtn").disabled = true;
   document.getElementById("guessStatusBadge").textContent = `Tahmin: ${weightState.guessValue} kg`;
   document.getElementById("guessStatusBadge").className = "pill live";
   document.getElementById("finishWeightTestBtn").disabled = false;
-  clearFeedback(); updateStatsUI("Yükle");
+  clearFeedback();
+  updateStatsUI("Yükle");
 }
 
 document.getElementById("lockGuessBtn").addEventListener("click", lockGuessValue);
@@ -1393,23 +1400,26 @@ dropArena.addEventListener("drop", e => {
   if (kg > 0) dropPlateOnMaterial(kg);
 });
 
-function spawnShatterEffect(color) {
+function spawnShatterEffect() {
   const arena = document.getElementById("dropArena");
-  for (let i = 0; i < 18; i++) {
+  for (let i = 0; i < 16; i++) {
     const p = document.createElement("span");
-    p.className = "shatter-particle"; p.style.background = color;
-    p.style.left = "50%"; p.style.bottom = "54px";
-    const angle = (Math.PI * 2 * i) / 18;
-    const dist = 50 + Math.random() * 80;
+    p.className = "shatter-particle";
+    p.style.background = "#94a3b8";
+    p.style.left = "50%";
+    p.style.bottom = "54px";
+    const angle = (Math.PI * 2 * i) / 16;
+    const dist = 45 + Math.random() * 75;
     p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
-    p.style.setProperty("--dy", `${Math.sin(angle) * dist - 22}px`);
-    arena.appendChild(p); setTimeout(() => p.remove(), 620);
+    p.style.setProperty("--dy", `${Math.sin(angle) * dist - 20}px`);
+    arena.appendChild(p);
+    setTimeout(() => p.remove(), 600);
   }
 }
 
 function dropPlateOnMaterial(kg) {
   if (weightState.finished || weightState.broken) return;
-  if (!weightState.guessLocked) { showFeedback("Önce tahminini yazıp Kilitle butonuna bas.", "bad"); return; }
+  if (!weightState.guessLocked) { showFeedback("Önce tahminini yazıp 'Tahminimi kilitle' butonuna bas.", "bad"); return; }
 
   weightState.currentLoad += kg;
   document.getElementById("currentLoadBadge").textContent = `Yük: ${weightState.currentLoad} kg`;
@@ -1418,24 +1428,25 @@ function dropPlateOnMaterial(kg) {
   const stack = document.getElementById("stackedPlates");
   const p = document.createElement("div");
   p.className = "placed-plate";
-  p.style.width = `${Math.round(plSpec.w * 1.15)}px`;
-  p.style.height = `${Math.max(16, Math.round(plSpec.h * 0.72))}px`;
+  p.style.width = `${Math.round(plSpec.w * 1.1)}px`;
+  p.style.height = `${Math.max(16, Math.round(plSpec.h * 0.7))}px`;
   p.style.fontSize = `${plSpec.font}px`;
   p.textContent = `${kg} kg`;
   stack.appendChild(p);
   if (stack.children.length > 6) stack.removeChild(stack.firstChild);
 
-  const limit = weightState.selectedMat.breakWeight;
+  const limit = weightState.activeMat.breakWeight;
   const ratio = weightState.currentLoad / limit;
   const vis = document.getElementById("specimenVisual");
 
-  if (ratio >= 0.7 && ratio < 1) { vis.classList.add("stressed"); vis.style.transform = "scaleY(0.94)"; }
+  if (ratio >= 0.7 && ratio < 1) { vis.classList.add("stressed"); vis.style.transform = "scaleY(0.95)"; }
   if (weightState.currentLoad >= limit) {
-    weightState.broken = true; vis.classList.remove("stressed"); vis.classList.add("cracked");
+    weightState.broken = true;
+    vis.classList.remove("stressed");
+    vis.classList.add("cracked");
     document.getElementById("specLabel").textContent = `KIRILDI! (${limit} kg)`;
     dropArena.classList.add("broken");
-    const tex = CATEGORY_TEXTURE[weightState.selectedMat.category] || { shard: "#cbd5e1" };
-    spawnShatterEffect(tex.shard);
+    spawnShatterEffect();
     finalizeWeightScore();
   }
 }
@@ -1443,14 +1454,14 @@ function dropPlateOnMaterial(kg) {
 document.getElementById("finishWeightTestBtn").addEventListener("click", () => {
   if (weightState.guessLocked && !weightState.finished) finalizeWeightScore();
 });
-document.getElementById("resetWeightRoundBtn").addEventListener("click", () => selectMaterial(weightState.selectedMat.id));
+document.getElementById("resetWeightRoundBtn").addEventListener("click", () => loadSpecimenIntoStage(weightState.activeMat.id));
 
 function finalizeWeightScore() {
   if (weightState.finished) return;
   weightState.finished = true;
   document.getElementById("finishWeightTestBtn").disabled = true;
 
-  const limit = weightState.selectedMat.breakWeight;
+  const limit = weightState.activeMat.breakWeight;
   const guess = weightState.guessValue;
   const diff = Math.abs(limit - guess);
   const accuracy = Math.max(0, 1 - diff / limit);
@@ -1459,11 +1470,12 @@ function finalizeWeightScore() {
   const isExact = diff === 0;
   const extraBonus = isExact ? 100 : (state.streak >= 2 && accuracy >= 0.8 ? 25 : 0);
 
-  state.round += 1; updateStatsUI("Bitti");
+  state.round += 1;
+  updateStatsUI("Bitti");
 
   if (isExact) {
-    showFeedback(`TAM İSABET! Eşik ${limit} kg -> +200 puan!`, "ok");
-    addPoints(100, 100, true, "weight");
+    showFeedback(`TAM İSABET! Eşik ${limit} kg -> +${100 + extraBonus} puan!`, "ok");
+    addPoints(100, extraBonus, true, "weight");
   } else if (basePts > 0) {
     const noteBonus = extraBonus > 0 ? ` + ${extraBonus} ekstra bonus` : "";
     showFeedback(`Eşik: ${limit} kg • Tahminin: ${guess} kg (%${Math.round(accuracy * 100)} yaklaşma) -> +${basePts} puan${noteBonus}!`, "ok");
@@ -1733,7 +1745,11 @@ async function saveScoreToLeaderboard(lastModeTag = state.mode) {
 
 function renderLeaderboard(list) {
   latestLeaderboardList = Array.isArray(list) ? list : [];
-  const targets = [document.getElementById("leaderboardList"), document.getElementById("mobileLeaderboardList")];
+  const targets = [
+    document.getElementById("leaderboardList"),
+    document.getElementById("mobileLeaderboardList"),
+    document.getElementById("sideLeaderboardList")
+  ];
   const me = normalizeName(getPlayerName());
   const filtered = latestLeaderboardList.filter(item => item && !isNameBanned(item.name));
   const modeLabels = { weight: "Ne Kadar Taşır", blind: "Kör Sıralama", flag: "Bayrak", oddone: "Farklı Sayı" };
@@ -1742,7 +1758,7 @@ function renderLeaderboard(list) {
     if (!container) return;
     if (filtered.length === 0) { container.innerHTML = `<div class="muted">Bugün henüz skor yok.</div>`; return; }
     container.innerHTML = "";
-    filtered.slice(0, 15).forEach((item, idx) => {
+    filtered.slice(0, 12).forEach((item, idx) => {
       const row = document.createElement("div");
       row.className = `rank-row ${normalizeName(item.name) === me ? "me" : ""}`;
       row.innerHTML = `<div class="rank-left"><div class="pos">${idx + 1}</div><div><div class="r-name">${escapeHtml(item.name)}</div><div class="r-sub">${item.correct || 0} başarı • ${escapeHtml(modeLabels[item.lastMode] || "Genel")}</div></div></div><div class="r-score">${item.score || 0} p</div>`;
@@ -1774,7 +1790,6 @@ document.getElementById("closeMobileBoardBtn").addEventListener("click", () => m
 
 const roomsModal = document.getElementById("roomsModal");
 document.getElementById("openRoomsBtn").addEventListener("click", () => { roomsModal.classList.add("open"); loadRoomsList(); });
-document.getElementById("inlineOpenRoomsModalBtn").addEventListener("click", () => { roomsModal.classList.add("open"); loadRoomsList(); });
 document.getElementById("closeRoomsBtn").addEventListener("click", () => roomsModal.classList.remove("open"));
 document.getElementById("refreshRoomsBtn").addEventListener("click", loadRoomsList);
 
@@ -1803,7 +1818,7 @@ function renderRoomsList(roomsObj) {
     const lockTag = room.password ? "🔒 Şifreli" : "🌐 Açık";
     const mText = room.mode === "flag" ? "Bayrak" : "Ne Kadar Taşır?";
     const div = document.createElement("div"); div.className = "room-item";
-    div.innerHTML = `<div><strong>${escapeHtml(room.name || id)}</strong> <span class="pill">${lockTag}</span> <span class="pill">Kod: ${escapeHtml(room.joinCode || id)}</span><div class="muted">${mText} • Tur ${room.round || 1}/${room.maxRounds || 5}</div></div><button class="btn btn-grad sm join-room-id-btn" data-room-id="${escapeHtml(id)}">Katıl</button>`;
+    div.innerHTML = `<div><strong>${escapeHtml(room.name || id)}</strong> <span class="pill">${lockTag}</span> <span class="pill">Kod: ${escapeHtml(room.joinCode || id)}</span><div class="muted">${mText} • Tur ${room.round || 1}/${room.maxRounds || 5}</div></div><button class="btn lime sm join-room-id-btn" data-room-id="${escapeHtml(id)}">Katıl</button>`;
     listEl.appendChild(div);
   });
   listEl.querySelectorAll(".join-room-id-btn").forEach(b => b.addEventListener("click", () => attemptJoinRoom(b.dataset.roomId)));
@@ -1839,11 +1854,6 @@ document.getElementById("createRoomBtn").addEventListener("click", () => createR
   flagDiff: document.getElementById("newRoomFlagDiff").value, visibility: document.getElementById("newRoomVisibility").value,
   password: document.getElementById("newRoomPassword").value
 }));
-document.getElementById("quickCreateRoomBtn").addEventListener("click", () => createRoomWithOptions({
-  name: document.getElementById("quickRoomNameInp").value, mode: state.mode === "flag" ? "flag" : "weight",
-  flagDiff: flagState.difficulty, visibility: document.getElementById("quickRoomVisSel").value,
-  password: document.getElementById("quickRoomPassInp").value
-}));
 
 async function attemptJoinRoom(roomIdOrCode, suppliedPass = "") {
   const me = getPlayerName(); if (isNameBanned(me)) { syncBanUIForCurrentPlayer(); return; }
@@ -1865,7 +1875,6 @@ async function attemptJoinRoom(roomIdOrCode, suppliedPass = "") {
 }
 
 document.getElementById("modalJoinCodeBtn").addEventListener("click", () => attemptJoinRoom(document.getElementById("modalJoinCodeInput").value, document.getElementById("modalJoinPassInput").value));
-document.getElementById("quickJoinCodeBtn").addEventListener("click", () => attemptJoinRoom(document.getElementById("quickJoinCodeInp").value, document.getElementById("quickJoinPassInp").value));
 
 document.getElementById("copyRoomInviteBtn").addEventListener("click", async () => {
   if (!state.roomData) return;
@@ -1909,7 +1918,7 @@ function syncRoomState(data) {
   if (!prevRound || data.round !== prevRound) {
     state.round = data.round || 1;
     if (data.mode === "flag") { flagState.difficulty = data.flagDiff || "random"; nextFlagQuestion(data.flagCode); }
-    else initWeightGame(data.matId);
+    else initWeightGame(data.matId, true);
   }
 }
 
@@ -2032,7 +2041,7 @@ document.getElementById("admClearTodayBtn").addEventListener("click", () => {
   if (firebaseReady && db) db.ref(`dailyLeaderboard/${todayKey()}`).remove().then(refreshAdminStats);
 });
 document.getElementById("admResetLocalBtn").addEventListener("click", () => {
-  state.score = 0; state.correct = 0; state.streak = 0; state.round = 1;
+  state.score = 0; state.correct = 0; state.attempts = 0; state.streak = 0; state.round = 1;
   updateStatsUI("-"); saveLocalLeaderboard([]); renderLeaderboard([]);
 });
 
