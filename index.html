@@ -1339,7 +1339,7 @@
       text-align: center;
     }
 
-    /* OYUN 4: FARKLI SAYIYI BUL (4x4 -> 20x20, 15 SN SÜRE) */
+    /* OYUN 4: FARKLI SAYIYI BUL (4x4 -> 20x20, 15 SN) */
     .odd-board {
       margin-top: 14px;
       padding: 20px;
@@ -2139,7 +2139,7 @@
 
             <div class="game-bottom">
               <div><span class="load-value" id="geoScoreValue">0</span><span class="load-label">tur puanı</span></div>
-              <div class="round-message" id="geoBottomMessage">Kolay: bilinen ülkeler · Orta: dünya geneli · Zor: zorlu ülkeler · Rastgele: karma.</div>
+              <div class="round-message" id="geoBottomMessage">Kolay: bilinen ülkeler · Orta: orta seviye ülkeler · Zor: zor ülkeler ve zor şıklar · Rastgele: karma.</div>
             </div>
           </div>
 
@@ -2339,6 +2339,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
 
     // [Ad, Kod, Enlem, Boylam, Zorluk: "easy" | "medium" | "hard"]
     const countries = [
+      // Kolay (bilinen ülkeler)
       ["Türkiye", "tr", 39.9, 32.8, "easy"],
       ["Almanya", "de", 52.5, 13.4, "easy"],
       ["Fransa", "fr", 48.8, 2.3, "easy"],
@@ -2355,6 +2356,8 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       ["Hindistan", "in", 28.6, 77.2, "easy"],
       ["Avustralya", "au", -35.3, 149.1, "easy"],
       ["Rusya", "ru", 55.7, 37.6, "easy"],
+
+      // Orta
       ["Mısır", "eg", 30.0, 31.2, "medium"],
       ["Yunanistan", "gr", 37.9, 23.7, "medium"],
       ["Hollanda", "nl", 52.3, 4.9, "medium"],
@@ -2369,24 +2372,34 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       ["Tayland", "th", 13.7, 100.5, "medium"],
       ["Vietnam", "vn", 21.0, 105.8, "medium"],
       ["Endonezya", "id", -6.2, 106.8, "medium"],
-      ["İzlanda", "is", 64.1, -21.9, "hard"],
-      ["İrlanda", "ie", 53.3, -6.2, "hard"],
-      ["Polonya", "pl", 52.2, 21.0, "hard"],
-      ["Ukrayna", "ua", 50.4, 30.5, "hard"],
-      ["Romanya", "ro", 44.4, 26.1, "hard"],
-      ["Bulgaristan", "bg", 42.7, 23.3, "hard"],
-      ["Hırvatistan", "hr", 45.8, 15.9, "hard"],
-      ["Kazakistan", "kz", 51.1, 71.4, "hard"],
-      ["Azerbaycan", "az", 40.4, 49.8, "hard"],
-      ["Gürcistan", "ge", 41.7, 44.8, "hard"],
-      ["Şili", "cl", -33.4, -70.6, "hard"],
-      ["Kolombiya", "co", 4.7, -74.0, "hard"],
-      ["Nijerya", "ng", 9.0, 7.5, "hard"],
-      ["Kenya", "ke", -1.3, 36.8, "hard"],
-      ["Güney Afrika", "za", -25.7, 28.2, "hard"],
-      ["Yeni Zelanda", "nz", -41.3, 174.7, "hard"],
-      ["Filipinler", "ph", 14.6, 121.0, "hard"],
-      ["Malezya", "my", 3.1, 101.7, "hard"]
+      ["Ukrayna", "ua", 50.4, 30.5, "medium"],
+      ["Polonya", "pl", 52.2, 21.0, "medium"],
+
+      // Zor (gerçekten bilmesi zor ülkeler ve ada/küçük devletler)
+      ["Brunei", "bn", 4.9, 114.9, "hard"],
+      ["Vanuatu", "vu", -17.7, 168.3, "hard"],
+      ["Kiribati", "ki", 1.3, 173.0, "hard"],
+      ["Tuvalu", "tv", -8.5, 179.2, "hard"],
+      ["Nauru", "nr", -0.5, 166.9, "hard"],
+      ["Palau", "pw", 7.5, 134.5, "hard"],
+      ["Komorlar", "km", -11.7, 43.3, "hard"],
+      ["São Tomé ve Príncipe", "st", 0.3, 6.7, "hard"],
+      ["Esvatini", "sz", -26.3, 31.1, "hard"],
+      ["Lesotho", "ls", -29.3, 27.5, "hard"],
+      ["Belize", "bz", 17.2, -88.8, "hard"],
+      ["Surinam", "sr", 5.8, -55.2, "hard"],
+      ["Guyana", "gy", 6.8, -58.2, "hard"],
+      ["Eritre", "er", 15.3, 38.9, "hard"],
+      ["Cibuti", "dj", 11.6, 43.1, "hard"],
+      ["Seyşeller", "sc", -4.6, 55.5, "hard"],
+      ["Maldivler", "mv", 4.2, 73.5, "hard"],
+      ["Bhutan", "bt", 27.5, 89.6, "hard"],
+      ["Timor-Leste", "tl", -8.6, 125.6, "hard"],
+      ["Solomon Adaları", "sb", -9.4, 160.0, "hard"],
+      ["Samoa", "ws", -13.8, -171.8, "hard"],
+      ["Tonga", "to", -21.2, -175.2, "hard"],
+      ["Burkina Faso", "bf", 12.4, -1.5, "hard"],
+      ["Benin", "bj", 6.5, 2.6, "hard"]
     ].map(([name, code, lat, lon, diff]) => ({
       name,
       code,
@@ -3191,7 +3204,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         return p.length >= 4 ? p : countries;
       }
       if (diff === "medium") {
-        const p = countries.filter(c => c.diff === "medium" || c.diff === "easy");
+        const p = countries.filter(c => c.diff === "medium");
         return p.length >= 4 ? p : countries;
       }
       if (diff === "hard") {
@@ -3201,48 +3214,54 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       return [...countries];
     }
 
-    function buildSingleGeoQuestion(diff) {
-      const effectiveDiff = diff === "random"
-        ? ["easy", "medium", "hard"][Math.floor(Math.random() * 3)]
-        : diff;
+    function buildQuestionForTarget(target, diff) {
+      let distractorPool;
+      if (diff === "hard") {
+        // Zor modda şıklar da yalnızca zor ülkelerden seçilir (Almanya/İtalya/Fransa gibi kolay şıklar çıkmaz)
+        distractorPool = countries.filter(c => c.diff === "hard" && c.code !== target.code);
+      } else if (diff === "easy") {
+        distractorPool = countries.filter(c => c.diff === "easy" && c.code !== target.code);
+      } else if (diff === "medium") {
+        distractorPool = countries.filter(c => c.diff === "medium" && c.code !== target.code);
+      } else {
+        distractorPool = countries.filter(c => c.code !== target.code);
+      }
 
-      const pool = getPoolForDifficulty(effectiveDiff);
-      const target = pool[Math.floor(Math.random() * pool.length)];
-      const distractors = countries
-        .filter(c => c.code !== target.code)
+      const distractors = distractorPool
         .sort(() => Math.random() - 0.5)
         .slice(0, 3);
       const options = [target, ...distractors].sort(() => Math.random() - 0.5);
 
       return {
         difficulty: diff,
-        effectiveDiff,
         target,
         options
       };
     }
 
     function buildGeoQuestions(count = GEO_TOTAL_QUESTIONS, diff = "easy") {
-      const pool = getPoolForDifficulty(diff === "random" ? "medium" : diff);
-      const shuffledPool = [...pool].sort(() => Math.random() - 0.5);
-      const selected = [];
-
-      for (let i = 0; i < count; i++) {
-        selected.push(shuffledPool[i % shuffledPool.length]);
+      if (diff === "random") {
+        const modes = ["easy", "medium", "hard"];
+        const selected = [];
+        for (let i = 0; i < count; i++) {
+          const qDiff = modes[i % modes.length];
+          const pool = getPoolForDifficulty(qDiff);
+          const target = pool[Math.floor(Math.random() * pool.length)];
+          selected.push(buildQuestionForTarget(target, qDiff));
+        }
+        return selected.sort(() => Math.random() - 0.5);
       }
 
-      return selected.map(target => {
-        const distractors = countries
-          .filter(c => c.code !== target.code)
-          .sort(() => Math.random() - 0.5)
-          .slice(0, 3);
-        const options = [target, ...distractors].sort(() => Math.random() - 0.5);
-        return {
-          difficulty: diff,
-          target,
-          options
-        };
-      });
+      const pool = getPoolForDifficulty(diff);
+      const shuffledPool = [...pool].sort(() => Math.random() - 0.5);
+      const result = [];
+
+      for (let i = 0; i < count; i++) {
+        const target = shuffledPool[i % shuffledPool.length];
+        result.push(buildQuestionForTarget(target, diff));
+      }
+
+      return result;
     }
 
     function latLonToVector3(lat, lon, radius) {
@@ -3933,7 +3952,6 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
     async function revealGeoRoomQuestion() {
       if (!roomIsHost() || !roomData?.geoGame || roomData.geoGame.revealed) return;
       const g = roomData.geoGame;
-      const answers = g.answers || {};
 
       await roomRef.transaction(room => {
         if (!room?.geoGame || room.geoGame.revealed) return;
