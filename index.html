@@ -524,50 +524,63 @@ function reportDbError(context, err) {
   }
 }
 
+let authenticatedUser = null;
+let databaseConnected = false;
+
+function refreshFirebaseStatus() {
+  firebaseReady = Boolean(db && authenticatedUser && databaseConnected);
+
+  if (!db) {
+    setDbStatus("Firebase ayarı eksik", "warn");
+  } else if (!databaseConnected) {
+    setDbStatus("Firebase bağlantısı bekleniyor", "warn");
+  } else if (!authenticatedUser) {
+    setDbStatus("Firebase giriş hatası", "bad");
+  } else {
+    setDbStatus("Firebase Bağlı", "live");
+  }
+}
+
 const authPromise = (async function initFirebaseAndAuth() {
   if (typeof firebase === "undefined" || !firebaseConfig.apiKey) {
-    setDbStatus("Yerel Mod", "warn");
+    setDbStatus("Firebase ayarı bulunamadı", "warn");
     return null;
   }
 
   try {
-    const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+    const app = firebase.apps.length
+      ? firebase.app()
+      : firebase.initializeApp(firebaseConfig);
+
     db = app.database();
 
-    db.ref(".info/connected").on("value", (snap) => {
-      if (snap.val() === true) {
-        firebaseReady = true;
-        lastDbErrorCode = "";
-        setDbStatus("Firebase Canlı", "live");
-      } else if (!lastDbErrorCode) {
-        setDbStatus("Bağlantı Bekleniyor", "warn");
-      }
-    }, (err) => reportDbError("info_connected", err));
+    db.ref(".info/connected").on(
+      "value",
+      snapshot => {
+        databaseConnected = snapshot.val() === true;
+        refreshFirebaseStatus();
+      },
+      error => reportDbError("info_connected", error)
+    );
 
-    if (firebase.auth) {
-      await new Promise((resolve) => {
-        const auth = app.auth();
-        const unsub = auth.onAuthStateChanged((user) => {
-          if (user) {
-            unsub();
-            resolve(user);
-          }
-        });
-        auth.signInAnonymously().catch((err) => {
-          unsub();
-          reportDbError("anon_auth", err);
-          resolve(null);
-        });
-      });
+    const auth = app.auth();
+    authenticatedUser = auth.currentUser;
+
+    if (!authenticatedUser) {
+      const credential = await auth.signInAnonymously();
+      authenticatedUser = credential.user;
     }
 
-    firebaseReady = true;
-    if (!lastDbErrorCode) {
-      setDbStatus("Firebase Bağlı", "live");
+    if (!authenticatedUser) {
+      throw new Error("Anonim kullanıcı oluşturulamadı.");
     }
-    return true;
-  } catch (err) {
-    reportDbError("init", err);
+
+    refreshFirebaseStatus();
+    return authenticatedUser;
+  } catch (error) {
+    authenticatedUser = null;
+    firebaseReady = false;
+    reportDbError("firebase_init_or_auth", error);
     return null;
   }
 })();
