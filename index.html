@@ -140,25 +140,30 @@
   }
   .input:focus, .select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
 
-  .grid-2 { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 14px; align-items: start; }
+  .grid-2 { display: grid; grid-template-columns: 1.38fr 0.92fr; gap: 14px; align-items: start; }
   @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
 
   /* 1. OYUN: NE KADAR TAŞIR */
-  .mat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .cat-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .mat-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+    gap: 8px; margin-bottom: 14px; max-height: 220px; overflow-y: auto; padding-right: 4px;
+  }
   .mat-card {
     border: 1px solid var(--line-strong); background: var(--card-soft); color: var(--text);
-    padding: 10px 12px; border-radius: 12px; cursor: pointer; text-align: left;
-    transition: all .14s ease;
+    padding: 9px 11px; border-radius: 12px; cursor: pointer; text-align: left;
+    transition: all .14s ease; display: flex; align-items: center; gap: 8px;
   }
   .mat-card:hover { border-color: var(--accent); transform: translateY(-1px); }
   .mat-card.selected { background: var(--accent-soft); border-color: var(--accent); box-shadow: 0 0 0 2px rgba(37,99,235,.16); }
-  .mat-name { font-weight: 800; font-size: 13px; display: block; }
+  .mat-icon { font-size: 20px; flex-shrink: 0; }
+  .mat-name { font-weight: 800; font-size: 12.5px; display: block; line-height: 1.25; }
   .mat-meta { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
 
   .drop-arena {
     border: 2px dashed var(--line-strong); background: var(--card-soft);
     border-radius: 16px; padding: 18px; text-align: center;
-    transition: all .18s ease; position: relative; min-height: 210px;
+    transition: all .18s ease; position: relative; min-height: 215px;
     display: flex; flex-direction: column; align-items: center; justify-content: space-between;
   }
   .drop-arena.drag-over { border-color: var(--accent); background: var(--accent-soft); transform: scale(1.01); }
@@ -175,20 +180,20 @@
   }
   @keyframes dropPop { from { transform: translateY(-14px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
   .specimen-plank {
-    width: 82%; max-width: 420px; padding: 12px 16px; border-radius: 10px;
+    width: 86%; max-width: 440px; padding: 12px 16px; border-radius: 11px;
     background: linear-gradient(90deg, #475569, #64748b, #475569); color: #fff;
-    font-weight: 800; font-size: 14px; transition: transform .18s ease;
+    font-weight: 800; font-size: 14.5px; transition: transform .18s ease;
   }
   .specimen-plank.cracked {
     background: linear-gradient(90deg, #dc2626 48%, transparent 48%, transparent 52%, #dc2626 52%);
     transform: translateY(8px) rotate(4deg);
   }
-  .plate-rack { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+  .plate-rack { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-top: 12px; }
   .weight-plate {
     user-select: none; touch-action: none; cursor: grab;
     background: linear-gradient(135deg, #1e293b, #334155); color: #f8fafc;
-    border: 1px solid #475569; border-radius: 11px; padding: 9px 13px;
-    font-weight: 800; font-size: 13px; box-shadow: 0 4px 10px rgba(15,23,42,.15);
+    border: 1px solid #475569; border-radius: 10px; padding: 8px 11px;
+    font-weight: 800; font-size: 12.5px; box-shadow: 0 4px 10px rgba(15,23,42,.15);
     transition: transform .12s ease;
   }
   .weight-plate:hover { transform: translateY(-2px); border-color: var(--accent); }
@@ -376,7 +381,7 @@
   <div class="grid-2">
     <div class="card">
       <div class="card-head">
-        <h2 id="gameHeading" class="card-title">Ne Kadar Taşır?</h2>
+        <h2 id="gameHeading" class="card-title">1. Ne Kadar Taşır?</h2>
         <div class="row">
           <span id="roundPill" class="pill">Tur 1</span>
           <span id="modeScopePill" class="pill">Tek &amp; Arkadaşlarla</span>
@@ -393,19 +398,20 @@
       <!-- 1. OYUN: NE KADAR TAŞIR -->
       <div id="gameWeight">
         <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-          <strong>1. Adım: Malzemeyi Seç</strong>
-          <span class="muted">Seçili malzemenin kaç kg taşıyacağını tahmin et, sonra plakaları üstüne sürükle.</span>
+          <strong>1. Adım: Malzemeyi Seç (100 Kayıtlı Eşya)</strong>
+          <button id="randomMatBtn" class="btn sm soft">🎲 Rastgele Malzeme</button>
         </div>
+        <div id="categoryTabs" class="cat-tabs"></div>
         <div id="materialGrid" class="mat-grid"></div>
 
         <div class="card" style="padding:14px; background:var(--card-soft); margin-bottom:12px;">
           <div class="row" style="justify-content:space-between;">
-            <div>
+            <div style="flex:1; min-width:210px;">
               <strong id="selectedMatTitle">Seçili Malzeme: -</strong>
               <div id="selectedMatDesc" class="muted">-</div>
             </div>
             <div class="row">
-              <input id="weightGuessInput" type="number" min="1" max="5000" class="input" style="width:145px;" placeholder="Tahminin (kg)" />
+              <input id="weightGuessInput" type="number" min="1" max="10000" class="input" style="width:145px;" placeholder="Tahminin (kg)" />
               <button id="lockGuessBtn" class="btn primary">Tahmini Kilitle</button>
             </div>
           </div>
@@ -422,7 +428,7 @@
             <div id="specimenPlank" class="specimen-plank">Malzeme Bekleniyor</div>
           </div>
 
-          <div class="muted" style="font-size:12px;">Aşağıdaki ağırlık plakalarını sürükleyip bu alana bırak (veya mobilde plakaya dokun)</div>
+          <div class="muted" style="font-size:12px;">Aşağıdaki plakaları sürükleyip malzemenin üstüne bırak (veya mobilde plakaya dokun)</div>
         </div>
 
         <div id="plateRack" class="plate-rack"></div>
@@ -611,20 +617,138 @@ themeToggleBtn.addEventListener("click", () => {
   applyTheme(cur === "dark" ? "light" : "dark");
 });
 
-/* ==================== 1. OYUN VERİSİ: NE KADAR TAŞIR MALZEMELERİ ==================== */
-const MATERIALS = [
-  { id: "cam_bardak", name: "İnce Cam Bardak", spec: "3 mm soda-kireç cam gövde", breakWeight: 18 },
-  { id: "karton_kutu", name: "Oluklu Karton Kutu", spec: "Çift oluklu standart koli", breakWeight: 34 },
-  { id: "yumurta_viyol", name: "30'lu Yumurta Viyolü", spec: "Karton viyol + dolu yumurtalar", breakWeight: 42 },
-  { id: "plastik_tabure", name: "Plastik Tabure", spec: "Polipropilen ev tipi tabure", breakWeight: 95 },
-  { id: "cam_raf", name: "Temperli Cam Raf", spec: "6 mm temperli vitrin camı", breakWeight: 135 },
-  { id: "cam_kereste", name: "Çam Kereste Kalas", spec: "5×10 cm kesit, 1 m açıklık", breakWeight: 260 },
-  { id: "aluminyum_profil", name: "Alüminyum Kutu Profil", spec: "40×40×2 mm 6063 alaşım", breakWeight: 440 },
-  { id: "mese_kirisi", name: "Meşe Ahşap Kiriş", spec: "8×8 cm fırınlanmış sert meşe", breakWeight: 680 },
-  { id: "beton_parke", name: "Beton Kilit Parke", spec: "8 cm kalınlık C30 beton taş", breakWeight: 1150 },
-  { id: "celik_profil", name: "Çelik IPE-100 Profil", spec: "S235JR yapı çeliği kiriş", breakWeight: 1850 }
+/* ==================== 1. OYUN VERİSİ: KULLANICININ KENDİ MALZEME LİSTESİ ==================== */
+const itemGroups = [
+  `Cam şarap kadehi|Cam eşyalar|🍷|8|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+İnce belli çay bardağı|Cam eşyalar|🥛|15|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Standart su bardağı|Cam eşyalar|🥛|22|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+İnce cam meşrubat bardağı|Cam eşyalar|🥤|18|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Cam reçel kavanozu|Cam eşyalar|🫙|60|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Cam içecek şişesi|Cam eşyalar|🍾|75|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Cam parfüm şişesi|Cam eşyalar|🧴|24|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Küçük cam vazo|Cam eşyalar|🏺|45|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Cam salata kasesi|Cam eşyalar|🥣|38|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Düz cam servis tabağı|Cam eşyalar|🍽️|28|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.`,
+
+  `Seramik kahve kupası|Seramik eşyalar|☕|30|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Porselen yemek tabağı|Seramik eşyalar|🍽️|50|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Seramik kahvaltı kasesi|Seramik eşyalar|🥣|35|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Pişmiş toprak saksı|Seramik eşyalar|🪴|55|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Porselen çay tabağı|Seramik eşyalar|🍽️|32|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Seramik demlik|Seramik eşyalar|🫖|65|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Seramik sabunluk|Seramik eşyalar|🧼|26|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Seramik biblo|Seramik eşyalar|🏺|18|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Küçük seramik yer karosu|Seramik eşyalar|◻️|120|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Kil çatı kiremidi|Seramik eşyalar|🧱|110|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.`,
+
+  `İnce kâğıt bardak|Ambalaj ve kâğıt|🥤|3|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Karton yumurta viyolü|Ambalaj ve kâğıt|🥚|7|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Tek oluklu karton koli|Ambalaj ve kâğıt|📦|40|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Çift oluklu karton koli|Ambalaj ve kâğıt|📦|90|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Karton ayakkabı kutusu|Ambalaj ve kâğıt|📦|28|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Mukavva posta kutusu|Ambalaj ve kâğıt|📦|35|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Karton makarna kutusu|Ambalaj ve kâğıt|🍝|12|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Kâğıt havlu rulosu|Ambalaj ve kâğıt|🧻|10|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Oluklu mukavva levha|Ambalaj ve kâğıt|📄|18|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Strafor ambalaj bloğu|Ambalaj ve kâğıt|⬜|20|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.`,
+
+  `Tek kullanımlık plastik bardak|Plastik eşyalar|🥤|3|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Boş PET su şişesi|Plastik eşyalar|🧴|16|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Boş süt şişesi|Plastik eşyalar|🧴|22|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Plastik saklama kabı|Plastik eşyalar|🥡|20|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Plastik oyuncak kovası|Plastik eşyalar|🪣|34|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Plastik elbise askısı|Plastik eşyalar|🪝|12|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Plastik cetvel|Plastik eşyalar|📏|9|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Plastik oyuncak araba gövdesi|Plastik eşyalar|🚗|20|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+İnce plastik saksı|Plastik eşyalar|🪴|18|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Plastik saklama kutusu|Plastik eşyalar|🗃️|55|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.`,
+
+  `Kulaklık plastik kafa bandı|Elektronik eşyalar|🎧|25|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Televizyon kumandası|Elektronik eşyalar|📺|35|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Kablosuz bilgisayar faresi|Elektronik eşyalar|🖱️|40|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Hesap makinesi|Elektronik eşyalar|🧮|45|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Oyun kontrolcüsü|Elektronik eşyalar|🎮|55|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Akıllı telefon|Elektronik eşyalar|📱|60|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Bilgisayar klavyesi|Elektronik eşyalar|⌨️|65|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Tablet|Elektronik eşyalar|📱|75|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Taşınabilir hoparlör|Elektronik eşyalar|🔊|80|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Dizüstü bilgisayar|Elektronik eşyalar|💻|90|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.`,
+
+  `Dondurma çubuğu|Ahşap eşyalar|🪵|7|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Bambu çöp şiş|Ahşap eşyalar|🥢|8|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Ahşap mandal|Ahşap eşyalar|🧷|10|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Ahşap cetvel|Ahşap eşyalar|📏|14|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Tahta kaşık|Ahşap eşyalar|🥄|20|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Ahşap dübel|Ahşap eşyalar|🪵|80|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Çam ağacı blok numunesi|Ahşap eşyalar|🪵|220|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+MDF panel numunesi|Ahşap eşyalar|🪵|260|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Kontrplak numunesi|Ahşap eşyalar|🪵|320|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Ahşap tabure|Ahşap eşyalar|🪑|280|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.`,
+
+  `Tebeşir çubuğu|Yapı malzemeleri|🖍️|3|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Alçıpan levha numunesi|Yapı malzemeleri|⬜|60|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Alçı blok|Yapı malzemeleri|⬜|180|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Gazbeton blok|Yapı malzemeleri|🧱|420|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Bims blok|Yapı malzemeleri|🧱|500|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Yatay delikli tuğla|Yapı malzemeleri|🧱|650|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Dolu kırmızı tuğla|Yapı malzemeleri|🧱|1300|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Beton briket|Yapı malzemeleri|🧱|2200|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Beton parke taşı|Yapı malzemeleri|🪨|2700|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Kaldırım bordürü|Yapı malzemeleri|🧱|4000|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.`,
+
+  `İnce arduvaz karo|Taş ve karo|◻️|300|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+İnce mermer numunesi|Taş ve karo|🪨|650|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Seramik duvar karosu|Taş ve karo|◻️|100|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Seramik yer karosu|Taş ve karo|◻️|300|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Granit karo|Taş ve karo|⬜|900|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Cam karo|Taş ve karo|🔲|90|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Beton döşeme taşı|Taş ve karo|⬜|1800|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Kireç taşı parçası|Taş ve karo|🪨|1200|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Çatı kiremidi|Taş ve karo|🧱|110|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Beton numune küpü|Taş ve karo|🧊|2500|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.`,
+
+  `Ateşleme bujisi porseleni|Otomotiv parçaları|🔩|160|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Plastik trim bağlantı klipsi|Otomotiv parçaları|📎|8|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Sigorta kutusu kapağı|Otomotiv parçaları|🔲|35|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Plastik ayna kapağı|Otomotiv parçaları|🚘|50|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Stop lambası lensi|Otomotiv parçaları|🔴|65|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Otomobil farı polikarbonat lensi|Otomotiv parçaları|💡|110|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Otomobil jant kapağı|Otomotiv parçaları|🛞|75|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Fren balatası numunesi|Otomotiv parçaları|◼️|700|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Plastik tampon numunesi|Otomotiv parçaları|🚘|130|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Yağ filtresi boş gövdesi|Otomotiv parçaları|🛢️|180|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.`,
+
+  `Plastik oyuncak araba|Oyuncaklar|🚗|18|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Oyuncak kamyon|Oyuncaklar|🚚|45|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Plastik yapı bloğu|Oyuncaklar|🧱|120|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Plastik oyuncak bebek|Oyuncaklar|🪆|25|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Oyuncak tren vagonu|Oyuncaklar|🚂|28|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Plastik oyuncak kürek|Oyuncaklar|🪏|20|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Oyuncak düdüğü|Oyuncaklar|📣|10|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Ahşap oyuncak blok|Oyuncaklar|🪵|180|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Plastik yapboz kutusu|Oyuncaklar|🧩|35|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
+Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.`
 ];
-const WEIGHT_PLATES = [1, 5, 10, 25, 50, 100, 250, 500];
+
+const MATERIALS = itemGroups
+  .join("\n")
+  .split("\n")
+  .map(line => line.trim())
+  .filter(Boolean)
+  .map((line, idx) => {
+    const [name, category, icon, weightStr, note] = line.split("|");
+    return {
+      id: `mat_${idx + 1}`,
+      name: name.trim(),
+      category: category.trim(),
+      icon: icon.trim(),
+      breakWeight: Number(weightStr.trim()),
+      note: note.trim()
+    };
+  });
+
+const CATEGORIES = ["Tümü", ...Array.from(new Set(MATERIALS.map(m => m.category)))];
+const WEIGHT_PLATES = [1, 2, 5, 10, 25, 50, 100, 250, 500, 1000];
 
 /* ==================== 3. OYUN VERİSİ: BAYRAK BİLMECE HAVUZU ==================== */
 const FLAGS_EASY = [
@@ -650,7 +774,6 @@ const FLAGS_MEDIUM = [
   { code: "VN", name: "Vietnam" }, { code: "AU", name: "Avustralya" }, { code: "NZ", name: "Yeni Zelanda" }
 ];
 
-/* Gerçekten zor ülkeler ve birbirine benzeyen/az bilinen bayraklar */
 const FLAGS_HARD = [
   { code: "NR", name: "Nauru" }, { code: "TV", name: "Tuvalu" }, { code: "KI", name: "Kiribati" },
   { code: "PW", name: "Palau" }, { code: "FM", name: "Mikronezya" }, { code: "MH", name: "Marshall Adaları" },
@@ -686,7 +809,6 @@ let db = null;
 let firebaseReady = false;
 let authenticatedUser = null;
 let databaseConnected = false;
-let lastDbErrorCode = "";
 const fbStatusEl = document.getElementById("fbStatus");
 
 function setDbStatus(text, cls = "warn") {
@@ -697,7 +819,6 @@ function setDbStatus(text, cls = "warn") {
 
 function reportDbError(context, err) {
   const code = err?.code || err?.message || "db_error";
-  lastDbErrorCode = code;
   console.error(`[DB Hatası - ${context}]:`, err);
   if (String(code).toLowerCase().includes("permission_denied")) {
     setDbStatus("DB Kural Hatası (PERMISSION_DENIED)", "bad");
@@ -900,6 +1021,7 @@ document.querySelectorAll(".mode-btn").forEach(btn => {
 
 /* ==================== 1. OYUN: NE KADAR TAŞIR (SÜRÜKLE-BIRAK PLAKA) ==================== */
 const weightState = {
+  activeCategory: "Tümü",
   selectedMat: MATERIALS[0],
   guessLocked: false,
   guessValue: 0,
@@ -908,14 +1030,40 @@ const weightState = {
   finished: false
 };
 
-function initWeightGame(forcedMatId = null) {
+function renderCategoryTabs() {
+  const tabBox = document.getElementById("categoryTabs");
+  tabBox.innerHTML = "";
+  CATEGORIES.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.className = `btn sm ${weightState.activeCategory === cat ? "active-chip" : ""}`;
+    btn.textContent = cat;
+    btn.addEventListener("click", () => {
+      weightState.activeCategory = cat;
+      renderCategoryTabs();
+      renderMaterialList();
+    });
+    tabBox.appendChild(btn);
+  });
+}
+
+function renderMaterialList() {
   const matGrid = document.getElementById("materialGrid");
   matGrid.innerHTML = "";
-  MATERIALS.forEach(mat => {
+  const filtered = weightState.activeCategory === "Tümü"
+    ? MATERIALS
+    : MATERIALS.filter(m => m.category === weightState.activeCategory);
+
+  filtered.forEach(mat => {
     const btn = document.createElement("button");
     btn.className = `mat-card ${weightState.selectedMat?.id === mat.id ? "selected" : ""}`;
     btn.dataset.id = mat.id;
-    btn.innerHTML = `<span class="mat-name">${escapeHtml(mat.name)}</span><span class="mat-meta">${escapeHtml(mat.spec)}</span>`;
+    btn.innerHTML = `
+      <span class="mat-icon">${mat.icon}</span>
+      <span>
+        <span class="mat-name">${escapeHtml(mat.name)}</span>
+        <span class="mat-meta">${escapeHtml(mat.category)}</span>
+      </span>
+    `;
     btn.addEventListener("click", () => {
       if (state.roomId && !state.isRoomHost) {
         showFeedback("Odadayken malzemeyi oda kurucusu belirler.", "info");
@@ -925,6 +1073,11 @@ function initWeightGame(forcedMatId = null) {
     });
     matGrid.appendChild(btn);
   });
+}
+
+function initWeightGame(forcedMatId = null) {
+  renderCategoryTabs();
+  renderMaterialList();
 
   const rack = document.getElementById("plateRack");
   rack.innerHTML = "";
@@ -938,13 +1091,24 @@ function initWeightGame(forcedMatId = null) {
     plate.addEventListener("dragstart", (e) => {
       e.dataTransfer.setData("text/plain", String(kg));
     });
-    // Mobil / tek tık kolaylığı:
     plate.addEventListener("click", () => dropPlateOnMaterial(kg));
     rack.appendChild(plate);
   });
 
   selectMaterial(forcedMatId || weightState.selectedMat?.id || MATERIALS[0].id);
 }
+
+document.getElementById("randomMatBtn").addEventListener("click", () => {
+  if (state.roomId && !state.isRoomHost) {
+    showFeedback("Odadayken malzemeyi oda kurucusu belirler.", "info");
+    return;
+  }
+  const pool = MATERIALS.filter(m => m.id !== weightState.selectedMat?.id);
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  weightState.activeCategory = "Tümü";
+  renderCategoryTabs();
+  selectMaterial(pick.id);
+});
 
 function selectMaterial(matId) {
   const found = MATERIALS.find(m => m.id === matId) || MATERIALS[0];
@@ -955,12 +1119,11 @@ function selectMaterial(matId) {
   weightState.broken = false;
   weightState.finished = false;
 
-  document.querySelectorAll(".mat-card").forEach(el => {
-    el.classList.toggle("selected", el.dataset.id === found.id);
-  });
+  renderMaterialList();
 
-  document.getElementById("selectedMatTitle").textContent = `Seçili Malzeme: ${found.name}`;
-  document.getElementById("selectedMatDesc").textContent = `Özellik: ${found.spec} • Kırılma sınırını tahmin et ve plakaları üstüne bırak.`;
+  document.getElementById("selectedMatTitle").textContent = `${found.icon} ${found.name} (${found.category})`;
+  document.getElementById("selectedMatDesc").textContent = found.note;
+
   const guessInp = document.getElementById("weightGuessInput");
   guessInp.value = "";
   guessInp.disabled = false;
@@ -972,7 +1135,7 @@ function selectMaterial(matId) {
   document.getElementById("stackedPlates").innerHTML = "";
 
   const plank = document.getElementById("specimenPlank");
-  plank.textContent = found.name;
+  plank.textContent = `${found.icon} ${found.name}`;
   plank.className = "specimen-plank";
 
   const arena = document.getElementById("dropArena");
@@ -1034,7 +1197,7 @@ function dropPlateOnMaterial(kg) {
   if (weightState.currentLoad >= limit) {
     weightState.broken = true;
     document.getElementById("specimenPlank").classList.add("cracked");
-    document.getElementById("specimenPlank").textContent = `${weightState.selectedMat.name} KIRILDI! (${limit} kg)`;
+    document.getElementById("specimenPlank").textContent = `${weightState.selectedMat.icon} ${weightState.selectedMat.name} KIRILDI! (${limit} kg)`;
     dropArena.classList.add("broken");
     finalizeWeightScore();
   }
@@ -1059,7 +1222,6 @@ function finalizeWeightScore() {
   const diff = Math.abs(limit - guess);
   const accuracy = Math.max(0, 1 - diff / limit);
 
-  // Yaklaşma oranına göre 0 - 150 arası puan + tam bilirse ekstra 100 puan
   const proximityPts = Math.round(accuracy * 150);
   const exactBonus = diff === 0 ? 100 : 0;
   const totalEarned = proximityPts + exactBonus;
@@ -1069,13 +1231,13 @@ function finalizeWeightScore() {
   updateStatsUI("Bitti");
 
   if (exactBonus > 0) {
-    showFeedback(`TAM İSABET! Gerçek kırılma sınırı tam ${limit} kg idi! Yaklaşma: %100 -> +${proximityPts} puan + 100 ekstra tam bilme bonusu = +${totalEarned} puan!`, "ok");
+    showFeedback(`TAM İSABET! ${weightState.selectedMat.name} eşiği tam ${limit} kg idi! Yaklaşma: %100 -> +${proximityPts} puan + 100 ekstra tam bilme bonusu = +${totalEarned} puan!`, "ok");
     addPoints(totalEarned, true, "weight");
   } else if (totalEarned > 0) {
-    showFeedback(`Test tamamlandı! Gerçek kırılma sınırı: ${limit} kg • Senin tahminin: ${guess} kg (Yaklaşma oranı: %${pctText}) -> +${totalEarned} puan kazandın.`, "ok");
+    showFeedback(`Test tamamlandı! Gerçek eşik: ${limit} kg • Senin tahminin: ${guess} kg (Yaklaşma oranı: %${pctText}) -> +${totalEarned} puan kazandın.`, "ok");
     addPoints(totalEarned, pctText >= 70, "weight");
   } else {
-    showFeedback(`Çok uzak kaldın! Gerçek kırılma sınırı: ${limit} kg • Senin tahminin: ${guess} kg -> 0 puan.`, "bad");
+    showFeedback(`Çok uzak kaldın! Gerçek eşik: ${limit} kg • Senin tahminin: ${guess} kg -> 0 puan.`, "bad");
     addPoints(0, false, "weight");
   }
 }
@@ -1122,7 +1284,6 @@ function drawNextBlindNumber() {
   blindState.currentNum = candidate;
   document.getElementById("blindIncomingNum").textContent = candidate;
 
-  // Gelen sayının sığabileceği geçerli en az 1 boş kutu var mı kontrol et
   const canPlaceAnywhere = blindState.slots.some((_, idx) => isValidBlindPlacement(idx, candidate));
   if (!canPlaceAnywhere) {
     blindState.gameOver = true;
@@ -1236,7 +1397,6 @@ function nextFlagQuestion(forcedCode = null) {
   }
   flagState.target = target;
 
-  // Zorluk neyse şıklar da o havuzdan gelir (Zor modda gerçekten zor ülkeler şık olur!)
   const distractorPool = pool.filter(f => f.code !== target.code);
   const distractors = shuffle(distractorPool).slice(0, 3);
   flagState.options = shuffle([target, ...distractors]);
@@ -1308,7 +1468,7 @@ function evaluateFlagAnswer(isCorrect, chosenCode, clickedBtn) {
 }
 
 function scheduleFlagAutoAdvance() {
-  if (state.roomId) return; // Çok oyunculuda tur geçişini oda kurucusu yönetir
+  if (state.roomId) return;
   const autoOn = document.getElementById("flagAutoNextChk").checked;
   if (autoOn) {
     state.autoNextTimer = setTimeout(() => {
@@ -1327,7 +1487,6 @@ const oddState = {
 document.getElementById("restartOddBtn").addEventListener("click", () => startOddOneGame(true));
 
 function generateMirrorNumberPair() {
-  // 12-21, 67-76, 38-83, 49-94 gibi iki basamaklı ters/benzer çiftler veya 3 basamaklı benzerler
   const d1 = Math.floor(Math.random() * 8) + 1;
   let d2 = Math.floor(Math.random() * 9) + 1;
   while (d2 === d1) d2 = Math.floor(Math.random() * 9) + 1;
