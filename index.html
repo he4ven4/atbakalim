@@ -504,64 +504,81 @@ const firebaseConfig = {
 
 let db = null;
 let firebaseReady = false;
-let authPromise = Promise.resolve(null);
+let lastDbErrorCode = "";
 const fbStatusEl = document.getElementById("fbStatus");
+
+function setDbStatus(text, cls = "warn") {
+  if (!fbStatusEl) return;
+  fbStatusEl.textContent = text;
+  fbStatusEl.className = `pill ${cls}`;
+}
+
+function reportDbError(context, err) {
+  const code = err?.code || err?.message || "db_error";
+  lastDbErrorCode = code;
+  console.error(`[DB Hatası - ${context}]:`, err);
+  if (String(code).toLowerCase().includes("permission_denied")) {
+    setDbStatus("DB Kural Hatası (PERMISSION_DENIED)", "bad");
+  } else {
+    setDbStatus(`DB Hatası (${code})`, "bad");
+  }
+}
+
+const authPromise = (async function initFirebaseAndAuth() {
+  if (typeof firebase === "undefined" || !firebaseConfig.apiKey) {
+    setDbStatus("Yerel Mod", "warn");
+    return null;
+  }
+
+  try {
+    const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+    db = app.database();
+
+    db.ref(".info/connected").on("value", (snap) => {
+      if (snap.val() === true) {
+        firebaseReady = true;
+        lastDbErrorCode = "";
+        setDbStatus("Firebase Canlı", "live");
+      } else if (!lastDbErrorCode) {
+        setDbStatus("Bağlantı Bekleniyor", "warn");
+      }
+    }, (err) => reportDbError("info_connected", err));
+
+    if (firebase.auth) {
+      await new Promise((resolve) => {
+        const auth = app.auth();
+        const unsub = auth.onAuthStateChanged((user) => {
+          if (user) {
+            unsub();
+            resolve(user);
+          }
+        });
+        auth.signInAnonymously().catch((err) => {
+          unsub();
+          reportDbError("anon_auth", err);
+          resolve(null);
+        });
+      });
+    }
+
+    firebaseReady = true;
+    if (!lastDbErrorCode) {
+      setDbStatus("Firebase Bağlı", "live");
+    }
+    return true;
+  } catch (err) {
+    reportDbError("init", err);
+    return null;
+  }
+})();
 
 function ensureAuth() {
   return authPromise;
 }
 
-try {
-  if (typeof firebase !== "undefined" && firebaseConfig.apiKey) {
-    firebase.initializeApp(firebaseConfig);
-    db = firebase.database();
-
-    if (firebase.auth) {
-      authPromise = new Promise((resolve) => {
-        const unsub = firebase.auth().onAuthStateChanged((user) => {
-          if (user) {
-            unsub();
-            firebaseReady = true;
-            resolve(user);
-          }
-        });
-        firebase.auth().signInAnonymously().catch((err) => {
-          console.error("Anonim giriş hatası:", err);
-          fbStatusEl.textContent = "Anonim Giriş Kapalı";
-          fbStatusEl.className = "pill bad";
-          resolve(null);
-        });
-      });
-    } else {
-      firebaseReady = true;
-    }
-
-    ensureAuth().then((user) => {
-      if (!user) return;
-      fbStatusEl.textContent = "Firebase Bağlı";
-      fbStatusEl.className = "pill live";
-
-      db.ref(".info/connected").on("value", (snap) => {
-        if (snap.val() === true) {
-          fbStatusEl.textContent = "Firebase Canlı";
-          fbStatusEl.className = "pill live";
-        } else {
-          fbStatusEl.textContent = "Yerel Mod (Çevrimdışı)";
-          fbStatusEl.className = "pill warn";
-        }
-      });
-
-      subscribeLeaderboard();
-    });
-  } else {
-    fbStatusEl.textContent = "Yerel Mod";
-    fbStatusEl.className = "pill warn";
-  }
-} catch (err) {
-  console.warn("Firebase başlatılamadı, yerel mod aktif:", err);
-  fbStatusEl.textContent = "Yerel Mod";
-  fbStatusEl.className = "pill warn";
-}
+ensureAuth().then((ok) => {
+  if (ok) subscribeLeaderboard();
+});
 
 function todayKey() {
   const d = new Date();
@@ -966,7 +983,7 @@ async function saveScoreToLeaderboard() {
   await ensureAuth();
   if (firebaseReady && db) {
     const ref = db.ref(`dailyLeaderboard/${todayKey()}/${safeKey(name)}`);
-    ref.once("value").then(snap => { if (!snap.val() || state.score >= (snap.val().score || 0)) return ref.set(entry); }).catch(() => {});
+    ref.once("value").then(snap => { if (!snap.val() || state.score >= (snap.val().score || 0)) return ref.set(entry); }).catch((err) => reportDbError("save_score", err));
   }
 }
 function renderLeaderboard(list) {
@@ -993,13 +1010,13 @@ async function subscribeLeaderboard() {
       const arr = Object.entries(val).map(([key, v]) => ({ ...v, _key: key })).sort((a, b) => (b.score || 0) - (a.score || 0));
       renderLeaderboard(arr);
       if (isAdminLoggedIn) refreshAdminStats();
-    });
+    }, (err) => reportDbError("leaderboard_read", err));
     db.ref("bannedNames").on("value", snap => {
       remoteBannedNames = snap.val() || {};
       syncBanUIForCurrentPlayer();
       renderLeaderboard(latestLeaderboardList);
       if (isAdminLoggedIn) refreshAdminStats();
-    });
+    }, (err) => reportDbError("bans_read", err));
   }
 }
 
@@ -1010,15 +1027,29 @@ document.getElementById("refreshRoomsBtn").addEventListener("click", loadRoomsLi
 function getLocalRooms() { try { return JSON.parse(localStorage.getItem("atbakalim_rooms") || "{}"); } catch (_) { return {}; } }
 function saveLocalRooms(rooms) { try { localStorage.setItem("atbakalim_rooms", JSON.stringify(rooms)); } catch (_) {} }
 async function loadRoomsList() {
+  const listEl = document.getElementById("roomsList");
+  listEl.innerHTML = `<div class="muted">Odalar yükleniyor...</div>`;
   await ensureAuth();
-  if (firebaseReady && db) db.ref("rooms").limitToLast(20).once("value").then(snap => renderRoomsList(snap.val() || {})).catch(() => renderRoomsList(getLocalRooms()));
-  else renderRoomsList(getLocalRooms());
+  if (firebaseReady && db) {
+    db.ref("rooms").limitToLast(20).once("value")
+      .then(snap => renderRoomsList(snap.val() || {}))
+      .catch((err) => {
+        reportDbError("rooms_read", err);
+        listEl.innerHTML = `<div class="muted" style="color:var(--bad);">Odalar okunamadı (${escapeHtml(err?.code || "kural/bağlantı")}). Yerel odalar gösteriliyor:</div>`;
+        renderRoomsList(getLocalRooms(), true);
+      });
+  } else {
+    renderRoomsList(getLocalRooms());
+  }
 }
-function renderRoomsList(roomsObj) {
+function renderRoomsList(roomsObj, appendMode = false) {
   const listEl = document.getElementById("roomsList");
   const entries = Object.entries(roomsObj || {});
-  if (entries.length === 0) { listEl.innerHTML = `<div class="muted">Henüz açık oda yok. Yukarıdan yeni oda kurabilirsin.</div>`; return; }
-  listEl.innerHTML = "";
+  if (entries.length === 0) {
+    if (!appendMode) listEl.innerHTML = `<div class="muted">Henüz açık oda yok. Yukarıdan yeni oda kurabilirsin.</div>`;
+    return;
+  }
+  if (!appendMode) listEl.innerHTML = "";
   entries.reverse().forEach(([id, room]) => {
     const pNames = Object.values(room.players || {}).map(p => p && p.name).filter(n => n && !isNameBanned(n));
     const div = document.createElement("div");
@@ -1036,8 +1067,13 @@ document.getElementById("createRoomBtn").addEventListener("click", async () => {
   const roomId = "room_" + Math.random().toString(36).slice(2, 8);
   const roomPayload = { id: roomId, name, mode, host: me, round: 1, maxRounds: 5, targetCode: pickRandomCountry().code, createdAt: Date.now(), players: { [safeKey(me)]: { name: me, score: 0, answeredRound: 0 } } };
   await ensureAuth();
-  if (firebaseReady && db) db.ref(`rooms/${roomId}`).set(roomPayload).then(() => { roomsModal.classList.remove("open"); joinRoom(roomId, true); });
-  else { const rooms = getLocalRooms(); rooms[roomId] = roomPayload; saveLocalRooms(rooms); roomsModal.classList.remove("open"); joinRoom(roomId, true); }
+  if (firebaseReady && db) {
+    db.ref(`rooms/${roomId}`).set(roomPayload)
+      .then(() => { roomsModal.classList.remove("open"); joinRoom(roomId, true); })
+      .catch((err) => reportDbError("room_create", err));
+  } else {
+    const rooms = getLocalRooms(); rooms[roomId] = roomPayload; saveLocalRooms(rooms); roomsModal.classList.remove("open"); joinRoom(roomId, true);
+  }
 });
 async function joinRoom(roomId, asHost = false) {
   const me = getPlayerName();
@@ -1049,8 +1085,8 @@ async function joinRoom(roomId, asHost = false) {
   if (firebaseReady && db) {
     if (state.roomRef) state.roomRef.off();
     state.roomRef = db.ref(`rooms/${roomId}`);
-    state.roomRef.child(`players/${safeKey(me)}`).set({ name: me, score: state.score, answeredRound: 0 });
-    state.roomRef.on("value", snap => { if (!snap.val()) leaveRoom(); else syncRoomState(snap.val()); });
+    state.roomRef.child(`players/${safeKey(me)}`).set({ name: me, score: state.score, answeredRound: 0 }).catch((err) => reportDbError("room_join", err));
+    state.roomRef.on("value", snap => { if (!snap.val()) leaveRoom(); else syncRoomState(snap.val()); }, (err) => reportDbError("room_watch", err));
   } else {
     const rooms = getLocalRooms(), data = rooms[roomId]; if (!data) return;
     data.players = data.players || {}; data.players[safeKey(me)] = { name: me, score: state.score, answeredRound: 0 };
@@ -1074,14 +1110,14 @@ document.getElementById("roomNextBtn").addEventListener("click", async () => {
   if (nextR > maxR) { showFeedback("Odadaki tüm turlar tamamlandı!", "info"); return; }
   const nextCountry = pickRandomCountry(state.roomData.targetCode);
   await ensureAuth();
-  if (firebaseReady && db) db.ref(`rooms/${state.roomId}`).update({ round: nextR, targetCode: nextCountry.code });
+  if (firebaseReady && db) db.ref(`rooms/${state.roomId}`).update({ round: nextR, targetCode: nextCountry.code }).catch((err) => reportDbError("room_next", err));
   else { const rooms = getLocalRooms(); if (rooms[state.roomId]) { rooms[state.roomId].round = nextR; rooms[state.roomId].targetCode = nextCountry.code; saveLocalRooms(rooms); syncRoomState(rooms[state.roomId]); } }
 });
 async function submitRoomScore(earned, isCorrect) {
   if (!state.roomId || isNameBanned(getPlayerName())) return;
   const me = getPlayerName(), payload = { name: me, score: state.score, lastEarned: earned, lastCorrect: isCorrect, answeredRound: state.roomData?.round || state.round };
   await ensureAuth();
-  if (firebaseReady && db) db.ref(`rooms/${state.roomId}/players/${safeKey(me)}`).set(payload).catch(() => {});
+  if (firebaseReady && db) db.ref(`rooms/${state.roomId}/players/${safeKey(me)}`).set(payload).catch((err) => reportDbError("room_score", err));
   else { const rooms = getLocalRooms(); if (rooms[state.roomId]) { rooms[state.roomId].players = rooms[state.roomId].players || {}; rooms[state.roomId].players[safeKey(me)] = payload; saveLocalRooms(rooms); } }
 }
 document.getElementById("leaveRoomBtn").addEventListener("click", leaveRoom);
@@ -1116,8 +1152,8 @@ async function applyBanToExistingData(targetName) {
   saveLocalRooms(localRooms);
   await ensureAuth();
   if (firebaseReady && db) {
-    db.ref(`dailyLeaderboard/${todayKey()}`).once("value").then(snap => Object.entries(snap.val() || {}).forEach(([k, item]) => { if (item && normalizeName(item.name) === norm) db.ref(`dailyLeaderboard/${todayKey()}/${k}`).remove().catch(() => {}); })).catch(() => {});
-    db.ref("rooms").once("value").then(snap => Object.entries(snap.val() || {}).forEach(([rId, room]) => { if (room?.players) Object.entries(room.players).forEach(([pKey, pData]) => { if (pData && normalizeName(pData.name) === norm) db.ref(`rooms/${rId}/players/${pKey}`).remove().catch(() => {}); }); })).catch(() => {});
+    db.ref(`dailyLeaderboard/${todayKey()}`).once("value").then(snap => Object.entries(snap.val() || {}).forEach(([k, item]) => { if (item && normalizeName(item.name) === norm) db.ref(`dailyLeaderboard/${todayKey()}/${k}`).remove().catch((err) => reportDbError("ban_score_clean", err)); })).catch((err) => reportDbError("ban_score_read", err));
+    db.ref("rooms").once("value").then(snap => Object.entries(snap.val() || {}).forEach(([rId, room]) => { if (room?.players) Object.entries(room.players).forEach(([pKey, pData]) => { if (pData && normalizeName(pData.name) === norm) db.ref(`rooms/${rId}/players/${pKey}`).remove().catch((err) => reportDbError("ban_room_clean", err)); }); })).catch((err) => reportDbError("ban_room_read", err));
   }
 }
 async function banPlayerName(rawName, reason = "") {
@@ -1126,13 +1162,13 @@ async function banPlayerName(rawName, reason = "") {
   const localBans = getLocalBannedNames(); localBans[key] = banEntry; saveLocalBannedNames(localBans); remoteBannedNames[key] = banEntry;
   await applyBanToExistingData(cleanName); syncBanUIForCurrentPlayer(); renderLeaderboard(latestLeaderboardList);
   await ensureAuth();
-  if (firebaseReady && db) db.ref(`bannedNames/${key}`).set(banEntry).then(refreshAdminStats).catch(refreshAdminStats); else refreshAdminStats();
+  if (firebaseReady && db) db.ref(`bannedNames/${key}`).set(banEntry).then(refreshAdminStats).catch((err) => { reportDbError("ban_write", err); refreshAdminStats(); }); else refreshAdminStats();
 }
 async function unbanPlayerKey(key) {
   const localBans = getLocalBannedNames(); delete localBans[key]; saveLocalBannedNames(localBans); delete remoteBannedNames[key];
   syncBanUIForCurrentPlayer(); renderLeaderboard(latestLeaderboardList);
   await ensureAuth();
-  if (firebaseReady && db) db.ref(`bannedNames/${key}`).remove().then(refreshAdminStats).catch(refreshAdminStats); else refreshAdminStats();
+  if (firebaseReady && db) db.ref(`bannedNames/${key}`).remove().then(refreshAdminStats).catch((err) => { reportDbError("unban_write", err); refreshAdminStats(); }); else refreshAdminStats();
 }
 document.getElementById("banPlayerBtn").addEventListener("click", () => {
   const nameEl = document.getElementById("banNameInput"), reasonEl = document.getElementById("banReasonInput");
@@ -1148,12 +1184,12 @@ async function refreshAdminStats() {
   renderAdminBans(bans); renderAdminRooms(localRooms); renderAdminScores(localScores);
   await ensureAuth();
   if (firebaseReady && db) {
-    db.ref("bannedNames").once("value").then(snap => { remoteBannedNames = snap.val() || {}; const m = getAllBannedNames(); document.getElementById("admBanCount").textContent = Object.keys(m).length; renderAdminBans(m); syncBanUIForCurrentPlayer(); }).catch(() => {});
-    db.ref("rooms").once("value").then(snap => { const r = snap.val() || {}; document.getElementById("admRoomCount").textContent = Object.keys(r).length; renderAdminRooms(r); }).catch(() => {});
+    db.ref("bannedNames").once("value").then(snap => { remoteBannedNames = snap.val() || {}; const m = getAllBannedNames(); document.getElementById("admBanCount").textContent = Object.keys(m).length; renderAdminBans(m); syncBanUIForCurrentPlayer(); }).catch((err) => reportDbError("admin_bans", err));
+    db.ref("rooms").once("value").then(snap => { const r = snap.val() || {}; document.getElementById("admRoomCount").textContent = Object.keys(r).length; renderAdminRooms(r); }).catch((err) => { reportDbError("admin_rooms", err); document.getElementById("adminRoomsList").innerHTML = `<div class="muted" style="color:var(--bad);">Odalar okunamadı (${escapeHtml(err?.code || "kural/bağlantı")}).</div>`; });
     db.ref(`dailyLeaderboard/${todayKey()}`).once("value").then(snap => {
       const arr = Object.entries(snap.val() || {}).map(([k, v]) => ({ ...v, _key: k })).sort((a, b) => (b.score || 0) - (a.score || 0));
       document.getElementById("admScoreCount").textContent = arr.length; renderAdminScores(arr);
-    }).catch(() => {});
+    }).catch((err) => reportDbError("admin_scores", err));
   }
 }
 function renderAdminBans(bansObj) {
@@ -1180,7 +1216,7 @@ function renderAdminRooms(roomsObj) {
   box.querySelectorAll(".del-room-btn").forEach(btn => btn.addEventListener("click", async () => {
     const lr = getLocalRooms(); delete lr[btn.dataset.id]; saveLocalRooms(lr);
     await ensureAuth();
-    if (firebaseReady && db) db.ref(`rooms/${btn.dataset.id}`).remove().then(refreshAdminStats); else refreshAdminStats();
+    if (firebaseReady && db) db.ref(`rooms/${btn.dataset.id}`).remove().then(refreshAdminStats).catch((err) => reportDbError("del_room", err)); else refreshAdminStats();
   }));
 }
 function renderAdminScores(scoresArr) {
@@ -1198,13 +1234,13 @@ function renderAdminScores(scoresArr) {
     const updated = getLocalLeaderboard().filter(x => normalizeName(x.name) !== normalizeName(btn.dataset.name));
     saveLocalLeaderboard(updated); renderLeaderboard(updated);
     await ensureAuth();
-    if (firebaseReady && db) db.ref(`dailyLeaderboard/${todayKey()}/${btn.dataset.key}`).remove().then(refreshAdminStats); else refreshAdminStats();
+    if (firebaseReady && db) db.ref(`dailyLeaderboard/${todayKey()}/${btn.dataset.key}`).remove().then(refreshAdminStats).catch((err) => reportDbError("del_score", err)); else refreshAdminStats();
   }));
 }
 document.getElementById("admClearTodayBtn").addEventListener("click", async () => {
   saveLocalLeaderboard([]); renderLeaderboard([]);
   await ensureAuth();
-  if (firebaseReady && db) db.ref(`dailyLeaderboard/${todayKey()}`).remove().then(refreshAdminStats); else refreshAdminStats();
+  if (firebaseReady && db) db.ref(`dailyLeaderboard/${todayKey()}`).remove().then(refreshAdminStats).catch((err) => reportDbError("clear_today", err)); else refreshAdminStats();
 });
 document.getElementById("admResetLocalBtn").addEventListener("click", () => {
   state.score = 0; state.correct = 0; state.streak = 0; state.round = 1;
