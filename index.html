@@ -1175,9 +1175,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      padding: 12px 16px;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 11px 14px;
       border: 1px solid var(--line);
       border-radius: 13px;
       background: var(--surface-elev);
@@ -1208,6 +1208,54 @@
     .geo-diff-btn.active {
       background: var(--cyan);
       color: #090d16;
+    }
+
+    .geo-nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .auto-advance-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .14s;
+    }
+
+    .auto-advance-toggle.active {
+      border-color: rgba(132, 204, 22, 0.5);
+      background: rgba(163, 230, 53, 0.14);
+      color: var(--green);
+    }
+
+    .top-next-btn {
+      min-height: 36px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #a3e635, #84cc16);
+      color: #0b1120;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(132, 204, 22, .25);
+      transition: .14s;
+    }
+
+    .top-next-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
     }
 
     .timer-badge {
@@ -1801,6 +1849,8 @@
       .geo-top-bar { padding: 10px 12px; gap: 8px; }
       .geo-mode-switch { width: 100%; justify-content: space-between; }
       .geo-diff-btn { flex: 1; padding: 7px 6px; font-size: 12px; text-align: center; }
+      .geo-nav-controls { width: 100%; justify-content: space-between; }
+      .auto-advance-toggle, .top-next-btn { min-height: 38px; font-size: 12px; }
       .flag-box { padding: 12px; gap: 12px; }
       .flag-frame { height: 145px; padding: 8px; }
       .flag-frame img { max-height: 125px; }
@@ -2172,8 +2222,19 @@
                 <button class="geo-diff-btn" type="button" data-gdiff="hard">Zor</button>
                 <button class="geo-diff-btn" type="button" data-gdiff="random">Rastgele</button>
               </div>
-              <span id="geoFeedbackText" style="font-size:13.5px;font-weight:800;color:var(--green)">Şıkkı seç veya süreyi izle</span>
-              <span class="timer-badge" id="geoTimerBadge">⏱ 10 sn</span>
+              <div class="geo-nav-controls">
+                <button class="auto-advance-toggle active" id="geoAutoToggleBtn" type="button" aria-pressed="true">
+                  ⚡ Oto Geçiş: Açık
+                </button>
+                <button class="top-next-btn hidden" id="geoTopNextBtn" type="button">
+                  Sonraki Soru →
+                </button>
+                <span class="timer-badge" id="geoTimerBadge">⏱ 10 sn</span>
+              </div>
+            </div>
+
+            <div style="margin-bottom:10px;font-size:13.5px;font-weight:800;color:var(--green)" id="geoFeedbackText">
+              Şıkkı seç veya süreyi izle
             </div>
 
             <div class="geo-grid">
@@ -2392,7 +2453,6 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
 
     // [Ad, Kod, Enlem, Boylam, Zorluk: "easy" | "medium" | "hard"]
     const countries = [
-      // Kolay (bilinen ülkeler)
       ["Türkiye", "tr", 39.9, 32.8, "easy"],
       ["Almanya", "de", 52.5, 13.4, "easy"],
       ["Fransa", "fr", 48.8, 2.3, "easy"],
@@ -2410,7 +2470,6 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       ["Avustralya", "au", -35.3, 149.1, "easy"],
       ["Rusya", "ru", 55.7, 37.6, "easy"],
 
-      // Orta
       ["Mısır", "eg", 30.0, 31.2, "medium"],
       ["Yunanistan", "gr", 37.9, 23.7, "medium"],
       ["Hollanda", "nl", 52.3, 4.9, "medium"],
@@ -2428,7 +2487,6 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       ["Ukrayna", "ua", 50.4, 30.5, "medium"],
       ["Polonya", "pl", 52.2, 21.0, "medium"],
 
-      // Zor (gerçekten bilmesi zor ülkeler ve ada/küçük devletler)
       ["Brunei", "bn", 4.9, 114.9, "hard"],
       ["Vanuatu", "vu", -17.7, 168.3, "hard"],
       ["Kiribati", "ki", 1.3, 173.0, "hard"],
@@ -2474,6 +2532,16 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
     let mode = "home";
     let selectedSoloItem = null;
     let selectedGeoDifficulty = "easy";
+    let geoAutoAdvance = (() => {
+      try {
+        const saved = localStorage.getItem("nkt_geo_autoadvance");
+        return saved === null ? true : saved === "1";
+      } catch {
+        return true;
+      }
+    })();
+    let geoAutoAdvanceTimer = null;
+
     let soloGame = null;
     let slotsGame = null;
     let geoSoloGame = null;
@@ -2584,6 +2652,13 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       return pool[Math.floor(Math.random() * pool.length)];
     }
 
+    function stopGeoAutoAdvance() {
+      if (geoAutoAdvanceTimer) {
+        clearTimeout(geoAutoAdvanceTimer);
+        geoAutoAdvanceTimer = null;
+      }
+    }
+
     function stopGeoTimer() {
       if (geoTimerInterval) {
         clearInterval(geoTimerInterval);
@@ -2599,8 +2674,17 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
     }
 
     function stopAllTimers() {
+      stopGeoAutoAdvance();
       stopGeoTimer();
       stopOddTimer();
+    }
+
+    function syncGeoAutoToggleUI() {
+      const btn = $("geoAutoToggleBtn");
+      if (!btn) return;
+      btn.classList.toggle("active", geoAutoAdvance);
+      btn.setAttribute("aria-pressed", String(geoAutoAdvance));
+      btn.textContent = geoAutoAdvance ? "⚡ Oto Geçiş: Açık" : "✋ Oto Geçiş: Kapalı";
     }
 
     function setGeoDifficultyUI(diff) {
@@ -3640,6 +3724,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       };
 
       setGeoDifficultyUI(selectedGeoDifficulty);
+      syncGeoAutoToggleUI();
       $("modeTitle").textContent = `Bayrak & 3D Dünya (${GEO_DIFF_LABELS[selectedGeoDifficulty]}) · ${soloPlayerName}`;
       $("modeSubtitle").textContent =
         `10 soruluk tur · Mod: ${GEO_DIFF_LABELS[selectedGeoDifficulty]} · Her soru 10 saniye.`;
@@ -3706,6 +3791,18 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       }
     }
 
+    function scheduleGeoSoloAutoAdvance(delayMs) {
+      stopGeoAutoAdvance();
+      if (!geoAutoAdvance || mode !== "geo-solo" || !geoSoloGame || !geoSoloGame.answered || geoSoloGame.finished) {
+        return;
+      }
+      geoAutoAdvanceTimer = setTimeout(() => {
+        if (mode === "geo-solo" && geoSoloGame && geoSoloGame.answered && !geoSoloGame.finished) {
+          advanceGeoQuestion();
+        }
+      }, delayMs);
+    }
+
     async function resolveGeoAnswer(chosenCode) {
       if (mode === "geo-room") {
         await submitGeoRoomAnswer(chosenCode);
@@ -3714,6 +3811,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
 
       if (!geoSoloGame || geoSoloGame.answered || geoSoloGame.finished) return;
       stopGeoTimer();
+      stopGeoAutoAdvance();
 
       geoSoloGame.answered = true;
       geoSoloGame.selectedCode = chosenCode;
@@ -3727,20 +3825,25 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         geoSoloGame.totalScore += pts;
         geoSoloGame.correctCount += 1;
         await recordDailyPoints(soloPlayerName, pts);
-        $("geoFeedbackText").textContent = `Doğru! ${currentQ.target.name} (+${pts} puan)`;
+        $("geoFeedbackText").textContent =
+          `Doğru! ${currentQ.target.name} (+${pts} puan)${geoAutoAdvance ? " · Otomatik geçiliyor..." : ""}`;
       } else if (chosenCode === null) {
         geoSoloGame.lastEarned = 0;
-        $("geoFeedbackText").textContent = `Süre doldu! Doğrusu: ${currentQ.target.name}`;
+        $("geoFeedbackText").textContent =
+          `Süre doldu! Doğrusu: ${currentQ.target.name}${geoAutoAdvance ? " · Otomatik geçiliyor..." : ""}`;
       } else {
         geoSoloGame.lastEarned = 0;
-        $("geoFeedbackText").textContent = `Yanlış! Doğrusu: ${currentQ.target.name}`;
+        $("geoFeedbackText").textContent =
+          `Yanlış! Doğrusu: ${currentQ.target.name}${geoAutoAdvance ? " · Otomatik geçiliyor..." : ""}`;
       }
 
       focusGlobeOnCountry(currentQ.target);
       renderGeoSoloGame();
+      scheduleGeoSoloAutoAdvance(isCorrect ? 1050 : 1550);
     }
 
     function advanceGeoQuestion() {
+      stopGeoAutoAdvance();
       if (!geoSoloGame) return;
       if (geoSoloGame.index + 1 >= geoSoloGame.questions.length) {
         geoSoloGame.finished = true;
@@ -3758,10 +3861,27 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       startGeoQuestionTimer();
     }
 
+    function handleGeoTopNextClick() {
+      if (mode === "geo-solo" && geoSoloGame) {
+        if (geoSoloGame.finished) {
+          startGeoSoloGame();
+        } else {
+          advanceGeoQuestion();
+        }
+      } else if (mode === "geo-room" && roomIsHost()) {
+        if (roomData?.status === "finished" || roomData?.geoGame?.finished) {
+          startGeoRoomGame();
+        } else {
+          advanceGeoRoomQuestion();
+        }
+      }
+    }
+
     function renderGeoSoloGame() {
       if (!geoSoloGame) return;
       const gg = geoSoloGame;
       const q = gg.questions[gg.index];
+      syncGeoAutoToggleUI();
 
       $("roundLabel").textContent = `Soru ${gg.index + 1} / ${gg.questions.length} · ${GEO_DIFF_LABELS[gg.difficulty]}`;
       $("gameStatus").className = "status-label " + (gg.finished ? "done" : "active");
@@ -3776,6 +3896,12 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         $("finalBanner").textContent =
           `Tur Tamamlandı! ${gg.correctCount}/${gg.questions.length} doğru · Toplam ${gg.totalScore} puan`;
       }
+
+      const showTopNext = gg.answered || gg.finished;
+      $("geoTopNextBtn").classList.toggle("hidden", !showTopNext);
+      $("geoTopNextBtn").textContent = gg.finished
+        ? "↻ Yeni Tur"
+        : (gg.index + 1 >= gg.questions.length ? "Özeti Gör →" : "Sonraki Soru →");
 
       $("geoFlagImg").src = q.target.flagUrl;
       $("geoFlagImg").alt = `${q.target.name} bayrağı`;
@@ -3946,6 +4072,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
 
     async function startGeoRoomGame() {
       if (!roomIsHost()) return;
+      stopGeoAutoAdvance();
       const diff = roomData?.geoGame?.difficulty || selectedGeoDifficulty;
       const questions = buildGeoQuestions(GEO_TOTAL_QUESTIONS, diff).map(q => ({
         difficulty: q.difficulty,
@@ -4003,7 +4130,6 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
 
     async function revealGeoRoomQuestion() {
       if (!roomIsHost() || !roomData?.geoGame || roomData.geoGame.revealed) return;
-      const g = roomData.geoGame;
 
       await roomRef.transaction(room => {
         if (!room?.geoGame || room.geoGame.revealed) return;
@@ -4020,6 +4146,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
 
     async function advanceGeoRoomQuestion() {
       if (!roomIsHost() || !roomData?.geoGame) return;
+      stopGeoAutoAdvance();
       const g = roomData.geoGame;
 
       if (g.round >= g.totalRounds) {
@@ -4044,6 +4171,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       const g = roomData.geoGame;
       const diff = g.difficulty || "easy";
       setGeoDifficultyUI(diff);
+      syncGeoAutoToggleUI();
 
       const host = roomIsHost();
       const lobby = roomData.status === "lobby";
@@ -4079,6 +4207,12 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
           : "Bayrak turu tamamlandı.";
       }
 
+      const showTopNextRoom = host && !lobby && (g.revealed || finished);
+      $("geoTopNextBtn").classList.toggle("hidden", !showTopNextRoom);
+      $("geoTopNextBtn").textContent = finished
+        ? "↻ Yeni Tur"
+        : (g.round >= g.totalRounds ? "Sonuçlar →" : "Sonraki Soru →");
+
       if (currentQ && !lobby) {
         $("geoFlagImg").src = currentQ.target.flagUrl;
         $("geoFlagImg").alt = `${currentQ.target.name} bayrağı`;
@@ -4110,6 +4244,14 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
           stopGeoTimer();
           $("geoFeedbackText").textContent = `Ülke: ${currentQ.target.name}`;
           focusGlobeOnCountry(currentQ.target);
+          stopGeoAutoAdvance();
+          if (host && geoAutoAdvance && !finished) {
+            geoAutoAdvanceTimer = setTimeout(() => {
+              if (mode === "geo-room" && roomIsHost() && roomData?.geoGame?.revealed && !roomData?.geoGame?.finished) {
+                advanceGeoRoomQuestion();
+              }
+            }, 1500);
+          }
         } else if (myAns) {
           $("geoFeedbackText").textContent = "Cevabın alındı, diğer oyuncular bekleniyor...";
           startGeoQuestionTimer();
@@ -5376,6 +5518,21 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
     $("oddGameButton").addEventListener("click", startOddGame);
     $("restartOddTopBtn").addEventListener("click", startOddGame);
 
+    $("geoAutoToggleBtn").addEventListener("click", () => {
+      geoAutoAdvance = !geoAutoAdvance;
+      try {
+        localStorage.setItem("nkt_geo_autoadvance", geoAutoAdvance ? "1" : "0");
+      } catch {}
+      syncGeoAutoToggleUI();
+      if (geoAutoAdvance && mode === "geo-solo" && geoSoloGame && geoSoloGame.answered && !geoSoloGame.finished) {
+        scheduleGeoSoloAutoAdvance(950);
+      } else {
+        stopGeoAutoAdvance();
+      }
+    });
+
+    $("geoTopNextBtn").addEventListener("click", handleGeoTopNextClick);
+
     document.querySelectorAll("#hubGeoDiffPills .diff-chip").forEach(btn => {
       btn.addEventListener("click", () => {
         setGeoDifficultyUI(btn.dataset.diff);
@@ -5560,6 +5717,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       try { return localStorage.getItem("nkt_theme"); } catch { return null; }
     })();
     applyTheme(savedTheme === "light");
+    syncGeoAutoToggleUI();
 
     if (isAdminUnlocked) {
       $("adminOpenButton").classList.remove("hidden");
