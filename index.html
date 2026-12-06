@@ -14,60 +14,69 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   :root {
-    --bg: #080d1a;
-    --bg-grad: radial-gradient(circle at 15% 0%, rgba(56,189,248,.16) 0%, rgba(139,92,246,.12) 38%, #080d1a 78%);
-    --card: rgba(15, 23, 42, 0.9);
-    --card-soft: rgba(24, 35, 60, 0.88);
+    --bg: #070913;
+    --bg-grad:
+      radial-gradient(circle at 12% 8%, rgba(168, 85, 247, 0.24) 0%, transparent 42%),
+      radial-gradient(circle at 88% 14%, rgba(6, 182, 212, 0.22) 0%, transparent 40%),
+      radial-gradient(circle at 50% 95%, rgba(236, 72, 153, 0.14) 0%, transparent 45%),
+      #070913;
+    --card: rgba(16, 21, 38, 0.88);
+    --card-soft: rgba(26, 34, 58, 0.82);
     --text: #f8fafc;
-    --muted: #94a3b8;
+    --muted: #9aa8c7;
     --line: rgba(148, 163, 184, 0.16);
-    --line-strong: rgba(148, 163, 184, 0.32);
-    --accent: #38bdf8;
-    --accent-2: #818cf8;
-    --lime: #84cc16;
-    --lime-2: #65a30d;
-    --accent-soft: rgba(56, 189, 248, 0.14);
-    --accent-border: rgba(56, 189, 248, 0.42);
+    --line-strong: rgba(168, 85, 247, 0.34);
+    --accent: #22d3ee;
+    --accent-2: #a855f7;
+    --accent-3: #ec4899;
+    --lime: #a3e635;
+    --lime-2: #22c55e;
+    --accent-soft: rgba(34, 211, 238, 0.13);
+    --accent-border: rgba(34, 211, 238, 0.38);
     --ok: #22c55e;
     --ok-soft: rgba(34, 197, 94, 0.15);
     --ok-border: rgba(34, 197, 94, 0.45);
     --ok-text: #86efac;
-    --warn: #f59e0b;
-    --warn-soft: rgba(245, 158, 11, 0.16);
-    --bad: #ef4444;
-    --bad-soft: rgba(239, 68, 68, 0.16);
-    --bad-border: rgba(239, 68, 68, 0.45);
-    --bad-text: #fca5a5;
-    --shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.16);
+    --bad: #f43f5e;
+    --bad-soft: rgba(244, 63, 94, 0.16);
+    --bad-border: rgba(244, 63, 94, 0.45);
+    --bad-text: #fda4af;
+    --shadow: 0 18px 44px rgba(0, 0, 0, 0.52);
     --radius: 18px;
   }
 
   [data-theme="light"] {
-    --bg: #eef2f7;
-    --bg-grad: radial-gradient(circle at 12% 0%, rgba(59,130,246,.16) 0%, rgba(168,85,247,.1) 42%, #eef2f7 80%);
-    --card: #ffffff;
+    --bg: #f1f5fb;
+    --bg-grad:
+      radial-gradient(circle at 12% 8%, rgba(124, 58, 237, 0.14) 0%, transparent 42%),
+      radial-gradient(circle at 88% 14%, rgba(6, 182, 212, 0.14) 0%, transparent 40%),
+      #f1f5fb;
+    --card: rgba(255, 255, 255, 0.94);
     --card-soft: #f8fafc;
     --text: #0f172a;
     --muted: #64748b;
     --line: #e2e8f0;
     --line-strong: #cbd5e1;
-    --accent: #2563eb;
+    --accent: #0891b2;
     --accent-2: #7c3aed;
+    --accent-3: #db2777;
     --lime: #65a30d;
-    --lime-2: #4d7c0f;
-    --accent-soft: rgba(37, 99, 235, 0.1);
-    --accent-border: rgba(37, 99, 235, 0.35);
+    --lime-2: #16a34a;
+    --accent-soft: rgba(8, 145, 178, 0.1);
+    --accent-border: rgba(8, 145, 178, 0.34);
     --ok: #16a34a;
     --ok-soft: #f0fdf4;
     --ok-border: #86efac;
     --ok-text: #14532d;
     --warn: #d97706;
     --warn-soft: #fffbeb;
-    --bad: #dc2626;
-    --bad-soft: #fef2f2;
-    --bad-border: #fca5a5;
-    --bad-text: #7f1d1d;
-    --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    --bad: #e11d48;
+    --bad-soft: #fff1f2;
+    --bad-border: #fda4af;
+    --bad-text: #881337;
+    --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
   }
 
   body {
@@ -81,25 +90,27 @@
     overflow-x: hidden;
   }
 
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 12px 14px 32px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 12px 14px 36px; }
 
-  /* ÜST BAR */
   .topbar {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 10px; margin-bottom: 12px;
-    background: var(--card); border: 1px solid var(--line);
+    background: var(--card); border: 1px solid var(--line-strong);
     border-radius: 16px; padding: 10px 14px; box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
   }
-  .brand {
-    display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none;
-  }
+  .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
   .logo {
-    width: 38px; height: 38px; border-radius: 11px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    width: 40px; height: 40px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
     color: #fff; font-weight: 900; font-size: 18px;
-    display: grid; place-items: center; box-shadow: 0 0 20px rgba(56, 189, 248, .35);
+    display: grid; place-items: center; box-shadow: 0 0 22px rgba(168, 85, 247, 0.4);
   }
-  .title { font-size: 18px; font-weight: 900; letter-spacing: .03em; }
+  .title {
+    font-size: 19px; font-weight: 900; letter-spacing: .03em;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
   .subtitle { font-size: 11px; color: var(--muted); }
   .top-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
 
@@ -109,7 +120,6 @@
     border-radius: 14px; padding: 10px 14px; margin-bottom: 12px;
   }
 
-  /* ANA MENÜ GRİD */
   .hub-layout { display: grid; grid-template-columns: 1.55fr 0.75fr; gap: 14px; align-items: start; }
   @media (max-width: 960px) {
     .hub-layout { grid-template-columns: 1fr; }
@@ -131,14 +141,14 @@
   .game-hub-card:hover {
     transform: translateY(-2px);
     border-color: var(--accent);
-    box-shadow: 0 18px 38px rgba(56, 189, 248, .14);
+    box-shadow: 0 18px 40px rgba(34, 211, 238, 0.14);
   }
   .hub-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
   .hub-icon-box {
-    width: 44px; height: 44px; border-radius: 12px;
-    background: linear-gradient(135deg, rgba(56,189,248,.22), rgba(129,140,248,.22));
+    width: 46px; height: 46px; border-radius: 13px;
+    background: linear-gradient(135deg, rgba(34,211,238,.22), rgba(168,85,247,.24));
     border: 1px solid var(--accent-border);
-    display: grid; place-items: center; font-size: 22px; flex-shrink: 0;
+    display: grid; place-items: center; font-size: 23px; flex-shrink: 0;
   }
   .hub-title { font-size: 16px; font-weight: 900; margin: 0; }
   .hub-desc { font-size: 12.5px; color: var(--muted); margin: 4px 0 0; }
@@ -147,18 +157,18 @@
 
   .btn-lime {
     background: linear-gradient(135deg, var(--lime), var(--lime-2));
-    color: #071104; border: none; font-weight: 900;
-    box-shadow: 0 6px 18px rgba(132, 204, 22, .25);
+    color: #061206; border: none; font-weight: 900;
+    box-shadow: 0 6px 20px rgba(132, 204, 22, 0.25);
   }
   .btn-lime:hover:not(:disabled) { filter: brightness(1.07); }
 
   .btn-grad {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
     color: #fff; border: none; font-weight: 800;
-    box-shadow: 0 6px 18px rgba(56, 189, 248, .25);
+    box-shadow: 0 6px 20px rgba(168, 85, 247, 0.28);
   }
+  .btn-grad:hover:not(:disabled) { filter: brightness(1.08); }
 
-  /* GENİŞ OYUN SAHNESİ */
   .card {
     background: var(--card); border: 1px solid var(--line);
     border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 12px;
@@ -184,7 +194,7 @@
   .btn:disabled { opacity: .42; cursor: not-allowed; }
   .btn.ok { background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; border: none; }
   .btn.warn { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border: none; }
-  .btn.danger { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; border: none; }
+  .btn.danger { background: linear-gradient(135deg, #f43f5e, #be123c); color: #fff; border: none; }
   .btn.soft { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
   .btn.sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
   .btn.active-chip {
@@ -197,6 +207,13 @@
     font-size: 13px; background: var(--card-soft); color: var(--text); outline: none;
   }
   .input:focus, .select:focus { border-color: var(--accent); }
+
+  /* OYUN ALTI HIZLI ODA KUTUSU */
+  .inline-room-box {
+    margin-top: 14px; padding: 12px 14px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(168,85,247,.12), rgba(34,211,238,.12));
+    border: 1px solid var(--accent-border);
+  }
 
   /* 1. OYUN: NE KADAR TAŞIR */
   .cat-tabs {
@@ -226,7 +243,7 @@
   }
   .mat-card:hover { border-color: var(--accent); transform: translateY(-1px); }
   .mat-card.selected {
-    background: linear-gradient(135deg, rgba(56,189,248,.18), rgba(129,140,248,.18));
+    background: linear-gradient(135deg, rgba(34,211,238,.18), rgba(168,85,247,.18));
     border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent);
   }
   .mat-icon { font-size: 26px; flex-shrink: 0; }
@@ -236,22 +253,22 @@
   .guess-bar {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 10px; padding: 12px 14px; border-radius: 14px;
-    background: linear-gradient(135deg, rgba(56,189,248,.09), rgba(129,140,248,.09));
+    background: linear-gradient(135deg, rgba(34,211,238,.1), rgba(168,85,247,.12));
     border: 1px solid var(--accent-border); margin-bottom: 12px;
   }
 
   .drop-arena {
     border: 2px dashed var(--line-strong);
-    background: radial-gradient(circle at 50% 85%, rgba(56,189,248,.12), rgba(129,140,248,.06), rgba(2,6,23,.65));
+    background: radial-gradient(circle at 50% 85%, rgba(34,211,238,.14), rgba(168,85,247,.08), rgba(7,9,19,.7));
     border-radius: 18px; padding: 14px; text-align: center;
     transition: border-color .18s ease, box-shadow .18s ease;
     position: relative; min-height: 260px; overflow: hidden;
     display: flex; flex-direction: column; align-items: center; justify-content: space-between;
   }
   [data-theme="light"] .drop-arena {
-    background: radial-gradient(circle at 50% 85%, rgba(37,99,235,.1), rgba(124,58,237,.05), #f1f5f9);
+    background: radial-gradient(circle at 50% 85%, rgba(8,145,178,.12), rgba(124,58,237,.06), #f1f5f9);
   }
-  .drop-arena.drag-over { border-color: var(--accent); box-shadow: inset 0 0 32px rgba(56,189,248,.25); }
+  .drop-arena.drag-over { border-color: var(--accent); box-shadow: inset 0 0 32px rgba(34,211,238,.25); }
   .drop-arena.broken { border-color: var(--bad); animation: arenaShake .38s ease; }
 
   @keyframes arenaShake {
@@ -272,11 +289,9 @@
   }
   .placed-plate {
     background: linear-gradient(180deg, #64748b 0%, #334155 50%, #0f172a 100%);
-    color: #f8fafc; font-weight: 900;
-    border-radius: 6px;
+    color: #f8fafc; font-weight: 900; border-radius: 6px;
     border-top: 1px solid #cbd5e1; border-bottom: 2px solid #020617;
-    box-shadow: 0 5px 12px rgba(0,0,0,.5);
-    display: grid; place-items: center;
+    box-shadow: 0 5px 12px rgba(0,0,0,.5); display: grid; place-items: center;
     animation: plateSlam .18s cubic-bezier(.2,.9,.3,1.2);
   }
   @keyframes plateSlam {
@@ -289,8 +304,7 @@
     border-radius: 14px; display: flex; flex-direction: column;
     align-items: center; justify-content: center;
     box-shadow: 0 14px 28px rgba(0,0,0,.5), inset 0 2px 5px rgba(255,255,255,.3);
-    transition: transform .16s ease, filter .2s ease;
-    z-index: 3; overflow: hidden;
+    transition: transform .16s ease, filter .2s ease; z-index: 3; overflow: hidden;
   }
   .specimen-visual .spec-emoji { font-size: 40px; line-height: 1.05; filter: drop-shadow(0 4px 8px rgba(0,0,0,.45)); }
   .specimen-visual .spec-label {
@@ -299,16 +313,16 @@
     max-width: 96%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
-  .tex-glass { background: linear-gradient(135deg, rgba(186,230,253,.58), rgba(56,189,248,.25) 50%, rgba(224,242,254,.6)); border: 2px solid rgba(186,230,253,.85); backdrop-filter: blur(5px); }
+  .tex-glass { background: linear-gradient(135deg, rgba(186,230,253,.58), rgba(34,211,238,.25) 50%, rgba(224,242,254,.6)); border: 2px solid rgba(186,230,253,.85); backdrop-filter: blur(5px); }
   .tex-ceramic { background: linear-gradient(135deg, #ffffff, #e2e8f0 60%, #cbd5e1); border: 2px solid #94a3b8; }
   .tex-paper { background: repeating-linear-gradient(90deg, #d97706, #d97706 7px, #b45309 7px, #b45309 14px); border: 2px solid #92400e; }
-  .tex-plastic { background: linear-gradient(135deg, #38bdf8, #2563eb); border: 2px solid #93c5fd; }
-  .tex-electro { background: linear-gradient(135deg, #1e293b, #0f172a); border: 2px solid #38bdf8; }
+  .tex-plastic { background: linear-gradient(135deg, #22d3ee, #2563eb); border: 2px solid #93c5fd; }
+  .tex-electro { background: linear-gradient(135deg, #1e293b, #0f172a); border: 2px solid #22d3ee; }
   .tex-wood { background: repeating-linear-gradient(0deg, #92400e, #92400e 6px, #78350f 6px, #78350f 12px); border: 2px solid #b45309; }
   .tex-concrete { background: linear-gradient(135deg, #9ca3af, #6b7280 55%, #4b5563); border: 2px solid #d1d5db; }
   .tex-stone { background: linear-gradient(135deg, #e5e7eb, #9ca3af 48%, #6b7280 52%, #d1d5db); border: 2px solid #f3f4f6; }
   .tex-auto { background: linear-gradient(135deg, #475569, #1e293b 50%, #334155); border: 2px solid #f59e0b; }
-  .tex-toy { background: linear-gradient(135deg, #ec4899, #8b5cf6); border: 2px solid #f9a8d4; }
+  .tex-toy { background: linear-gradient(135deg, #ec4899, #a855f7); border: 2px solid #f9a8d4; }
 
   .crack-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .15s ease; }
   .specimen-visual.stressed .crack-svg { opacity: 0.65; }
@@ -330,28 +344,21 @@
     100% { transform: translate(var(--dx), var(--dy)) rotate(260deg) scale(0.25); opacity: 0; }
   }
 
-  /* ORANTILI PLAKA RAFI (1 KG KÜÇÜK -> 1000 KG BÜYÜK) */
-  .plate-rack {
-    display: flex; flex-wrap: wrap; gap: 7px; justify-content: center;
-    align-items: center; margin-top: 12px;
-  }
+  .plate-rack { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; align-items: center; margin-top: 12px; }
   .weight-plate {
     user-select: none; touch-action: manipulation; cursor: grab;
     background: linear-gradient(180deg, #475569, #1e293b 65%, #0f172a 100%);
     color: #f8fafc; border: 1px solid #64748b; border-radius: 10px;
-    font-weight: 900; text-align: center;
-    box-shadow: 0 4px 12px rgba(0,0,0,.38);
-    transition: transform .12s ease, border-color .12s ease;
-    display: grid; place-items: center;
+    font-weight: 900; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,.38);
+    transition: transform .12s ease, border-color .12s ease; display: grid; place-items: center;
   }
   .weight-plate:hover { border-color: var(--accent); transform: translateY(-2px); }
   .weight-plate:active { transform: scale(0.95); }
 
   /* 2. OYUN: KÖR SIRALAMA */
   .blind-current-box {
-    background: linear-gradient(135deg, rgba(56,189,248,.16), rgba(129,140,248,.16));
-    border: 1px solid var(--accent-border);
-    border-radius: 15px; padding: 14px; text-align: center; margin-bottom: 12px;
+    background: linear-gradient(135deg, rgba(34,211,238,.16), rgba(168,85,247,.16));
+    border: 1px solid var(--accent-border); border-radius: 15px; padding: 14px; text-align: center; margin-bottom: 12px;
   }
   .blind-num { font-size: 40px; font-weight: 900; color: var(--accent); line-height: 1.05; }
   .slots-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
@@ -373,8 +380,7 @@
   }
   .flag-img {
     width: 215px; height: 143px; object-fit: cover; border-radius: 12px;
-    border: 1px solid var(--line-strong); box-shadow: 0 10px 24px rgba(0,0,0,.4);
-    display: inline-block;
+    border: 1px solid var(--line-strong); box-shadow: 0 10px 24px rgba(0,0,0,.4); display: inline-block;
   }
   .options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .opt-btn {
@@ -386,15 +392,12 @@
   .opt-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
   .opt-btn.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad-text); }
 
-  /* 4. OYUN: FARKLI SAYIYI BUL (4x4 -> 25x25 TAM SIĞAN KARE) */
+  /* 4. OYUN: FARKLI SAYIYI BUL */
   .odd-board-wrap {
     width: 100%; display: flex; justify-content: center; align-items: center;
-    background: var(--card-soft); border: 1px solid var(--line);
-    border-radius: 15px; padding: 10px;
+    background: var(--card-soft); border: 1px solid var(--line); border-radius: 15px; padding: 10px;
   }
-  .odd-grid {
-    display: grid; width: min(100%, 450px); aspect-ratio: 1 / 1; gap: 2px;
-  }
+  .odd-grid { display: grid; width: min(100%, 450px); aspect-ratio: 1 / 1; gap: 2px; }
   .odd-cell {
     border: 1px solid var(--line-strong); background: var(--card); color: var(--text);
     border-radius: 4px; font-weight: 800; cursor: pointer;
@@ -439,12 +442,12 @@
   .pill.bad { background: var(--bad-soft); color: var(--bad-text); border-color: var(--bad-border); }
 
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(2, 6, 23, .75); backdrop-filter: blur(4px);
+    position: fixed; inset: 0; background: rgba(2, 6, 23, .75); backdrop-filter: blur(5px);
     display: none; align-items: center; justify-content: center; padding: 12px; z-index: 50;
   }
   .modal-backdrop.open { display: flex; }
   .modal {
-    width: 100%; max-width: 720px; max-height: 86vh; overflow: auto;
+    width: 100%; max-width: 740px; max-height: 86vh; overflow: auto;
     background: var(--card); color: var(--text); border: 1px solid var(--line-strong);
     border-radius: 18px; padding: 18px; box-shadow: 0 24px 60px rgba(0,0,0,.55);
   }
@@ -466,30 +469,28 @@
 </head>
 <body>
 <div class="wrap">
-  <!-- ÜST BAR (AT BAKALIM: 1-2 TIK ANA MENÜ, 5 TIK ADMİN) -->
   <div class="topbar">
     <div id="brandLogoBtn" class="brand" title="Ana Menü (5 tık: Admin)">
       <div class="logo">▶</div>
       <div>
         <div class="title">AT BAKALIM</div>
-        <div class="subtitle">Tek ve Çok Oyunculu Modlar • Maks 100 Puan</div>
+        <div class="subtitle">Kodla veya Davetle Oda • Şifreli &amp; Gizli Odalar</div>
       </div>
     </div>
 
     <div class="top-actions">
       <span id="fbStatus" class="pill warn">Bağlanıyor...</span>
       <button id="openMobileBoardBtn" class="btn sm soft">🏆 Sıralama</button>
-      <button id="openRoomsBtn" class="btn sm soft">Odalar</button>
+      <button id="openRoomsBtn" class="btn sm soft">Odalar / Kodla Katıl</button>
       <button id="themeToggleBtn" class="btn sm">☀️ Açık Mod</button>
-      <button id="openAdminBtn" class="btn sm warn">Admin Paneli</button>
+      <button id="openAdminBtn" class="btn sm warn">Admin</button>
     </div>
   </div>
 
-  <!-- OYUNCU TAKMA AD ŞERİDİ -->
   <div class="nick-strip">
     <div>
       <strong style="font-size:13.5px;">Oyuncu Takma Adın</strong>
-      <div class="muted">Girdiğin tüm modlarda ve günlük sıralamada bu isim görünür.</div>
+      <div class="muted">Girdiğin tüm modlarda, odalarda ve günlük sıralamada görünür.</div>
     </div>
     <input id="playerNameInput" class="input" style="width:210px;" maxlength="20" placeholder="Adını yaz (Örn. Demir)" />
   </div>
@@ -498,13 +499,14 @@
     Bu oyuncu adı (<strong id="bannedNameText">-</strong>) engellenmiş. Farklı bir ad girerek devam edebilirsin.
   </div>
 
-  <!-- ODA AKTİF BARI -->
   <div id="roomBanner" class="card hidden" style="padding:10px 14px; background:var(--accent-soft); border-color:var(--accent-border);">
     <div class="row" style="justify-content:space-between;">
       <div class="row">
-        <span class="pill live">ODA</span>
+        <span class="pill live">ODA AKTİF</span>
         <strong id="roomCodeLabel">-</strong>
+        <span id="roomJoinCodeBadge" class="pill">Kod: -</span>
         <span id="roomRoundLabel" class="pill">Tur 1/5</span>
+        <button id="copyRoomInviteBtn" class="btn sm soft">🔗 Davet Linki</button>
       </div>
       <div class="row">
         <span id="roomPlayersLive" class="muted"></span>
@@ -514,10 +516,9 @@
     </div>
   </div>
 
-  <!-- ==================== ANA MENÜ ==================== -->
+  <!-- ANA MENÜ -->
   <div id="homeMenuView" class="hub-layout">
     <div class="hub-cards">
-      <!-- 1. KART: NE KADAR TAŞIR? -->
       <div class="game-hub-card">
         <div>
           <div class="hub-card-top">
@@ -525,7 +526,7 @@
               <div class="hub-icon-box">⚖️</div>
               <div>
                 <h3 class="hub-title">Ne Kadar Taşır?</h3>
-                <p class="hub-desc">100 farklı eşyanın kaç kg yükte kırılacağını tahmin et, plakaları üstüne yükle.</p>
+                <p class="hub-desc">100 eşyanın kırılma eşiğini tahmin et, orantılı plakaları yükle.</p>
               </div>
             </div>
             <span class="pill">100 Eşya • Maks 100p</span>
@@ -533,11 +534,10 @@
         </div>
         <div class="hub-actions">
           <button id="hubWeightSoloBtn" class="btn btn-lime">Tek Başına Oyna</button>
-          <button id="hubWeightRoomBtn" class="btn btn-grad">Arkadaşlarla Oda Kur</button>
+          <button id="hubWeightRoomBtn" class="btn btn-grad">Oda Kur / Kodla Katıl</button>
         </div>
       </div>
 
-      <!-- 2. KART: 10 KUTU SIRALAMA -->
       <div class="game-hub-card">
         <div>
           <div class="hub-card-top">
@@ -545,7 +545,7 @@
               <div class="hub-icon-box">🔢</div>
               <div>
                 <h3 class="hub-title">10 Kutu Kör Sıralama</h3>
-                <p class="hub-desc">Gelen rastgele sayıları 10 kutuya küçükten büyüğe yerleştir. 10 kutu = 100 puan!</p>
+                <p class="hub-desc">Gelen sayıları 10 kutuya küçükten büyüğe diz. 10 kutu = 100 puan!</p>
               </div>
             </div>
             <span class="pill">1–100 • 100p</span>
@@ -557,7 +557,6 @@
         </div>
       </div>
 
-      <!-- 3. KART: BAYRAK BİLMECE -->
       <div class="game-hub-card">
         <div>
           <div class="hub-card-top">
@@ -565,7 +564,7 @@
               <div class="hub-icon-box">🌍</div>
               <div>
                 <h3 class="hub-title">Bayrak Bilmece</h3>
-                <p class="hub-desc">Kolay, Orta, Zor veya Rastgele modda 10 saniyede bayrağı bil, 100 puan kazan.</p>
+                <p class="hub-desc">Kolay, Orta, Zor veya Rastgele modda 10 saniyede bayrağı bil.</p>
               </div>
             </div>
             <span class="pill">10 sn • Maks 100p</span>
@@ -582,7 +581,6 @@
         </div>
       </div>
 
-      <!-- 4. KART: FARKLI SAYIYI BUL -->
       <div class="game-hub-card">
         <div>
           <div class="hub-card-top">
@@ -590,7 +588,7 @@
               <div class="hub-icon-box">🔍</div>
               <div>
                 <h3 class="hub-title">Farklı Sayıyı Bul</h3>
-                <p class="hub-desc">4×4'ten 25×25'e kadar ters/farklı sayıyı 15 saniyede yakala. Her tur maks 100 puan!</p>
+                <p class="hub-desc">4×4'ten 25×25'e kadar ters/farklı sayıyı 15 saniyede yakala.</p>
               </div>
             </div>
             <span class="pill">4×4 → 25×25</span>
@@ -602,7 +600,6 @@
       </div>
     </div>
 
-    <!-- SAĞ PANEL: BUGÜNÜN EN İYİLERİ -->
     <div class="card desktop-board-card">
       <div class="card-head">
         <h2 class="card-title">🏆 Bugünün En İyileri</h2>
@@ -612,7 +609,7 @@
     </div>
   </div>
 
-  <!-- ==================== GENİŞ OYUN SAHNESİ ==================== -->
+  <!-- GENİŞ OYUN SAHNESİ -->
   <div id="gameStageView" class="hidden">
     <div class="card">
       <div class="card-head">
@@ -645,7 +642,7 @@
         <div class="guess-bar">
           <div>
             <strong id="selectedMatTitle" style="font-size:14.5px;">-</strong>
-            <div id="selectedMatDesc" class="muted">Kaç kg yükte kırılacağını tahmin et (Maks 100p + ekstra bonus).</div>
+            <div id="selectedMatDesc" class="muted">Kaç kg yükte kırılacağını tahmin et (Maks 100p + bonus).</div>
           </div>
           <div class="row">
             <input id="weightGuessInput" type="number" min="1" max="10000" class="input" style="width:135px;" placeholder="Tahmin (kg)" />
@@ -727,7 +724,7 @@
         <div id="flagOptions" class="options"></div>
       </div>
 
-      <!-- 4. OYUN: FARKLI SAYIYI BUL (4x4 -> 25x25) -->
+      <!-- 4. OYUN: FARKLI SAYIYI BUL -->
       <div id="gameOddOne" class="hidden">
         <div class="row" style="justify-content:space-between; margin-bottom:10px;">
           <div class="row">
@@ -739,6 +736,29 @@
 
         <div class="odd-board-wrap">
           <div id="oddGrid" class="odd-grid"></div>
+        </div>
+      </div>
+
+      <!-- OYUN ALTINDA HIZLI ODA KURMA / KODLA KATILMA BARI (1. ve 3. OYUN İÇİN) -->
+      <div id="inlineRoomBar" class="inline-room-box hidden">
+        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+          <strong style="font-size:13px;">🎮 Arkadaşlarınla Oda Kur veya Kodla Katıl</strong>
+          <button id="inlineOpenRoomsModalBtn" class="btn sm soft">Tüm Odaları Gör</button>
+        </div>
+        <div class="row">
+          <input id="quickRoomNameInp" class="input" style="flex:1; min-width:130px;" maxlength="24" placeholder="Oda adı" />
+          <select id="quickRoomVisSel" class="select">
+            <option value="public">Herkese Açık</option>
+            <option value="password">Şifreli Oda</option>
+            <option value="hidden">Gizli (Listede Görünmez)</option>
+          </select>
+          <input id="quickRoomPassInp" type="password" class="input" style="width:110px;" maxlength="16" placeholder="Şifre" />
+          <button id="quickCreateRoomBtn" class="btn btn-grad sm">Oda Kur</button>
+        </div>
+        <div class="row" style="margin-top:8px;">
+          <input id="quickJoinCodeInp" class="input" style="width:135px; text-transform:uppercase;" maxlength="8" placeholder="Oda Kodu (Örn: A9K4M2)" />
+          <input id="quickJoinPassInp" type="password" class="input" style="width:110px;" maxlength="16" placeholder="Oda Şifresi" />
+          <button id="quickJoinCodeBtn" class="btn btn-lime sm">Kodla Katıl</button>
         </div>
       </div>
 
@@ -765,8 +785,10 @@
       <h3 style="margin:0; font-size:16px;">Çok Oyunculu Odalar</h3>
       <button id="closeRoomsBtn" class="btn sm">Kapat</button>
     </div>
-    <div class="row">
-      <input id="newRoomName" class="input" style="flex:1; min-width:140px;" maxlength="28" placeholder="Oda adı" />
+
+    <strong>Yeni Oda Kur</strong>
+    <div class="row" style="margin-top:6px;">
+      <input id="newRoomName" class="input" style="flex:1; min-width:130px;" maxlength="28" placeholder="Oda adı" />
       <select id="newRoomMode" class="select">
         <option value="weight">1. Ne Kadar Taşır?</option>
         <option value="flag">3. Bayrak Bilmece</option>
@@ -777,11 +799,28 @@
         <option value="medium">Bayrak: Orta</option>
         <option value="hard">Bayrak: Zor</option>
       </select>
+    </div>
+    <div class="row" style="margin-top:7px;">
+      <select id="newRoomVisibility" class="select">
+        <option value="public">Herkese Açık</option>
+        <option value="password">Şifreli Oda</option>
+        <option value="hidden">Gizli Oda (Listede Görünmez)</option>
+      </select>
+      <input id="newRoomPassword" type="password" class="input" style="width:140px;" maxlength="16" placeholder="Şifre (opsiyonel)" />
       <button id="createRoomBtn" class="btn btn-grad sm">Oda Kur</button>
     </div>
+
+    <div class="divider"></div>
+    <strong>Kod veya Davet Linki ile Katıl (Gizli &amp; Şifreli Odalar Dahil)</strong>
+    <div class="row" style="margin-top:6px;">
+      <input id="modalJoinCodeInput" class="input" style="width:150px; text-transform:uppercase;" maxlength="8" placeholder="6 Haneli Kod" />
+      <input id="modalJoinPassInput" type="password" class="input" style="width:140px;" maxlength="16" placeholder="Şifre varsa gir" />
+      <button id="modalJoinCodeBtn" class="btn btn-lime sm">Odaya Katıl</button>
+    </div>
+
     <div class="divider"></div>
     <div class="row" style="justify-content:space-between;">
-      <strong>Aktif Odalar</strong>
+      <strong>Herkese Açık Odalar</strong>
       <button id="refreshRoomsBtn" class="btn sm">Yenile</button>
     </div>
     <div id="roomsList" class="room-list"><div class="muted">Yükleniyor...</div></div>
@@ -825,7 +864,7 @@
       </div>
       <div id="adminBanList" class="room-list"></div>
       <div class="divider"></div>
-      <strong>Odalar</strong>
+      <strong>Tüm Odalar (Gizli Dahil)</strong>
       <div id="adminRoomsList" class="room-list"></div>
       <div class="divider"></div>
       <strong>Günlük Skorlar</strong>
@@ -973,45 +1012,34 @@ const CATEGORY_TEXTURE = {
   "Cam eşyalar": { cls: "tex-glass", shard: "#bae6fd" },
   "Seramik eşyalar": { cls: "tex-ceramic", shard: "#e2e8f0" },
   "Ambalaj ve kâğıt": { cls: "tex-paper", shard: "#d97706" },
-  "Plastik eşyalar": { cls: "tex-plastic", shard: "#60a5fa" },
-  "Elektronik eşyalar": { cls: "tex-electro", shard: "#38bdf8" },
+  "Plastik eşyalar": { cls: "tex-plastic", shard: "#22d3ee" },
+  "Elektronik eşyalar": { cls: "tex-electro", shard: "#22d3ee" },
   "Ahşap eşyalar": { cls: "tex-wood", shard: "#b45309" },
   "Yapı malzemeleri": { cls: "tex-concrete", shard: "#9ca3af" },
   "Taş ve karo": { cls: "tex-stone", shard: "#d1d5db" },
   "Otomotiv parçaları": { cls: "tex-auto", shard: "#f59e0b" },
-  "Oyuncaklar": { cls: "tex-toy", shard: "#f472b6" }
+  "Oyuncaklar": { cls: "tex-toy", shard: "#ec4899" }
 };
 
 const MATERIALS = itemGroups
-  .join("\n")
-  .split("\n")
-  .map(l => l.trim())
-  .filter(Boolean)
+  .join("\n").split("\n").map(l => l.trim()).filter(Boolean)
   .map((line, idx) => {
     const [name, category, icon, weightStr, note] = line.split("|");
-    return {
-      id: `mat_${idx + 1}`,
-      name: name.trim(),
-      category: category.trim(),
-      icon: icon.trim(),
-      breakWeight: Number(weightStr.trim()),
-      note: note.trim()
-    };
+    return { id: `mat_${idx + 1}`, name: name.trim(), category: category.trim(), icon: icon.trim(), breakWeight: Number(weightStr.trim()), note: note.trim() };
   });
 
 const CATEGORIES = ["Tümü", ...Array.from(new Set(MATERIALS.map(m => m.category)))];
 
-// Plaka boyutları ağırlığına göre orantılı: 1 kg küçük, 1000 kg çok daha geniş ve kalın
 const WEIGHT_PLATES = [
-  { kg: 1,    w: 44,  h: 22, font: 10 },
-  { kg: 2,    w: 50,  h: 24, font: 10.5 },
-  { kg: 5,    w: 58,  h: 26, font: 11 },
-  { kg: 10,   w: 68,  h: 28, font: 11.5 },
-  { kg: 25,   w: 80,  h: 30, font: 12 },
-  { kg: 50,   w: 94,  h: 32, font: 12.5 },
-  { kg: 100,  w: 110, h: 35, font: 13 },
-  { kg: 250,  w: 128, h: 38, font: 13.5 },
-  { kg: 500,  w: 148, h: 41, font: 14 },
+  { kg: 1, w: 44, h: 22, font: 10 },
+  { kg: 2, w: 50, h: 24, font: 10.5 },
+  { kg: 5, w: 58, h: 26, font: 11 },
+  { kg: 10, w: 68, h: 28, font: 11.5 },
+  { kg: 25, w: 80, h: 30, font: 12 },
+  { kg: 50, w: 94, h: 32, font: 12.5 },
+  { kg: 100, w: 110, h: 35, font: 13 },
+  { kg: 250, w: 128, h: 38, font: 13.5 },
+  { kg: 500, w: 148, h: 41, font: 14 },
   { kg: 1000, w: 170, h: 44, font: 14.5 }
 ];
 
@@ -1097,7 +1125,10 @@ const authPromise = (async function initFirebase() {
   }
 })();
 function ensureAuth() { return authPromise; }
-ensureAuth().then(ok => { if (ok) subscribeLeaderboard(); });
+ensureAuth().then(ok => {
+  if (ok) subscribeLeaderboard();
+  checkInviteUrlRoom();
+});
 
 /* ==================== YARDIMCILAR & BAN ==================== */
 function todayKey() {
@@ -1111,6 +1142,12 @@ function shuffle(arr) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
+}
+function generateJoinCode() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let code = "";
+  for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+  return code;
 }
 
 function getLocalBannedNames() { try { return JSON.parse(localStorage.getItem("atbakalim_banned_names") || "{}"); } catch (_) { return {}; } }
@@ -1167,7 +1204,6 @@ function clearFeedback() {
   box.textContent = ""; box.className = "feedback";
 }
 
-// Ortak 100 tabanlı puan ekleyici: basePts (0-100) + opsiyonel ekstra bilmece bonusu (0-100)
 function addPoints(basePts, extraBonus = 0, isSuccess = true, modeTag = state.mode) {
   const cappedBase = Math.max(0, Math.min(100, Math.round(basePts)));
   const cappedBonus = Math.max(0, Math.min(100, Math.round(extraBonus)));
@@ -1179,7 +1215,7 @@ function addPoints(basePts, extraBonus = 0, isSuccess = true, modeTag = state.mo
   if (state.roomId && state.roomData) submitRoomScore(total, isSuccess);
 }
 
-/* ==================== ANA MENÜ & LOGO 1-2 / 5 TIK KONTROLÜ ==================== */
+/* ==================== ANA MENÜ & LOGO TIKLAMA ==================== */
 function showHomeMenu() {
   clearAllTimers();
   state.view = "home";
@@ -1206,6 +1242,9 @@ function openGameMode(newMode, fromRoom = false) {
   document.getElementById("gameFlag").classList.toggle("hidden", newMode !== "flag");
   document.getElementById("gameOddOne").classList.toggle("hidden", newMode !== "oddone");
 
+  // 1. ve 3. oyunun altında oda kurma / kodla katılma barını göster
+  document.getElementById("inlineRoomBar").classList.toggle("hidden", !(newMode === "weight" || newMode === "flag"));
+
   if (!fromRoom && state.roomId && state.roomData && state.roomData.mode !== newMode) leaveRoom();
 
   if (newMode === "weight") initWeightGame();
@@ -1216,7 +1255,6 @@ function openGameMode(newMode, fromRoom = false) {
 
 document.getElementById("backToMenuBtn").addEventListener("click", showHomeMenu);
 
-// AT BAKALIM yazısına 1-2 tık Ana Menü, 5 tık Admin Paneli
 let brandClickCount = 0;
 let brandClickTimer = null;
 document.getElementById("brandLogoBtn").addEventListener("click", () => {
@@ -1236,7 +1274,6 @@ document.getElementById("brandLogoBtn").addEventListener("click", () => {
   }, 450);
 });
 
-// Ana Menü Kısayol Butonları
 document.getElementById("hubWeightSoloBtn").addEventListener("click", () => openGameMode("weight"));
 document.getElementById("hubWeightRoomBtn").addEventListener("click", () => {
   document.getElementById("newRoomMode").value = "weight";
@@ -1300,24 +1337,19 @@ function renderMaterialList() {
 }
 
 function initWeightGame(forcedMatId = null) {
-  renderCategoryTabs();
-  renderMaterialList();
-
+  renderCategoryTabs(); renderMaterialList();
   const rack = document.getElementById("plateRack");
   rack.innerHTML = "";
   WEIGHT_PLATES.forEach(pl => {
     const plate = document.createElement("div");
     plate.className = "weight-plate";
     plate.draggable = true;
-    plate.style.width = `${pl.w}px`;
-    plate.style.height = `${pl.h}px`;
-    plate.style.fontSize = `${pl.font}px`;
+    plate.style.width = `${pl.w}px`; plate.style.height = `${pl.h}px`; plate.style.fontSize = `${pl.font}px`;
     plate.textContent = `+${pl.kg}kg`;
     plate.addEventListener("dragstart", e => e.dataTransfer.setData("text/plain", String(pl.kg)));
     plate.addEventListener("click", () => dropPlateOnMaterial(pl.kg));
     rack.appendChild(plate);
   });
-
   selectMaterial(forcedMatId || weightState.selectedMat?.id || MATERIALS[0].id);
 }
 
@@ -1325,9 +1357,7 @@ document.getElementById("randomMatBtn").addEventListener("click", () => {
   if (state.roomId && !state.isRoomHost) return;
   const pool = MATERIALS.filter(m => m.id !== weightState.selectedMat?.id);
   const pick = pool[Math.floor(Math.random() * pool.length)];
-  weightState.activeCategory = "Tümü";
-  renderCategoryTabs();
-  selectMaterial(pick.id);
+  weightState.activeCategory = "Tümü"; renderCategoryTabs(); selectMaterial(pick.id);
 });
 
 function selectMaterial(matId) {
@@ -1335,7 +1365,6 @@ function selectMaterial(matId) {
   weightState.selectedMat = found;
   weightState.guessLocked = false; weightState.guessValue = 0;
   weightState.currentLoad = 0; weightState.broken = false; weightState.finished = false;
-
   renderMaterialList();
 
   document.getElementById("selectedMatTitle").textContent = `${found.icon} ${found.name} (${found.category})`;
@@ -1357,8 +1386,7 @@ function selectMaterial(matId) {
 
   document.getElementById("dropArena").classList.remove("broken", "drag-over");
   document.getElementById("finishWeightTestBtn").disabled = true;
-  clearFeedback();
-  updateStatsUI("Tahmin");
+  clearFeedback(); updateStatsUI("Tahmin");
 }
 
 document.getElementById("lockGuessBtn").addEventListener("click", () => {
@@ -1370,8 +1398,7 @@ document.getElementById("lockGuessBtn").addEventListener("click", () => {
   document.getElementById("guessStatusBadge").textContent = `Tahmin: ${weightState.guessValue} kg`;
   document.getElementById("guessStatusBadge").className = "pill live";
   document.getElementById("finishWeightTestBtn").disabled = false;
-  clearFeedback();
-  updateStatsUI("Yükle");
+  clearFeedback(); updateStatsUI("Yükle");
 });
 
 const dropArena = document.getElementById("dropArena");
@@ -1387,15 +1414,13 @@ function spawnShatterEffect(color) {
   const arena = document.getElementById("dropArena");
   for (let i = 0; i < 18; i++) {
     const p = document.createElement("span");
-    p.className = "shatter-particle";
-    p.style.background = color;
+    p.className = "shatter-particle"; p.style.background = color;
     p.style.left = "50%"; p.style.bottom = "54px";
     const angle = (Math.PI * 2 * i) / 18;
     const dist = 50 + Math.random() * 80;
     p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
     p.style.setProperty("--dy", `${Math.sin(angle) * dist - 22}px`);
-    arena.appendChild(p);
-    setTimeout(() => p.remove(), 620);
+    arena.appendChild(p); setTimeout(() => p.remove(), 620);
   }
 }
 
@@ -1421,15 +1446,9 @@ function dropPlateOnMaterial(kg) {
   const ratio = weightState.currentLoad / limit;
   const vis = document.getElementById("specimenVisual");
 
-  if (ratio >= 0.7 && ratio < 1) {
-    vis.classList.add("stressed");
-    vis.style.transform = "scaleY(0.94)";
-  }
-
+  if (ratio >= 0.7 && ratio < 1) { vis.classList.add("stressed"); vis.style.transform = "scaleY(0.94)"; }
   if (weightState.currentLoad >= limit) {
-    weightState.broken = true;
-    vis.classList.remove("stressed");
-    vis.classList.add("cracked");
+    weightState.broken = true; vis.classList.remove("stressed"); vis.classList.add("cracked");
     document.getElementById("specLabel").textContent = `KIRILDI! (${limit} kg)`;
     dropArena.classList.add("broken");
     const tex = CATEGORY_TEXTURE[weightState.selectedMat.category] || { shard: "#cbd5e1" };
@@ -1443,7 +1462,6 @@ document.getElementById("finishWeightTestBtn").addEventListener("click", () => {
 });
 document.getElementById("resetWeightRoundBtn").addEventListener("click", () => selectMaterial(weightState.selectedMat.id));
 
-// Adil 100 üzerinden puanlama: örn. eşik 20 kg, tahmin 15 kg -> |20-15|/20 = %25 sapma -> %75 yaklaşma = 75 puan
 function finalizeWeightScore() {
   if (weightState.finished) return;
   weightState.finished = true;
@@ -1454,12 +1472,11 @@ function finalizeWeightScore() {
   const diff = Math.abs(limit - guess);
   const accuracy = Math.max(0, 1 - diff / limit);
 
-  const basePts = Math.round(accuracy * 100); // Maks 100 puan
+  const basePts = Math.round(accuracy * 100);
   const isExact = diff === 0;
   const extraBonus = isExact ? 100 : (state.streak >= 2 && accuracy >= 0.8 ? 25 : 0);
 
-  state.round += 1;
-  updateStatsUI("Bitti");
+  state.round += 1; updateStatsUI("Bitti");
 
   if (isExact) {
     showFeedback(`TAM İSABET! Eşik ${limit} kg -> 100 puan + 100 ekstra bilmece bonusu = +200 puan!`, "ok");
@@ -1492,29 +1509,22 @@ document.getElementById("blindRange100Btn").addEventListener("click", () => {
 document.getElementById("newBlindGameBtn").addEventListener("click", startBlindGame);
 
 function startBlindGame() {
-  clearFeedback();
-  blindState.slots = Array(10).fill(null);
-  blindState.usedNumbers = new Set();
-  blindState.gameOver = false;
-  drawNextBlindNumber();
-  renderBlindSlots();
-  updateStatsUI(`1-${blindState.maxRange}`);
+  clearFeedback(); blindState.slots = Array(10).fill(null); blindState.usedNumbers = new Set(); blindState.gameOver = false;
+  drawNextBlindNumber(); renderBlindSlots(); updateStatsUI(`1-${blindState.maxRange}`);
 }
 
 function drawNextBlindNumber() {
   let c;
   do { c = Math.floor(Math.random() * blindState.maxRange) + 1; } while (blindState.usedNumbers.has(c));
-  blindState.usedNumbers.add(c);
-  blindState.currentNum = c;
+  blindState.usedNumbers.add(c); blindState.currentNum = c;
   document.getElementById("blindIncomingNum").textContent = c;
 
   if (!blindState.slots.some((_, idx) => isValidBlindPlacement(idx, c))) {
     blindState.gameOver = true;
     const placed = blindState.slots.filter(v => v !== null).length;
-    const pts = placed * 10; // 10 kutu = 100 puan
+    const pts = placed * 10;
     showFeedback(`ELENDİN! ${c} araya sığmıyor (${placed}/10 kutu -> +${pts} puan).`, "bad");
-    addPoints(pts, 0, false, "blind");
-    renderBlindSlots(true);
+    addPoints(pts, 0, false, "blind"); renderBlindSlots(true);
   }
 }
 
@@ -1526,8 +1536,7 @@ function isValidBlindPlacement(idx, num) {
 }
 
 function renderBlindSlots(highlightBlocked = false) {
-  const grid = document.getElementById("blindSlotsGrid");
-  grid.innerHTML = "";
+  const grid = document.getElementById("blindSlotsGrid"); grid.innerHTML = "";
   blindState.slots.forEach((val, idx) => {
     const btn = document.createElement("button");
     btn.className = `slot-btn ${val !== null ? "filled" : ""}`;
@@ -1547,9 +1556,7 @@ function handleBlindSlotClick(idx) {
     const placed = blindState.slots.filter(v => v !== null).length;
     const pts = placed * 8;
     showFeedback(`YANLIŞ KUTU! ${num} sayısını ${idx + 1}. kutuya koyunca sıra bozuldu (+${pts} puan).`, "bad");
-    renderBlindSlots(true);
-    addPoints(pts, 0, false, "blind");
-    return;
+    renderBlindSlots(true); addPoints(pts, 0, false, "blind"); return;
   }
   blindState.slots[idx] = num;
   if (blindState.slots.filter(v => v !== null).length === 10) {
@@ -1557,13 +1564,12 @@ function handleBlindSlotClick(idx) {
     const bonus = blindState.maxRange === 100 ? 100 : 0;
     document.getElementById("blindIncomingNum").textContent = "TAMAM!";
     showFeedback(`10 KUTU TAMAMLANDI! +100 puan${bonus ? " + 100 ekstra bilmece bonusu!" : "!"}`, "ok");
-    state.round += 1; addPoints(100, bonus, true, "blind");
-    return;
+    state.round += 1; addPoints(100, bonus, true, "blind"); return;
   }
   drawNextBlindNumber(); renderBlindSlots();
 }
 
-/* ==================== 3. OYUN: BAYRAK BİLMECE (10 SN, MAKS 100 PUAN) ==================== */
+/* ==================== 3. OYUN: BAYRAK BİLMECE ==================== */
 const flagState = { difficulty: "easy", target: null, options: [], answered: false };
 
 document.querySelectorAll(".flag-diff-btn").forEach(btn => {
@@ -1601,8 +1607,7 @@ function nextFlagQuestion(forcedCode = null) {
   document.getElementById("flagDiffTag").textContent = `${diffNames[flagState.difficulty]} • 10 sn • Maks 100p`;
   document.getElementById("flagImg").src = `https://flagcdn.com/w320/${target.code.toLowerCase()}.png`;
 
-  const optBox = document.getElementById("flagOptions");
-  optBox.innerHTML = "";
+  const optBox = document.getElementById("flagOptions"); optBox.innerHTML = "";
   flagState.options.forEach(item => {
     const btn = document.createElement("button");
     btn.className = "opt-btn"; btn.dataset.code = item.code; btn.textContent = item.name;
@@ -1621,20 +1626,15 @@ function nextFlagQuestion(forcedCode = null) {
 function handleFlagTimeout() {
   if (flagState.answered) return;
   flagState.answered = true;
-  document.querySelectorAll("#flagOptions .opt-btn").forEach(b => {
-    b.disabled = true; if (b.dataset.code === flagState.target.code) b.classList.add("correct");
-  });
+  document.querySelectorAll("#flagOptions .opt-btn").forEach(b => { b.disabled = true; if (b.dataset.code === flagState.target.code) b.classList.add("correct"); });
   showFeedback(`Süre doldu! Doğru: ${flagState.target.name}`, "bad");
-  addPoints(0, 0, false, "flag");
-  scheduleFlagAutoAdvance();
+  addPoints(0, 0, false, "flag"); scheduleFlagAutoAdvance();
 }
 
 function evaluateFlagAnswer(isCorrect, clickedBtn) {
   if (flagState.answered) return;
   flagState.answered = true; clearInterval(state.timerId);
-  document.querySelectorAll("#flagOptions .opt-btn").forEach(b => {
-    b.disabled = true; if (b.dataset.code === flagState.target.code) b.classList.add("correct");
-  });
+  document.querySelectorAll("#flagOptions .opt-btn").forEach(b => { b.disabled = true; if (b.dataset.code === flagState.target.code) b.classList.add("correct"); });
   if (isCorrect) {
     const pts = Math.min(100, 60 + state.timeLeft * 4);
     const extra = flagState.difficulty === "hard" ? 50 : (flagState.difficulty === "medium" ? 25 : 0);
@@ -1655,7 +1655,7 @@ function scheduleFlagAutoAdvance() {
   }
 }
 
-/* ==================== 4. OYUN: FARKLI SAYIYI BUL (4x4 -> 25x25) ==================== */
+/* ==================== 4. OYUN: FARKLI SAYIYI BUL ==================== */
 const oddState = { size: 4, locked: false };
 document.getElementById("restartOddBtn").addEventListener("click", () => startOddOneGame(true));
 
@@ -1671,16 +1671,12 @@ function startOddOneGame(resetTo4 = false) {
   if (resetTo4) oddState.size = 4;
   oddState.locked = false;
 
-  const size = oddState.size;
-  const totalCells = size * size;
-  const oddIndex = Math.floor(Math.random() * totalCells);
+  const size = oddState.size, totalCells = size * size, oddIndex = Math.floor(Math.random() * totalCells);
   const pair = generateMirrorNumberPair();
-
   document.getElementById("oddGridSizePill").textContent = `${size} × ${size}`;
   document.getElementById("oddPairPill").textContent = `${pair.base} içinde ${pair.odd}`;
 
-  const grid = document.getElementById("oddGrid");
-  grid.innerHTML = "";
+  const grid = document.getElementById("oddGrid"); grid.innerHTML = "";
   grid.style.gridTemplateColumns = `repeat(${size}, minmax(0, 1fr))`;
   grid.style.gridTemplateRows = `repeat(${size}, minmax(0, 1fr))`;
   grid.style.gap = size >= 18 ? "1px" : "2px";
@@ -1691,8 +1687,7 @@ function startOddOneGame(resetTo4 = false) {
 
   for (let i = 0; i < totalCells; i++) {
     const btn = document.createElement("button");
-    btn.className = "odd-cell";
-    btn.style.fontSize = fontSize;
+    btn.className = "odd-cell"; btn.style.fontSize = fontSize;
     btn.textContent = i === oddIndex ? pair.odd : pair.base;
     btn.addEventListener("click", () => handleOddCellClick(i === oddIndex, btn, oddIndex));
     grid.appendChild(btn);
@@ -1704,10 +1699,8 @@ function startOddOneGame(resetTo4 = false) {
     state.timeLeft -= 1; updateStatsUI(`${Math.max(0, state.timeLeft)}s`);
     if (state.timeLeft <= 0) {
       clearInterval(state.timerId); oddState.locked = true;
-      const cells = grid.querySelectorAll(".odd-cell");
-      if (cells[oddIndex]) cells[oddIndex].classList.add("found-ok");
-      showFeedback(`15 sn doldu! ${size}×${size} aşamasında elendin.`, "bad");
-      addPoints(0, 0, false, "oddone");
+      const cells = grid.querySelectorAll(".odd-cell"); if (cells[oddIndex]) cells[oddIndex].classList.add("found-ok");
+      showFeedback(`15 sn doldu! ${size}×${size} aşamasında elendin.`, "bad"); addPoints(0, 0, false, "oddone");
     }
   }, 1000);
 }
@@ -1721,19 +1714,14 @@ function handleOddCellClick(isOdd, clickedBtn, oddIndex) {
     const pts = Math.min(100, 40 + state.timeLeft * 4);
     const extra = oddState.size >= 20 ? 100 : (oddState.size >= 12 ? 25 : 0);
     addPoints(pts, extra, true, "oddone");
-    if (oddState.size >= 25) {
-      showFeedback(`EFSANE! 25×25 tamamlandı (+${pts}p + 100 bonus)!`, "ok");
-      return;
-    }
-    const prev = oddState.size;
-    oddState.size += 1; state.round += 1;
+    if (oddState.size >= 25) { showFeedback(`EFSANE! 25×25 tamamlandı (+${pts}p + 100 bonus)!`, "ok"); return; }
+    const prev = oddState.size; oddState.size += 1; state.round += 1;
     showFeedback(`${prev}×${prev} geçildi (+${pts}p${extra ? ` + ${extra} bonus` : ""})! Sıradaki: ${oddState.size}×${oddState.size}`, "ok");
     state.autoNextTimer = setTimeout(() => startOddOneGame(false), 850);
   } else {
     clickedBtn.classList.add("found-bad");
     if (cells[oddIndex]) cells[oddIndex].classList.add("found-ok");
-    showFeedback(`Yanlış! ${oddState.size}×${oddState.size} aşamasında elendin.`, "bad");
-    addPoints(0, 0, false, "oddone");
+    showFeedback(`Yanlış! ${oddState.size}×${oddState.size} aşamasında elendin.`, "bad"); addPoints(0, 0, false, "oddone");
   }
 }
 
@@ -1751,8 +1739,7 @@ async function saveScoreToLeaderboard(lastModeTag = state.mode) {
   const idx = localList.findIndex(x => normalizeName(x.name) === normalizeName(name));
   if (idx >= 0) { if (entry.score >= (localList[idx].score || 0)) localList[idx] = entry; } else localList.push(entry);
   localList.sort((a, b) => (b.score || 0) - (a.score || 0) || (b.correct || 0) - (a.correct || 0));
-  saveLocalLeaderboard(localList.slice(0, 30));
-  renderLeaderboard(localList);
+  saveLocalLeaderboard(localList.slice(0, 30)); renderLeaderboard(localList);
 
   await ensureAuth();
   if (firebaseReady && db) {
@@ -1789,8 +1776,7 @@ async function subscribeLeaderboard() {
       const val = snap.val();
       if (!val) { renderLeaderboard(getLocalLeaderboard()); return; }
       const arr = Object.entries(val).map(([k, v]) => ({ ...v, _key: k })).sort((a, b) => (b.score || 0) - (a.score || 0) || (b.correct || 0) - (a.correct || 0));
-      renderLeaderboard(arr);
-      if (isAdminLoggedIn) refreshAdminStats();
+      renderLeaderboard(arr); if (isAdminLoggedIn) refreshAdminStats();
     });
     db.ref("bannedNames").on("value", snap => {
       remoteBannedNames = snap.val() || {}; syncBanUIForCurrentPlayer(); renderLeaderboard(latestLeaderboardList);
@@ -1798,53 +1784,172 @@ async function subscribeLeaderboard() {
   }
 }
 
-/* ==================== MODALLAR ==================== */
+/* ==================== ODALAR: KOD, ŞİFRE, GİZLİ ODA & DAVET LİNKİ ==================== */
 const mobileBoardModal = document.getElementById("mobileBoardModal");
 document.getElementById("openMobileBoardBtn").addEventListener("click", () => { renderLeaderboard(latestLeaderboardList); mobileBoardModal.classList.add("open"); });
 document.getElementById("closeMobileBoardBtn").addEventListener("click", () => mobileBoardModal.classList.remove("open"));
 
 const roomsModal = document.getElementById("roomsModal");
 document.getElementById("openRoomsBtn").addEventListener("click", () => { roomsModal.classList.add("open"); loadRoomsList(); });
+document.getElementById("inlineOpenRoomsModalBtn").addEventListener("click", () => { roomsModal.classList.add("open"); loadRoomsList(); });
 document.getElementById("closeRoomsBtn").addEventListener("click", () => roomsModal.classList.remove("open"));
 document.getElementById("refreshRoomsBtn").addEventListener("click", loadRoomsList);
 
 function getLocalRooms() { try { return JSON.parse(localStorage.getItem("atbakalim_rooms") || "{}"); } catch (_) { return {}; } }
 function saveLocalRooms(rooms) { try { localStorage.setItem("atbakalim_rooms", JSON.stringify(rooms)); } catch (_) {} }
 
+async function fetchAllRoomsMap() {
+  await ensureAuth();
+  if (firebaseReady && db) {
+    const snap = await db.ref("rooms").once("value");
+    return snap.val() || {};
+  }
+  return getLocalRooms();
+}
+
 async function loadRoomsList() {
   const listEl = document.getElementById("roomsList");
-  listEl.innerHTML = `<div class="muted">Yükleniyor...</div>`;
-  await ensureAuth();
-  if (firebaseReady && db) db.ref("rooms").limitToLast(20).once("value").then(s => renderRoomsList(s.val() || {})).catch(() => renderRoomsList(getLocalRooms()));
-  else renderRoomsList(getLocalRooms());
+  listEl.innerHTML = `<div class="muted">Odalar yükleniyor...</div>`;
+  try {
+    const map = await fetchAllRoomsMap();
+    renderRoomsList(map);
+  } catch (_) {
+    renderRoomsList(getLocalRooms());
+  }
 }
 
 function renderRoomsList(roomsObj) {
-  const listEl = document.getElementById("roomsList"), entries = Object.entries(roomsObj || {});
-  if (entries.length === 0) { listEl.innerHTML = `<div class="muted">Açık oda yok.</div>`; return; }
+  const listEl = document.getElementById("roomsList");
+  const entries = Object.entries(roomsObj || {}).filter(([, r]) => r && r.visibility !== "hidden");
+  if (entries.length === 0) {
+    listEl.innerHTML = `<div class="muted">Herkese açık oda yok. Şifreli veya gizli odaya kod/davet linkiyle katılabilirsin.</div>`;
+    return;
+  }
   listEl.innerHTML = "";
   entries.reverse().forEach(([id, room]) => {
+    const lockTag = room.password ? "🔒 Şifreli" : "🌐 Açık";
+    const mText = room.mode === "flag" ? "Bayrak" : "Ne Kadar Taşır?";
     const div = document.createElement("div"); div.className = "room-item";
-    div.innerHTML = `<div><strong>${escapeHtml(room.name || id)}</strong><div class="muted">${room.mode === "flag" ? "Bayrak" : "Ne Kadar Taşır?"} • Tur ${room.round || 1}/${room.maxRounds || 5}</div></div><button class="btn btn-grad sm join-room-btn" data-room-id="${escapeHtml(id)}">Katıl</button>`;
+    div.innerHTML = `
+      <div>
+        <strong>${escapeHtml(room.name || id)}</strong> <span class="pill">${lockTag}</span> <span class="pill">Kod: ${escapeHtml(room.joinCode || id)}</span>
+        <div class="muted">${mText} • Tur ${room.round || 1}/${room.maxRounds || 5}</div>
+      </div>
+      <button class="btn btn-grad sm join-room-id-btn" data-room-id="${escapeHtml(id)}">Katıl</button>
+    `;
     listEl.appendChild(div);
   });
-  listEl.querySelectorAll(".join-room-btn").forEach(b => b.addEventListener("click", () => joinRoom(b.dataset.roomId)));
+  listEl.querySelectorAll(".join-room-id-btn").forEach(b => b.addEventListener("click", () => attemptJoinRoom(b.dataset.roomId)));
 }
 
-document.getElementById("createRoomBtn").addEventListener("click", async () => {
-  const me = getPlayerName(); if (isNameBanned(me)) return;
-  const name = (document.getElementById("newRoomName").value || "").trim() || `${me} Odası`;
-  const mode = document.getElementById("newRoomMode").value;
-  const flagDiff = document.getElementById("newRoomFlagDiff").value;
-  const roomId = "room_" + Math.random().toString(36).slice(2, 8);
+async function createRoomWithOptions({ name, mode, flagDiff, visibility, password }) {
+  const me = getPlayerName();
+  if (isNameBanned(me)) { syncBanUIForCurrentPlayer(); return; }
+  const cleanName = (name || "").trim() || `${me} Odası`;
+  const joinCode = generateJoinCode();
+  const roomId = `room_${joinCode}`;
   const firstMat = MATERIALS[Math.floor(Math.random() * MATERIALS.length)].id;
   const pool = getFlagPoolByDifficulty(flagDiff);
   const firstFlag = pool[Math.floor(Math.random() * pool.length)].code;
-  const payload = { id: roomId, name, mode, flagDiff, host: me, round: 1, maxRounds: 5, matId: firstMat, flagCode: firstFlag, createdAt: Date.now(), players: { [safeKey(me)]: { name: me, score: 0 } } };
+
+  const payload = {
+    id: roomId, joinCode, name: cleanName,
+    mode: (mode === "flag" ? "flag" : "weight"),
+    flagDiff: flagDiff || "random",
+    visibility: visibility || "public",
+    password: (password || "").trim(),
+    host: me, round: 1, maxRounds: 5,
+    matId: firstMat, flagCode: firstFlag,
+    createdAt: Date.now(),
+    players: { [safeKey(me)]: { name: me, score: 0 } }
+  };
+
   await ensureAuth();
-  if (firebaseReady && db) db.ref(`rooms/${roomId}`).set(payload).then(() => { roomsModal.classList.remove("open"); joinRoom(roomId, true); });
-  else { const r = getLocalRooms(); r[roomId] = payload; saveLocalRooms(r); roomsModal.classList.remove("open"); joinRoom(roomId, true); }
+  if (firebaseReady && db) {
+    await db.ref(`rooms/${roomId}`).set(payload);
+  } else {
+    const r = getLocalRooms(); r[roomId] = payload; saveLocalRooms(r);
+  }
+  roomsModal.classList.remove("open");
+  joinRoom(roomId, true);
+  showFeedback(`Oda kuruldu! Kod: ${joinCode} (${visibility === "hidden" ? "Gizli" : visibility === "password" ? "Şifreli" : "Açık"})`, "info");
+}
+
+document.getElementById("createRoomBtn").addEventListener("click", () => {
+  createRoomWithOptions({
+    name: document.getElementById("newRoomName").value,
+    mode: document.getElementById("newRoomMode").value,
+    flagDiff: document.getElementById("newRoomFlagDiff").value,
+    visibility: document.getElementById("newRoomVisibility").value,
+    password: document.getElementById("newRoomPassword").value
+  });
 });
+
+document.getElementById("quickCreateRoomBtn").addEventListener("click", () => {
+  createRoomWithOptions({
+    name: document.getElementById("quickRoomNameInp").value,
+    mode: state.mode === "flag" ? "flag" : "weight",
+    flagDiff: flagState.difficulty,
+    visibility: document.getElementById("quickRoomVisSel").value,
+    password: document.getElementById("quickRoomPassInp").value
+  });
+});
+
+async function attemptJoinRoom(roomIdOrCode, suppliedPass = "") {
+  const me = getPlayerName();
+  if (isNameBanned(me)) { syncBanUIForCurrentPlayer(); return; }
+  const needle = String(roomIdOrCode || "").trim().toUpperCase();
+  if (!needle) return;
+
+  const map = await fetchAllRoomsMap();
+  const foundEntry = Object.entries(map).find(([k, r]) =>
+    r && (k.toUpperCase() === needle || String(r.joinCode || "").toUpperCase() === needle || String(r.id || "").toUpperCase() === needle)
+  );
+
+  if (!foundEntry) {
+    showFeedback("Bu kod veya bağlantıyla eşleşen aktif oda bulunamadı.", "bad");
+    return;
+  }
+
+  const [roomKey, roomObj] = foundEntry;
+  if (roomObj.password) {
+    const passTry = suppliedPass || prompt("Bu oda şifreli. Oda şifresini gir:") || "";
+    if (passTry.trim() !== roomObj.password) {
+      showFeedback("Oda şifresi hatalı!", "bad");
+      return;
+    }
+  }
+
+  roomsModal.classList.remove("open");
+  joinRoom(roomKey, false);
+}
+
+document.getElementById("modalJoinCodeBtn").addEventListener("click", () => {
+  attemptJoinRoom(document.getElementById("modalJoinCodeInput").value, document.getElementById("modalJoinPassInput").value);
+});
+document.getElementById("quickJoinCodeBtn").addEventListener("click", () => {
+  attemptJoinRoom(document.getElementById("quickJoinCodeInp").value, document.getElementById("quickJoinPassInp").value);
+});
+
+document.getElementById("copyRoomInviteBtn").addEventListener("click", async () => {
+  if (!state.roomData) return;
+  const code = state.roomData.joinCode || state.roomId;
+  const url = `${window.location.origin}${window.location.pathname}?room=${encodeURIComponent(code)}`;
+  try {
+    await navigator.clipboard.writeText(url);
+    showFeedback(`Davet linki kopyalandı! Oda Kodu: ${code}`, "info");
+  } catch (_) {
+    showFeedback(`Davet Linki: ${url} • Kod: ${code}`, "info");
+  }
+});
+
+function checkInviteUrlRoom() {
+  const params = new URLSearchParams(window.location.search);
+  const codeParam = params.get("room");
+  if (codeParam) {
+    setTimeout(() => attemptJoinRoom(codeParam), 500);
+  }
+}
 
 async function joinRoom(roomId, asHost = false) {
   const me = getPlayerName(); if (isNameBanned(me)) return;
@@ -1868,9 +1973,10 @@ function syncRoomState(data) {
   const prevRound = state.roomData?.round, prevMode = state.roomData?.mode;
   state.roomData = data;
   document.getElementById("roomCodeLabel").textContent = data.name || state.roomId;
+  document.getElementById("roomJoinCodeBadge").textContent = `Kod: ${data.joinCode || state.roomId}`;
   document.getElementById("roomRoundLabel").textContent = `Tur ${data.round || 1}/${data.maxRounds || 5}`;
   document.getElementById("roomPlayersLive").textContent = Object.values(data.players || {}).filter(Boolean).map(p => `${p.name}:${p.score || 0}p`).join(" | ");
-  if (data.mode && data.mode !== prevMode) openGameMode(data.mode, true);
+  if (data.mode && (state.view !== "game" || data.mode !== prevMode)) openGameMode(data.mode, true);
   if (!prevRound || data.round !== prevRound) {
     state.round = data.round || 1;
     if (data.mode === "flag") { flagState.difficulty = data.flagDiff || "random"; nextFlagQuestion(data.flagCode); }
@@ -1969,7 +2075,7 @@ function renderAdminRooms(roomsObj) {
   box.innerHTML = entries.length ? "" : `<div class="muted">Açık oda yok.</div>`;
   entries.forEach(([id, room]) => {
     const row = document.createElement("div"); row.className = "room-item";
-    row.innerHTML = `<div><strong>${escapeHtml(room.name || id)}</strong></div><button class="btn danger sm del-room-btn" data-id="${escapeHtml(id)}">Sil</button>`;
+    row.innerHTML = `<div><strong>${escapeHtml(room.name || id)}</strong> <span class="pill">Kod: ${escapeHtml(room.joinCode || id)}</span> <span class="pill">${escapeHtml(room.visibility || "public")}</span></div><button class="btn danger sm del-room-btn" data-id="${escapeHtml(id)}">Sil</button>`;
     box.appendChild(row);
   });
   box.querySelectorAll(".del-room-btn").forEach(b => b.addEventListener("click", async () => { if (firebaseReady && db) db.ref(`rooms/${b.dataset.id}`).remove().then(refreshAdminStats); }));
