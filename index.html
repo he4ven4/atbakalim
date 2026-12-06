@@ -499,6 +499,7 @@
             <button class="btn sm soft hub-flag-diff" data-diff="random">Rastgele</button>
           </div>
           <button id="hubFlagSoloBtn" class="btn lime">Tek Başına Oyna</button>
+          <button id="hubFlagRoomBtn" class="btn soft">Arkadaşla / Oda Kur-Katıl</button>
         </div>
       </div>
 
@@ -674,6 +675,7 @@
             <button class="btn sm flag-diff-btn" data-diff="random">Rastgele</button>
           </div>
           <div class="row">
+            <button id="flagOpenRoomBtn" class="btn sm soft">👥 Arkadaşla Oyna</button>
             <label class="switch-label">
               <input id="flagAutoNextChk" type="checkbox" checked />
               <span>Oto-Geç</span>
@@ -1180,6 +1182,13 @@ function openGameMode(newMode, fromRoom = false) {
   else if (newMode === "oddone") startOddOneGame(true);
 }
 
+function openRoomModalForMode(modeName, flagDiffValue = null) {
+  document.getElementById("newRoomMode").value = modeName;
+  if (flagDiffValue) document.getElementById("newRoomFlagDiff").value = flagDiffValue;
+  document.getElementById("roomsModal").classList.add("open");
+  loadRoomsList();
+}
+
 document.getElementById("backToMenuBtn").addEventListener("click", showHomeMenu);
 document.getElementById("brandLogoBtn").addEventListener("click", () => {
   if (state.view !== "home") showHomeMenu();
@@ -1195,11 +1204,7 @@ if (new URLSearchParams(window.location.search).get("panel") === "ops") {
 }
 
 document.getElementById("hubWeightSoloBtn").addEventListener("click", () => openGameMode("weight"));
-document.getElementById("hubWeightRoomBtn").addEventListener("click", () => {
-  document.getElementById("newRoomMode").value = "weight";
-  document.getElementById("roomsModal").classList.add("open");
-  loadRoomsList();
-});
+document.getElementById("hubWeightRoomBtn").addEventListener("click", () => openRoomModalForMode("weight"));
 document.getElementById("hubBlind100Btn").addEventListener("click", () => {
   blindState.maxRange = 100;
   document.getElementById("blindRange100Btn").classList.add("active-chip");
@@ -1220,6 +1225,8 @@ document.querySelectorAll(".hub-flag-diff").forEach(btn => {
   });
 });
 document.getElementById("hubFlagSoloBtn").addEventListener("click", () => openGameMode("flag"));
+document.getElementById("hubFlagRoomBtn").addEventListener("click", () => openRoomModalForMode("flag", flagState.difficulty));
+document.getElementById("flagOpenRoomBtn").addEventListener("click", () => openRoomModalForMode("flag", flagState.difficulty));
 document.getElementById("hubOddStartBtn").addEventListener("click", () => openGameMode("oddone"));
 
 const weightState = {
@@ -1625,7 +1632,7 @@ function evaluateFlagAnswer(isCorrect, clickedBtn) {
 
 function scheduleFlagAutoAdvance() {
   if (!state.roomId && document.getElementById("flagAutoNextChk").checked) {
-    state.autoNextTimer = setTimeout(() => { state.round += 1; nextFlagQuestion(); }, 2200);
+    state.autoNextTimer = setTimeout(() => { state.round += 1; nextFlagQuestion(); }, 2500);
   }
 }
 
@@ -2114,17 +2121,17 @@ const ULKE_KONUM = {
 };
 
 let kureSahne, kureKamera, kureRender, dunyaGrubu, isaretMesh;
-let hedefEnlem = 25, hedefBoylam = 30, suAnEnlem = 25, suAnBoylam = 30;
+let hedefEnlem = 25, hedefBoylam = 35, suAnEnlem = 25, suAnBoylam = 35;
 let otomatikDonus = true, surukleniyor = false, oncekiFare = { x: 0, y: 0 };
 const KURE_YARICAP = 1.4;
 
 function enlemBoylamNokta(lat, lon, r = KURE_YARICAP) {
-  const phi = (90 - lat) * Math.PI / 180;
-  const theta = (lon + 180) * Math.PI / 180;
+  const latRad = THREE.MathUtils.degToRad(lat);
+  const lonRad = THREE.MathUtils.degToRad(lon);
   return new THREE.Vector3(
-    -r * Math.sin(phi) * Math.cos(theta),
-    r * Math.cos(phi),
-    r * Math.sin(phi) * Math.sin(theta)
+    r * Math.cos(latRad) * Math.cos(lonRad),
+    r * Math.sin(latRad),
+    -r * Math.cos(latRad) * Math.sin(lonRad)
   );
 }
 
@@ -2220,21 +2227,23 @@ window.kureyiBaslat = async function kureyiBaslat() {
   });
   window.addEventListener("pointermove", e => {
     if (!surukleniyor) return;
-    hedefBoylam -= (e.clientX - oncekiFare.x) * 0.45;
+    hedefBoylam += (e.clientX - oncekiFare.x) * 0.45;
     hedefEnlem = Math.max(-75, Math.min(75, hedefEnlem + (e.clientY - oncekiFare.y) * 0.45));
     oncekiFare = { x: e.clientX, y: e.clientY };
   });
   window.addEventListener("pointerup", () => { surukleniyor = false; });
 
+  // Kamera +Z yönündedir; enlemBoylamNokta(lat, lon) noktasını +Z eksenine getirmek için:
   (function dongu() {
     requestAnimationFrame(dongu);
     if (otomatikDonus && !surukleniyor) hedefBoylam += 0.35;
     const farkLon = ((hedefBoylam - suAnBoylam + 540) % 360) - 180;
-    suAnBoylam += farkLon * 0.08;
-    suAnEnlem += (hedefEnlem - suAnEnlem) * 0.08;
+    suAnBoylam += farkLon * 0.1;
+    suAnEnlem += (hedefEnlem - suAnEnlem) * 0.1;
 
+    dunyaGrubu.rotation.order = "YXZ";
+    dunyaGrubu.rotation.y = THREE.MathUtils.degToRad(suAnBoylam) - Math.PI / 2;
     dunyaGrubu.rotation.x = THREE.MathUtils.degToRad(suAnEnlem);
-    dunyaGrubu.rotation.y = -THREE.MathUtils.degToRad(suAnBoylam) + Math.PI / 2;
     kureRender.render(kureSahne, kureKamera);
   })();
 };
