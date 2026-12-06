@@ -533,7 +533,7 @@
 
     .stage {
       position: relative;
-      height: 258px;
+      height: 274px;
       margin-top: 8px;
       overflow: hidden;
       border: 1px solid #e4e3db;
@@ -543,29 +543,91 @@
         linear-gradient(90deg, rgba(60,66,54,.045) 1px, transparent 1px),
         #f1f0e9;
       background-size: 25px 25px;
+      transition: background-color .2s, border-color .2s;
+    }
+
+    .stage.critical-stress {
+      border-color: #d78545;
+      background-color: #f6efe6;
+    }
+
+    .stage.broken {
+      border-color: #c94a4a;
+      background-color: #f7ecec;
+      animation: stageImpact .35s cubic-bezier(.36,.07,.19,.97) both;
     }
 
     .object-art {
       position: absolute;
       z-index: 3;
-      bottom: 18px;
-      left: 38%;
-      width: 106px;
-      height: 112px;
-      display: grid;
-      place-items: center;
-      font-size: 78px;
+      bottom: 20px;
+      left: 36%;
+      width: 96px;
+      height: 82px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      font-size: 74px;
+      line-height: 1;
       transform: translateX(-50%);
       transform-origin: bottom center;
-      filter: drop-shadow(0 8px 6px rgba(41,41,33,.16));
+      filter: drop-shadow(0 6px 5px rgba(41,41,33,.16));
       user-select: none;
+      transition: transform .18s ease-out, filter .2s;
+    }
+
+    /* Gerçekçi çatlak katmanı */
+    .crack-overlay {
+      position: absolute;
+      z-index: 5;
+      bottom: 16px;
+      left: 36%;
+      width: 112px;
+      height: 92px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .15s;
+    }
+
+    .stage.critical-stress .crack-overlay {
+      opacity: .55;
+    }
+
+    .stage.broken .crack-overlay {
+      opacity: 1;
+    }
+
+    .shatter-shards {
+      position: absolute;
+      z-index: 6;
+      bottom: 44px;
+      left: 36%;
+      width: 140px;
+      height: 90px;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .shard {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      background: #52564e;
+      border-radius: 2px;
+      opacity: 0;
+    }
+
+    .stage.broken .shard {
+      animation: shardFly .58s cubic-bezier(.16,.84,.44,1) forwards;
     }
 
     .platform {
       position: absolute;
-      bottom: 9px;
-      left: 38%;
-      width: min(58%, 265px);
+      z-index: 2;
+      bottom: 10px;
+      left: 36%;
+      width: min(56%, 250px);
       height: 14px;
       border: 1px solid #82847b;
       border-radius: 50%;
@@ -576,41 +638,63 @@
     .weight-stack {
       position: absolute;
       z-index: 4;
-      bottom: 108px;
-      left: 38%;
-      width: 145px;
+      bottom: 96px;
+      left: 36%;
+      width: 142px;
+      max-height: 118px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: flex-end;
       transform: translateX(-50%);
       pointer-events: none;
+      transition: bottom .15s ease-out;
+    }
+
+    .stage.broken .weight-stack {
+      bottom: 52px;
+      transition: bottom .28s cubic-bezier(.55,.06,.68,.19);
+    }
+
+    .stack-badge {
+      margin-bottom: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #20241f;
+      color: #fbfaf5;
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: .3px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.18);
     }
 
     .weight-plate {
-      width: 110px;
-      height: 16px;
+      width: 106px;
+      height: 15px;
       flex: 0 0 auto;
       display: grid;
       place-items: center;
       overflow: hidden;
-      border: 1px solid #777d72;
+      border: 1px solid #6b7166;
       border-radius: 4px;
       background: linear-gradient(#858b80, #555c53);
-      box-shadow: 0 2px 4px rgba(0,0,0,.12);
+      box-shadow: 0 2px 3px rgba(0,0,0,.14);
       color: white;
       font-size: 8px;
       font-weight: 900;
       white-space: nowrap;
+      animation: plateDrop .16s ease-out;
     }
 
-    .weight-plate:nth-child(even) { width: 124px; }
+    .weight-plate:nth-child(even) { width: 120px; }
 
     .drop-target {
       position: absolute;
       z-index: 6;
-      left: 38%;
-      width: 165px;
-      height: 40px;
+      left: 36%;
+      bottom: 102px;
+      width: 162px;
+      height: 44px;
       display: grid;
       place-items: center;
       border: 2px dashed transparent;
@@ -624,7 +708,7 @@
     .stage.drag-active .drop-target {
       border-color: #779546;
       color: #536c2c;
-      background: rgba(185,220,105,.26);
+      background: rgba(185,220,105,.28);
     }
 
     .stage.drag-active .drop-target::before {
@@ -638,14 +722,14 @@
       position: absolute;
       z-index: 7;
       right: 1.5%;
-      bottom: 24px;
-      width: 111px;
+      bottom: 16px;
+      width: 112px;
       display: grid;
       gap: 6px;
       padding: 7px;
       border: 1px solid #d4d3ca;
       border-radius: 9px;
-      background: rgba(251,250,245,.94);
+      background: rgba(251,250,245,.95);
       box-shadow: 0 4px 12px rgba(40,40,30,.08);
     }
 
@@ -931,19 +1015,55 @@
       transform: translate(-50%, -50%);
     }
 
-    .broken .object-art { animation: collapse .48s ease forwards; }
-    .shaking .object-art { animation: shake .15s infinite; }
-
-    @keyframes collapse {
-      0% { transform: translateX(-50%) scaleY(.9); }
-      45% { transform: translateX(-50%) scaleY(.72) rotate(-3deg); }
-      100% { transform: translateX(-50%) scaleY(.55); }
+    /* Gerçekçi Animasyonlar */
+    .broken .object-art {
+      animation: realisticCollapse .52s cubic-bezier(.22,.61,.36,1) forwards;
+    }
+    .shaking .object-art {
+      animation: shakeLight .18s infinite;
+    }
+    .shaking.critical-stress .object-art {
+      animation: shakeHeavy .08s infinite;
     }
 
-    @keyframes shake {
-      0% { transform: translateX(calc(-50% - 2px)) rotate(-1deg); }
-      50% { transform: translateX(calc(-50% + 2px)) rotate(1deg); }
-      100% { transform: translateX(-50%) rotate(0); }
+    @keyframes plateDrop {
+      0% { transform: translateY(-10px); opacity: .7; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes realisticCollapse {
+      0% { transform: translateX(-50%) scaleY(.92) scaleX(1.04); filter: brightness(1); }
+      30% { transform: translateX(calc(-50% - 4px)) scaleY(.62) scaleX(1.18) rotate(-5deg); filter: brightness(.92) contrast(1.2); }
+      65% { transform: translateX(calc(-50% + 3px)) scaleY(.44) scaleX(1.26) rotate(4deg); }
+      100% { transform: translateX(-50%) scaleY(.38) scaleX(1.28) rotate(-2deg); filter: grayscale(.35) brightness(.88); }
+    }
+
+    @keyframes shakeLight {
+      0% { transform: translateX(calc(-50% - 1.5px)) scaleY(.97) rotate(-.7deg); }
+      50% { transform: translateX(calc(-50% + 1.5px)) scaleY(.97) rotate(.7deg); }
+      100% { transform: translateX(-50%) scaleY(.97) rotate(0); }
+    }
+
+    @keyframes shakeHeavy {
+      0% { transform: translateX(calc(-50% - 3.5px)) scaleY(.92) scaleX(1.04) rotate(-2deg); }
+      25% { transform: translateX(calc(-50% + 3px)) scaleY(.91) scaleX(1.05) rotate(1.8deg); }
+      50% { transform: translateX(calc(-50% - 3px)) scaleY(.92) scaleX(1.04) rotate(-1.5deg); }
+      75% { transform: translateX(calc(-50% + 3.5px)) scaleY(.90) scaleX(1.06) rotate(2.2deg); }
+      100% { transform: translateX(-50%) scaleY(.92) scaleX(1.04) rotate(0); }
+    }
+
+    @keyframes stageImpact {
+      0% { transform: translate(0, 0); }
+      20% { transform: translate(-4px, 3px); }
+      40% { transform: translate(4px, -2px); }
+      60% { transform: translate(-3px, 2px); }
+      80% { transform: translate(2px, -1px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    @keyframes shardFly {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(.4); opacity: 0; }
     }
 
     body.stream-mode .hero { display: none; }
@@ -973,11 +1093,15 @@
       .game-bar { align-items: flex-start; flex-direction: column; }
       .bar-actions { justify-content: flex-start; }
       .game-card { padding: 11px; }
-      .stage { height: 240px; }
-      .object-art { left: 36%; width: 84px; font-size: 64px; }
-      .platform, .weight-stack { left: 36%; }
-      .drop-target { left: 36%; width: 140px; }
-      .weight-rack { right: 1%; width: 98px; }
+      .stage { height: 266px; }
+      .object-art { left: 32%; width: 82px; height: 68px; font-size: 62px; bottom: 18px; }
+      .crack-overlay { left: 32%; width: 92px; height: 76px; bottom: 15px; }
+      .shatter-shards { left: 32%; }
+      .platform { left: 32%; width: min(54%, 205px); }
+      .weight-stack { left: 32%; bottom: 84px; max-height: 112px; width: 128px; }
+      .stage.broken .weight-stack { bottom: 44px; }
+      .drop-target { left: 32%; bottom: 90px; width: 146px; height: 48px; }
+      .weight-rack { right: 1.5%; width: 104px; bottom: 14px; }
       .side-column { grid-template-columns: 1fr; }
     }
 
@@ -1028,7 +1152,7 @@
       </button>
 
       <div class="home-note">
-        Tek kişilikte 150 eşya arasından seçim yaparsın. Deneme bitince rastgele eşya seçebilir
+        Tek kişilikte 100 gerçekçi malzeme arasından seçim yaparsın. Deneme bitince rastgele eşya seçebilir
         veya listeye dönüp başka bir eşya seçebilirsin. Arkadaş odasında eşyalar rastgele gelir.
       </div>
 
@@ -1045,7 +1169,7 @@
         </div>
         <div class="picker-tools">
           <input class="search-input" id="itemSearch" type="search" placeholder="Eşya ara..." aria-label="Eşya ara">
-          <span class="count-label" id="itemCount">150 / 150</span>
+          <span class="count-label" id="itemCount">100 / 100</span>
         </div>
       </div>
 
@@ -1075,7 +1199,7 @@
       <div class="admin-stats">
         <div class="stat-box">
           <small>Toplam Eşya</small>
-          <strong id="statTotalItems">150</strong>
+          <strong id="statTotalItems">100</strong>
         </div>
         <div class="stat-box">
           <small>Aktif / Kayıtlı Oda</small>
@@ -1104,7 +1228,7 @@
 
         <div class="admin-card">
           <h3>
-            <span>Eşya Kırılma Eşikleri (150 Eşya)</span>
+            <span>Eşya Kırılma Eşikleri (100 Eşya)</span>
             <input class="search-input" id="adminItemSearch" type="search" placeholder="Eşya ara..." style="width:145px;height:30px;font-size:10px">
           </h3>
           <div class="admin-list" id="adminItemsList"></div>
@@ -1149,6 +1273,13 @@
             <div class="weight-stack" id="weightStack"></div>
             <div class="drop-target" id="dropTarget"></div>
             <div class="object-art" id="objectArt"></div>
+            <svg class="crack-overlay" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <path d="M50 8 L45 28 L56 44 L42 63 L52 88" stroke="#20241f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M45 28 L27 39 L19 52" stroke="#20241f" stroke-width="2" stroke-linecap="round"/>
+              <path d="M56 44 L76 54 L84 68" stroke="#20241f" stroke-width="2" stroke-linecap="round"/>
+              <path d="M42 63 L25 74" stroke="#c94a4a" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <div class="shatter-shards" id="shatterShards" aria-hidden="true"></div>
             <div class="platform"></div>
 
             <div class="weight-rack">
@@ -1193,7 +1324,7 @@
     </section>
 
     <p class="footer-note">
-      Değerler standart oda sıcaklığında dikey düz basma testlerine dayalı ortalama referanslardır.
+      Değerler standart oda sıcaklığında dikey düz basma testlerine dayalı ortalama mühendislik referanslarıdır.
       Gerçek nesneleri ağırlık altında denemeyin.
     </p>
   </main>
@@ -1224,170 +1355,115 @@
     const TOTAL_ROUNDS = 5;
 
     const itemGroups = [
-      `Su bardağı (Temperli cam)|Cam eşyalar|🥛|65
-Reçel kavanozu (Dolu boy)|Cam eşyalar|🫙|145
-Zeytin kavanozu (1 L cam)|Cam eşyalar|🫙|185
-Kalın cam soda şişesi|Cam eşyalar|🍾|240
-Parfüm şişesi (Kalın taban)|Cam eşyalar|🧴|85
-Cam vazo (Silindir)|Cam eşyalar|🏺|70
-Cam çorba kasesi|Cam eşyalar|🥣|55
-Kalın cam küllük|Cam eşyalar|🛸|130
-Klasik cam ampul|Cam eşyalar|💡|11
-Cam çay tabağı|Cam eşyalar|🍽️|48`,
+      `Temperli cam su bardağı|Cam eşyalar|🥛|75
+Standart cam kavanoz (660 cc)|Cam eşyalar|🫙|165
+Kalın cam soda şişesi (200 ml)|Cam eşyalar|🍾|260
+Kalın tabanlı cam parfüm şişesi|Cam eşyalar|🧴|110
+Silindir cam vazo (4 mm et kalınlığı)|Cam eşyalar|🏺|85
+Temperli cam çorba kasesi|Cam eşyalar|🥣|68
+Klasik cam ampul (E27)|Cam eşyalar|💡|12
+Kalın cam küllük|Cam eşyalar|🛸|145
+Cam çay bardağı (İnce belli)|Cam eşyalar|🍵|42
+Lamine cam numune plakası (6 mm)|Cam eşyalar|🪟|320`,
 
-      `Seramik kahve kupası|Seramik eşyalar|☕|95
-Porselen yemek tabağı|Seramik eşyalar|🍽️|62
-Seramik salata kasesi|Seramik eşyalar|🥣|74
-Pişmiş toprak saksı|Seramik eşyalar|🪴|115
-Seramik yer karosu (30x30)|Seramik eşyalar|⬜|310
-Kil çatı kiremidi|Seramik eşyalar|🧱|195
-Seramik sabunluk|Seramik eşyalar|🧼|68
-Porselen fincan|Seramik eşyalar|🍵|52
-Seramik demlik|Seramik eşyalar|🫖|88
-Porselen şekerlik|Seramik eşyalar|🏺|64`,
+      `Porselen kahve kupası|Seramik ve porselen|☕|115
+Porselen yemek tabağı (Düz basma)|Seramik ve porselen|🍽️|78
+Pişmiş toprak çiçek saksısı|Seramik ve porselen|🪴|135
+Sırlı seramik yer karosu (30x30 cm)|Seramik ve porselen|⬜|360
+Granit porselen karo (60x60 cm)|Seramik ve porselen|⬜|540
+Oluklu kil çatı kiremidi|Seramik ve porselen|🧱|215
+Seramik banyo sabunluğu|Seramik ve porselen|🧼|84
+Porselen demlik gövdesi|Seramik ve porselen|🫖|96
+Parlak duvar fayansı (20x20 cm)|Seramik ve porselen|⬜|245
+Sırlı toprak güveç kabı|Seramik ve porselen|🍲|140`,
 
-      `Standart kırmızı tuğla|Yapı malzemeleri|🧱|1450
-Yatay delikli tuğla|Yapı malzemeleri|🧱|680
-Beton briket bloğu|Yapı malzemeleri|🧱|2400
-Kilitli parke taşı|Yapı malzemeleri|🪨|3200
-Gazbeton (Ytong) blok|Yapı malzemeleri|⬜|420
-Alçı blok (7 cm)|Yapı malzemeleri|⬜|165
-Okul tebeşiri (Tek adet)|Yapı malzemeleri|🖍️|4.5
-Alçıpan levha parçası|Yapı malzemeleri|⬜|45
-C25 beton test küpü (15x15)|Yapı malzemeleri|🧊|5600
-Doğal granit parke|Yapı malzemeleri|🪨|4800`,
+      `Standart dolu kırmızı tuğla|Yapı malzemeleri|🧱|1650
+Yatay delikli inşaat tuğlası|Yapı malzemeleri|🧱|720
+Boşluklu beton briket bloğu|Yapı malzemeleri|🧱|2450
+Kilitli beton parke taşı (8 cm)|Yapı malzemeleri|🪨|3400
+Gazbeton (Ytong) duvar bloğu|Yapı malzemeleri|⬜|460
+Alçı duvar bloğu (7 cm)|Yapı malzemeleri|⬜|185
+Alçıpan levha parçası (12.5 mm)|Yapı malzemeleri|⬜|55
+C25 standart beton test küpü (15x15)|Yapı malzemeleri|🧊|5600
+Beton kaldırım bordürü|Yapı malzemeleri|🧱|4300
+Refrakter ateş tuğlası|Yapı malzemeleri|🧱|2800`,
 
-      `Tavuk yumurtası (Dik konum)|Yiyecekler|🥚|24
-Olgun kırmızı domates|Yiyecekler|🍅|7
-Amasya elması|Yiyecekler|🍎|26
-Sıkmalık portakal|Yiyecekler|🍊|21
-Deveci armudu|Yiyecekler|🍐|16
-Olgun avokado|Yiyecekler|🥑|14
-Kabuklu hindistan cevizi|Yiyecekler|🥥|135
-Orta boy karpuz|Yiyecekler|🍉|42
-Bal kabağı (Bütün)|Yiyecekler|🎃|78
-Yumuşak şeftali|Yiyecekler|🍑|6.5`,
+      `Doğal granit parke bloğu|Doğal taş ve beton|🪨|4900
+Doğal kireç taşı (Kalker) bloğu|Doğal taş ve beton|🪨|2950
+Kayrak (Arduvaz) taş karo|Doğal taş ve beton|⬜|370
+Prekast beton döşeme plakası|Doğal taş ve beton|⬜|3750
+Bims ponza hafif yapı bloğu|Doğal taş ve beton|🧱|550
+Mermer numune küpü (10x10 cm)|Doğal taş ve beton|🧊|4600
+Kartonpiyer alçı kalıbı|Doğal taş ve beton|⬜|62
+Okul tebeşiri (Tek adet)|Doğal taş ve beton|🖍️|4.5
+Bims asmolen dolgu bloğu|Doğal taş ve beton|🧱|610
+Tretuvar beton karo taşı|Doğal taş ve beton|⬜|3100`,
 
-      `Yerli muz|Yiyecekler|🍌|5.5
-Büyük boy patates|Yiyecekler|🥔|38
-Kuru soğan|Yiyecekler|🧅|29
-Taze havuç|Yiyecekler|🥕|22
-Badem salatalık|Yiyecekler|🥒|12
-Dolmalık yeşil biber|Yiyecekler|🫑|4.5
-Sıkı beyaz lahana|Yiyecekler|🥬|34
-Bütün karnabahar|Yiyecekler|🥦|19
-Kuru sarımsak başı|Yiyecekler|🧄|18
-Kestane (Kabuklu tek adet)|Yiyecekler|🌰|32`,
+      `Boş alüminyum içecek kutusu (330 ml)|Metal ve ambalaj|🥫|115
+Kapalı çelik konserve kutusu|Metal ve ambalaj|🥫|480
+Boş teneke salça kutusu (830 g)|Metal ve ambalaj|🥫|170
+Boş PET su şişesi (0.5 L dik)|Metal ve ambalaj|🧴|14
+Kapalı HDPE deterjan bidonu (3 L)|Metal ve ambalaj|🧴|95
+Kalın HDPE su bidonu (10 L)|Metal ve ambalaj|🪣|185
+Alüminyum sprey deodorant kutusu|Metal ve ambalaj|🧴|145
+Oluklu mukavva kargo kolisi|Metal ve ambalaj|📦|64
+Yüksek yoğunluklu strafor blok (10 cm)|Metal ve ambalaj|⬜|42
+Polipropilen gıda saklama kabı|Metal ve ambalaj|🥡|52`,
 
-      `Boş alüminyum kutu (330 ml)|Ambalajlı eşyalar|🥫|115
-Kapalı çelik konserve kutusu|Ambalajlı eşyalar|🥫|460
-Boş teneke salça kutusu|Ambalajlı eşyalar|🥫|165
-Boş PET su şişesi (0.5 L)|Ambalajlı eşyalar|🧴|14
-Kapalı deterjan bidonu (3 L)|Ambalajlı eşyalar|🧴|92
-Şampuan şişesi (Boş)|Ambalajlı eşyalar|🧴|28
-Kalın HDPE su bidonu (10 L)|Ambalajlı eşyalar|🪣|175
-Polipropilen saklama kabı|Ambalajlı eşyalar|🥡|46
-Oluklu mukavva koli (Boş)|Ambalajlı eşyalar|📦|58
-Strafor köpük blok (10 cm)|Ambalajlı eşyalar|⬜|36`,
+      `Akıllı telefon (Düz zemin basma)|Elektronik cihazlar|📱|72
+Alüminyum kasa tablet|Elektronik cihazlar|📱|88
+Metal gövde dizüstü bilgisayar|Elektronik cihazlar|💻|125
+Mekanik bilgisayar klavyesi|Elektronik cihazlar|⌨️|78
+Kablosuz bilgisayar faresi|Elektronik cihazlar|🖱️|46
+Kulak üstü stüdyo kulaklık|Elektronik cihazlar|🎧|26
+Oyun konsolu kontrolcüsü|Elektronik cihazlar|🎮|68
+Televizyon kumandası|Elektronik cihazlar|📺|38
+Bilimsel hesap makinesi|Elektronik cihazlar|🧮|52
+Taşınabilir Bluetooth hoparlör|Elektronik cihazlar|🔊|105`,
 
-      `Akıllı telefon (Cam ekran)|Elektronik eşyalar|📱|68
-Metal kasa tablet|Elektronik eşyalar|📱|82
-Alüminyum gövde laptop|Elektronik eşyalar|💻|115
-Mekanik bilgisayar klavyesi|Elektronik eşyalar|⌨️|74
-Kablosuz bilgisayar faresi|Elektronik eşyalar|🖱️|42
-Kulak üstü kulaklık|Elektronik eşyalar|🎧|24
-Oyun konsolu kolu|Elektronik eşyalar|🎮|64
-Televizyon kumandası|Elektronik eşyalar|📺|35
-Bilimsel hesap makinesi|Elektronik eşyalar|🧮|48
-Taşınabilir Bluetooth hoparlör|Elektronik eşyalar|🔊|96`,
+      `3 yıldız masa tenisi topu|Spor ekipmanları|🏓|13
+7 kat akçaağaç kaykay tahtası|Spor ekipmanları|🛹|260
+EPS köpük bisiklet kaskı|Spor ekipmanları|⛑️|135
+Sert plastik hakem düdüğü|Spor ekipmanları|📣|42
+Esnek PVC antrenman hunisi|Spor ekipmanları|🔺|28
+Vulkanize kauçuk hokey diski|Spor ekipmanları|⚫|920
+Akçaağaç bowling lobutu|Spor ekipmanları|🎳|430
+Basınçlı tenis topu|Spor ekipmanları|🎾|68
+Şişirilmiş standart basketbol topu|Spor ekipmanları|🏀|225
+Badminton tüy topu|Spor ekipmanları|🏸|8.5`,
 
-      `Masa tenisi topu (3 yıldız)|Spor eşyaları|🏓|13
-7 kat akçaağaç kaykay tahtası|Spor eşyaları|🛹|245
-EPS köpük bisiklet kaskı|Spor eşyaları|⛑️|130
-Plastik hakem düdüğü|Spor eşyaları|📣|38
-Esnek antrenman hunisi|Spor eşyaları|🔺|26
-Vulkanize kauçuk hokey diski|Spor eşyaları|⚫|850
-Ahşap bowling lobutu|Spor eşyaları|🎳|390
-Tenis topu (Basınçlı)|Spor eşyaları|🎾|65
-Basketbol topu (Şişirilmiş)|Spor eşyaları|🏀|210
-Badminton tüy topu|Spor eşyaları|🏸|8.5`,
+      `Masif kayın ahşap tabure|Ahşap ve mobilya|🪑|440
+Klasik masif ahşap sandalye|Ahşap ve mobilya|🪑|360
+Masif meşe test küpü (10x10 cm)|Ahşap ve mobilya|🪵|1850
+18 mm huş kontrplak levha|Ahşap ve mobilya|🪵|680
+18 mm MDF mobilya paneli|Ahşap ve mobilya|🪵|520
+Masif çam duvar rafı|Ahşap ve mobilya|🪵|195
+Kayın ahşap kavela dübel (10 mm)|Ahşap ve mobilya|🪵|105
+Ahşap jenga bloğu (Tek parça)|Ahşap ve mobilya|🪵|295
+Ahşap dondurma çubuğu (Huș)|Ahşap ve mobilya|🪵|11
+Bambu çöp şiş (3 mm çap)|Ahşap ve mobilya|🥢|9.5`,
 
-      `Masif ahşap tabure|Ev eşyaları|🪑|410
-Klasik ahşap sandalye|Ev eşyaları|🪑|340
-Küçük ahşap orta sehpa|Ev eşyaları|🪑|290
-Sunta çekmece kutusu|Ev eşyaları|🗄️|145
-Masif çam duvar rafı|Ev eşyaları|🪵|185
-Esnek plastik çamaşır sepeti|Ev eşyaları|🧺|44
-Kalın inşaat kovası|Ev eşyaları|🪣|135
-Ahşap masa çerçevesi|Ev eşyaları|🖼️|52
-Porselen çaydanlık altlığı|Ev eşyaları|⭕|90
-Kalın plastik elbise askısı|Ev eşyaları|🪝|29`,
+      `Polikarbonat otomobil far camı|Otomotiv parçaları|💡|150
+Akrilik stop lambası lensi|Otomotiv parçaları|🔴|82
+İridyum ateşleme bujisi|Otomotiv parçaları|🔩|410
+ABS plastik yan ayna kapağı|Otomotiv parçaları|🚘|70
+Polipropilen tampon kesiti|Otomotiv parçaları|🚘|165
+Organik disk fren balatası|Otomotiv parçaları|◼️|2100
+ABS otomobil jant kapağı|Otomotiv parçaları|🛞|96
+Polipropilen akü dış kutusu|Otomotiv parçaları|🔋|340
+Otomotiv trim bağlantı klipsi|Otomotiv parçaları|📎|21
+Sigorta kutusu üst kapağı|Otomotiv parçaları|🔲|45`,
 
-      `Beton kaldırım bordürü|Yapı malzemeleri|🧱|4200
-Prekast beton döşeme taşı|Yapı malzemeleri|⬜|3600
-Doğal kireç taşı bloğu|Yapı malzemeleri|🪨|2850
-Kayrak (Arduvaz) karo|Yapı malzemeleri|⬜|340
-Granit seramik karo (60x60)|Yapı malzemeleri|⬜|480
-Oluklu kil kiremit|Yapı malzemeleri|🧱|210
-Kartonpiyer alçı kalıbı|Yapı malzemeleri|⬜|54
-Refrakter ateş tuğlası|Yapı malzemeleri|🧱|2600
-Bims ponza bloğu|Yapı malzemeleri|🧱|520
-Sırlı toprak güveç kabı|Yapı malzemeleri|🍲|125`,
-
-      `Polikarbonat araba farı|Otomotiv parçaları|💡|140
-Akrilik stop lambası camı|Otomotiv parçaları|🔴|78
-İridyum ateşleme bujisi|Otomotiv parçaları|🔩|380
-ABS plastik ayna kapağı|Otomotiv parçaları|🚘|66
-Polipropilen tampon kesiti|Otomotiv parçaları|🚘|155
-Sigorta kutusu kapağı|Otomotiv parçaları|🔲|42
-Otomotiv trim klipsi|Otomotiv parçaları|📎|19
-Organik fren balatası|Otomotiv parçaları|◼️|1850
-ABS otomobil jant kapağı|Otomotiv parçaları|🛞|92
-Kurşun-asit akü kutusu|Otomotiv parçaları|🔋|320`,
-
-      `30 cm ahşap cetvel|Kırtasiye|📏|16
-Altıgen kurşun kalem|Kırtasiye|✏️|14
-Kayın ahşap dübel (10 mm)|Ahşap eşyalar|🪵|95
-Ahşap dondurma çubuğu|Ahşap eşyalar|🪵|11
-Kayın tahta yemek kaşığı|Ahşap eşyalar|🥄|34
-Bambu çöp şiş (3 mm)|Ahşap eşyalar|🥢|9.5
-Ahşap mutfak spatulası|Ahşap eşyalar|🥄|38
-Yaylı ahşap çamaşır mandalı|Ahşap eşyalar|🧷|24
-Masif meşe küp (10x10 cm)|Ahşap eşyalar|🪵|1650
-18 mm huş kontrplak|Ahşap eşyalar|🪵|640`,
-
-      `Ciltli kalın ansiklopedi|Kâğıt ve kırtasiye|📕|290
-Spiralli karton kapak defter|Kâğıt ve kırtasiye|📓|85
-Sert plastik kalem kutusu|Kırtasiye|🖊️|46
-Şeffaf polipropilen dosya|Kırtasiye|📁|22
-Mekanizmalı geniş klasör|Kırtasiye|📚|94
-Metal gövde zımba makinesi|Kırtasiye|📎|145
-Akrilik masa düzenleyici|Kırtasiye|🗃️|62
-Kristal cam kâğıt ağırlığı|Kırtasiye|🔮|220
-Arşiv karton kutusu|Kırtasiye|🗂️|68
-Masif ahşap kalemlik|Kırtasiye|🪵|110`,
-
-      `Die-cast metal oyuncak araba|Oyuncaklar|🚗|165
-ABS plastik yapı bloğu (Lego)|Oyuncaklar|🧱|430
-Büyük plastik oyuncak kamyon|Oyuncaklar|🚚|84
-Ahşap matruşka bebek|Oyuncaklar|🪆|76
-Kalın karton yapboz kutusu|Oyuncaklar|🧩|36
-Şişme plastik plaj topu|Oyuncaklar|🔵|18
-Plastik kum kovası|Oyuncaklar|🪣|52
-Masif ahşap oyuncak tren|Oyuncaklar|🚂|140
-Plastik oyuncak kürek|Oyuncaklar|🪏|27
-Ahşap jenga bloğu (Tek parça)|Oyuncaklar|🪵|280`,
-
-      `Kalıp zeytinyağı sabunu|Banyo eşyaları|🧼|44
-Dolu şampuan şişesi (400 ml)|Banyo eşyaları|🧴|56
-Dolu diş macunu tüpü|Banyo eşyaları|🪥|28
-Plastik diş fırçası gövdesi|Banyo eşyaları|🪥|17
-Akrilik banyo sabunluğu|Banyo eşyaları|🧼|49
-Alüminyum sprey deodorant|Banyo eşyaları|🧴|135
-Sert plastik cep tarağı|Banyo eşyaları|🪮|26
-Selüloz banyo süngeri|Banyo eşyaları|🧽|15
-Parlak duvar fayansı (20x20)|Banyo eşyaları|⬜|230
-Plastik diş fırçası kabı|Banyo eşyaları|🪥|34`
+      `ABS plastik yapı bloğu (2x4 Lego)|Günlük ve kırtasiye|🧱|432
+Die-cast metal model araba|Günlük ve kırtasiye|🚗|175
+Ciltli kalın ansiklopedi|Günlük ve kırtasiye|📕|310
+Metal gövdeli ofis zımbası|Günlük ve kırtasiye|📎|155
+Kristal cam kâğıt ağırlığı|Günlük ve kırtasiye|🔮|240
+30 cm sert ahşap cetvel|Günlük ve kırtasiye|📏|17
+Altıgen kurşun kalem (Sedir)|Günlük ve kırtasiye|✏️|14
+Kalın plastik inşaat kovası|Günlük ve kırtasiye|🪣|145
+Sert polipropilen bavul kabuğu|Günlük ve kırtasiye|🧳|190
+PVC sıhhi tesisat borusu (50 mm)|Günlük ve kırtasiye|🧪|275`
     ];
 
     const items = itemGroups
@@ -1643,9 +1719,33 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|34`
       renderSoloGame();
     }
 
+    function triggerShatterEffect() {
+      const container = $("shatterShards");
+      if (!container) return;
+      container.innerHTML = "";
+      const colors = ["#3a3f36", "#656b60", "#8b9185", "#c94a4a", "#20241f"];
+      for (let i = 0; i < 14; i++) {
+        const shard = document.createElement("span");
+        shard.className = "shard";
+        const angle = (Math.PI * 2 * i) / 14 + (Math.random() * 0.4 - 0.2);
+        const dist = 32 + Math.random() * 44;
+        const dx = Math.round(Math.cos(angle) * dist);
+        const dy = Math.round(Math.sin(angle) * dist * 0.7 - 10);
+        const rot = Math.round((Math.random() - 0.5) * 320);
+        shard.style.left = `${55 + Math.random() * 30}px`;
+        shard.style.top = `${35 + Math.random() * 20}px`;
+        shard.style.background = colors[i % colors.length];
+        shard.style.setProperty("--dx", `${dx}px`);
+        shard.style.setProperty("--dy", `${dy}px`);
+        shard.style.setProperty("--rot", `${rot}deg`);
+        container.appendChild(shard);
+      }
+    }
+
     function resetVisual() {
-      $("stage").classList.remove("broken", "shaking", "drag-active");
+      $("stage").classList.remove("broken", "shaking", "critical-stress", "drag-active");
       $("weightStack").innerHTML = "";
+      if ($("shatterShards")) $("shatterShards").innerHTML = "";
       $("loadValue").textContent = "0";
       $("dragPlate").disabled = true;
       $("weightSelect").disabled = true;
@@ -1661,30 +1761,47 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|34`
         `<strong>🔧 Mekanik notu:</strong> ${escapeHTML(item.note)}`;
     }
 
-    function renderWeightStack(plates) {
+    function renderWeightStack(plates, isBroken = false) {
       const values = Array.isArray(plates) ? plates : Object.values(plates || {});
       const stack = $("weightStack");
       stack.innerHTML = "";
 
-      const plateHeight = values.length
-        ? Math.max(4, Math.min(17, Math.floor(105 / values.length)))
+      const isMobile = window.innerWidth <= 580;
+      const baseBottom = isBroken ? (isMobile ? 44 : 52) : (isMobile ? 84 : 96);
+      stack.style.bottom = `${baseBottom}px`;
+
+      // Çok sayıda plaka konulduğunda taşmayı önlemek için en üstteki max 10 plakayı çiz
+      const MAX_VISIBLE = 10;
+      const visibleValues = values.slice(0, MAX_VISIBLE);
+
+      if (values.length > MAX_VISIBLE) {
+        const badge = document.createElement("div");
+        badge.className = "stack-badge";
+        badge.textContent = `Toplam ${values.length} plaka yığıldı`;
+        stack.appendChild(badge);
+      }
+
+      const maxStackPx = isMobile ? 84 : 96;
+      const plateHeight = visibleValues.length
+        ? Math.max(7, Math.min(15, Math.floor(maxStackPx / visibleValues.length)))
         : 0;
 
-      values.forEach((amount, index) => {
+      visibleValues.forEach((amount, index) => {
         const plate = document.createElement("div");
         plate.className = "weight-plate";
         plate.style.height = `${plateHeight}px`;
 
-        if (plateHeight >= 12) {
+        if (plateHeight >= 11) {
           plate.textContent = `${formatNumber(amount)} kg`;
         } else if (index === 0) {
-          plate.textContent = `${values.length} plaka`;
+          plate.textContent = `+${formatNumber(amount)} kg`;
         }
 
         stack.appendChild(plate);
       });
 
-      $("dropTarget").style.bottom = `${119 + stack.offsetHeight}px`;
+      const currentStackHeight = stack.offsetHeight;
+      $("dropTarget").style.bottom = `${baseBottom + currentStackHeight + 4}px`;
     }
 
     function renderForceChart(plates, load, limit, broken) {
@@ -1698,7 +1815,7 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|34`
       const ratio = Math.min(1, currentLoad / safeLimit);
       const newton = Math.round(currentLoad * 9.81);
 
-      pill.className = "stress-pill" + (broken || ratio >= 0.8 ? " crit" : ratio >= 0.45 ? " warn" : "");
+      pill.className = "stress-pill" + (broken || ratio >= 0.75 ? " crit" : ratio >= 0.4 ? " warn" : "");
       if (broken) {
         pill.textContent = `${formatNumber(currentLoad)} kg (${formatNumber(newton)} N) · KIRILDI`;
       } else if (currentLoad > 0) {
@@ -1803,6 +1920,14 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|34`
       }
     }
 
+    function updateStressVisuals(load, limit, broken) {
+      const stage = $("stage");
+      const ratio = limit > 0 ? load / limit : 0;
+      stage.classList.toggle("broken", broken);
+      stage.classList.toggle("shaking", ratio >= 0.4 && !broken);
+      stage.classList.toggle("critical-stress", ratio >= 0.75 && !broken);
+    }
+
     function renderSoloGame() {
       if (!soloGame) return;
 
@@ -1819,14 +1944,9 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|34`
 
       $("finalBanner").classList.add("hidden");
       $("loadValue").textContent = formatNumber(soloGame.load);
-      renderWeightStack(soloGame.plates);
+      renderWeightStack(soloGame.plates, soloGame.broken);
       renderForceChart(soloGame.plates, soloGame.load, item.limit, soloGame.broken);
-
-      $("stage").classList.toggle("broken", soloGame.broken);
-      $("stage").classList.toggle(
-        "shaking",
-        soloGame.load >= item.limit * .35 && !soloGame.broken
-      );
+      updateStressVisuals(soloGame.load, item.limit, soloGame.broken);
 
       $("dragPlate").disabled = soloGame.guess === null || soloGame.broken;
       $("weightSelect").disabled = soloGame.guess === null || soloGame.broken;
@@ -1881,7 +2001,7 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|34`
               ${escapeHTML(soloPlayerName)}, sence kaç kg taşır?
             </label>
             <input class="text-input" id="soloGuessInput" type="number"
-              min="0.5" max="10000" step="0.5" placeholder="Örn. 80" required>
+              min="0.5" max="10000" step="0.5" placeholder="Örn. 145" required>
             <button class="primary-button" type="submit">Tahminimi kilitle</button>
           </form>
           <div class="drag-help">
@@ -1963,11 +2083,9 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|34`
       soloSessionRounds += 1;
       saveSoloScore(soloPlayerName, soloGame.score);
 
-      $("stage").classList.remove("shaking");
-      $("stage").classList.add("broken");
-
+      triggerShatterEffect();
       renderSoloGame();
-      showToast(`Bu denemede ${soloGame.score} puan aldın.`);
+      showToast(`Kırıldı! Bu denemede ${soloGame.score} puan aldın.`);
     }
 
     function addSoloWeight(amount) {
@@ -1976,18 +2094,16 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|34`
       soloGame.plates.unshift(amount);
       soloGame.load = Math.round((soloGame.load + amount) * 10) / 10;
 
-      $("loadValue").textContent = formatNumber(soloGame.load);
-      renderWeightStack(soloGame.plates);
-      renderForceChart(soloGame.plates, soloGame.load, soloGame.item.limit, false);
-
-      if (soloGame.load >= soloGame.item.limit * .35) {
-        $("stage").classList.add("shaking");
-      }
-
       if (soloGame.load >= soloGame.item.limit) {
         finishSoloAttempt();
       } else {
-        $("roundMessage").textContent = "Plaka eklendi. Bir tane daha sürükleyebilirsin.";
+        $("loadValue").textContent = formatNumber(soloGame.load);
+        renderWeightStack(soloGame.plates, false);
+        renderForceChart(soloGame.plates, soloGame.load, soloGame.item.limit, false);
+        updateStressVisuals(soloGame.load, soloGame.item.limit, false);
+        $("roundMessage").textContent = soloGame.load >= soloGame.item.limit * 0.75
+          ? "Dikkat! Çatlaklar oluşmaya başladı..."
+          : "Plaka eklendi. Bir tane daha sürükleyebilirsin.";
       }
     }
 
@@ -2000,6 +2116,8 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|34`
       return Number.isInteger(index) ? items[index] : null;
     }
 
+    let lastRoomBrokenState = false;
+
     function renderRoom() {
       if (!roomData) return;
 
@@ -2009,6 +2127,13 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|34`
       const lobby = roomData.status === "lobby";
       const finished = roomData.status === "finished";
       const broken = !!game.broken;
+
+      if (broken && !lastRoomBrokenState) {
+        triggerShatterEffect();
+      } else if (!broken) {
+        if ($("shatterShards")) $("shatterShards").innerHTML = "";
+      }
+      lastRoomBrokenState = broken;
 
       $("modeTitle").textContent = `Arkadaş odası · ${roomId}`;
       $("modeSubtitle").textContent = host
@@ -2054,10 +2179,9 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|34`
       }
 
       $("loadValue").textContent = formatNumber(game.load || 0);
-      renderWeightStack(game.plates || {});
+      renderWeightStack(game.plates || {}, broken);
       renderForceChart(game.plates || {}, game.load || 0, item ? item.limit : 100, broken);
-      $("stage").classList.toggle("broken", broken);
-      $("stage").classList.toggle("shaking", !!game.load && !broken);
+      updateStressVisuals(game.load || 0, item ? item.limit : 100, broken);
 
       const canHostDrag =
         host &&
@@ -2169,7 +2293,7 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|34`
           <form class="round-form" id="roomGuessForm">
             <label class="field-label" for="roomGuessInput">Sence kaç kg taşır?</label>
             <input class="text-input" id="roomGuessInput" type="number"
-              min="0.5" max="10000" step="0.5" placeholder="Örn. 80" required>
+              min="0.5" max="10000" step="0.5" placeholder="Örn. 145" required>
             <button class="primary-button" type="submit">Tahminimi gönder</button>
           </form>
           ${host ? `<button class="plain-button" id="lockGuessesButton" type="button">Tahminleri kilitle ve yükle</button>` : ""}
@@ -2297,6 +2421,7 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|34`
     function connectToRoom(code) {
       mode = "room";
       roomId = code;
+      lastRoomBrokenState = false;
       roomRef = db.ref("rooms/" + code);
 
       const url = new URL(location.href);
@@ -2516,11 +2641,12 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|34`
 
       const amount = dragState.amount;
       const rect = $("dropTarget").getBoundingClientRect();
+      const pad = 18;
       const droppedOnItem =
-        event.clientX >= rect.left &&
-        event.clientX <= rect.right &&
-        event.clientY >= rect.top &&
-        event.clientY <= rect.bottom;
+        event.clientX >= rect.left - pad &&
+        event.clientX <= rect.right + pad &&
+        event.clientY >= rect.top - pad &&
+        event.clientY <= rect.bottom + pad;
 
       dragState.ghost.remove();
       dragState = null;
@@ -2767,10 +2893,12 @@ Plastik diş fırçası kabı|Banyo eşyaları|🪥|34`
 
     window.addEventListener("resize", () => {
       if (mode === "solo" && soloGame) {
+        renderWeightStack(soloGame.plates, soloGame.broken);
         renderForceChart(soloGame.plates, soloGame.load, soloGame.item.limit, soloGame.broken);
       } else if (mode === "room" && roomData) {
         const g = roomData.game || {};
         const it = roomItem();
+        renderWeightStack(g.plates || {}, !!g.broken);
         renderForceChart(g.plates || {}, g.load || 0, it ? it.limit : 100, !!g.broken);
       }
     });
