@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="tr" data-theme="dark">
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>At Bakalım</title>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XMZQ8PED1Q"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -163,7 +163,6 @@
   .card-title { font-size: 17px; font-weight: 800; margin: 0; }
   .muted { color: var(--muted); font-size: 12.5px; }
 
-  /* ÜST SKOR ŞERİDİ */
   .top-score-bar {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px;
   }
@@ -174,7 +173,6 @@
   .score-box .k { font-size: 10.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
   .score-box .v { font-size: 16px; font-weight: 900; color: var(--lime); margin-top: 2px; }
 
-  /* 1. OYUN: "BİR EŞYA SEÇ" EKRANI (EKRAN GÖRÜNTÜSÜNE UYGUN) */
   .picker-shell {
     background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
   }
@@ -209,7 +207,6 @@
     margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);
   }
 
-  /* 1. OYUN: TEST SAHNESİ + YAN PANEL */
   .weight-play-layout {
     display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 14px; align-items: start;
   }
@@ -281,7 +278,6 @@
   }
   .weight-plate:hover { border-color: var(--lime); color: var(--lime); }
 
-  /* SAĞ TAHMİN & PUAN PANELİ */
   .side-panel { display: flex; flex-direction: column; gap: 12px; }
   .guess-side-card {
     background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 15px;
@@ -300,7 +296,6 @@
   }
   .rule-hint-box strong { color: var(--accent); display: block; margin-bottom: 3px; }
 
-  /* 2. OYUN */
   .blind-current-box {
     background: var(--card-2); border: 1px solid var(--line-strong);
     border-radius: 12px; padding: 14px; text-align: center; margin-bottom: 12px;
@@ -318,7 +313,6 @@
   .slot-idx { font-size: 11px; font-weight: 800; color: var(--muted); }
   .slot-val { font-size: 19px; font-weight: 900; }
 
-  /* 3. OYUN */
   .flag-stage {
     background: var(--card-2); border: 1px solid var(--line);
     border-radius: 12px; padding: 16px; text-align: center; margin-bottom: 12px;
@@ -334,7 +328,6 @@
   .opt-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-text); }
   .opt-btn.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad-text); }
 
-  /* 4. OYUN */
   .odd-board-wrap {
     width: 100%; display: flex; justify-content: center; align-items: center;
     background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px;
@@ -454,7 +447,6 @@
     </div>
   </div>
 
-  <!-- ANA MENÜ -->
   <div id="homeMenuView" class="hub-layout">
     <div class="hub-cards">
       <div class="game-hub-card">
@@ -535,7 +527,6 @@
     </div>
   </div>
 
-  <!-- OYUN SAHNESİ -->
   <div id="gameStageView" class="hidden">
     <div class="card">
       <div class="card-head">
@@ -549,7 +540,6 @@
         </div>
       </div>
 
-      <!-- ÜSTTE NET PUAN / BAŞARI / SERİ / DURUM -->
       <div class="top-score-bar">
         <div class="score-box"><div class="k">Toplam Puan</div><div id="scoreVal" class="v">0</div></div>
         <div class="score-box"><div class="k">Başarı</div><div id="correctVal" class="v">0</div></div>
@@ -557,9 +547,7 @@
         <div class="score-box"><div class="k">Durum / Süre</div><div id="timerVal" class="v">-</div></div>
       </div>
 
-      <!-- 1. OYUN -->
       <div id="gameWeight">
-        <!-- EŞYA SEÇME EKRANI -->
         <div id="weightPickerView" class="picker-shell">
           <div class="picker-top">
             <div>
@@ -586,7 +574,6 @@
           </div>
         </div>
 
-        <!-- TEST SAHNESİ + YAN PANEL -->
         <div id="weightPlayView" class="weight-play-layout hidden">
           <div class="stage-main-card">
             <div class="row" style="justify-content:space-between; margin-bottom:10px;">
@@ -663,7 +650,6 @@
         </div>
       </div>
 
-      <!-- 2. OYUN -->
       <div id="gameBlind" class="hidden">
         <div class="row" style="justify-content:space-between; margin-bottom:10px;">
           <div class="row">
@@ -679,7 +665,6 @@
         <div id="blindSlotsGrid" class="slots-grid"></div>
       </div>
 
-      <!-- 3. OYUN -->
       <div id="gameFlag" class="hidden">
         <div class="row" style="justify-content:space-between; margin-bottom:10px;">
           <div class="row">
@@ -700,18 +685,16 @@
           <img id="flagImg" class="flag-img" alt="Bayrak" />
           <div id="flagDiffTag" class="muted" style="margin-top:8px; font-weight:800;">Kolay • 10 sn</div>
         </div>
-        <div id="flagOptions" class="options"></div></div>
-    <div id="globeBox" style="margin-top:12px; border:1px solid #243049; border-radius:12px; padding:10px; background:#111827; color:#f8fafc;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <strong style="font-size:13px;">3D Dünya Haritası</strong>
-        <span id="globeCountryTag" style="font-size:12px; color:#84cc16; font-weight:700;">Dönüyor...</span>
-      </div>
-      <div id="globeCanvasWrap" style="width:100%; height:260px; border-radius:10px; overflow:hidden; background:#070b12; cursor:grab;"></div>
-    </div>
-  </div>
+        <div id="flagOptions" class="options"></div>
+        <div id="globeBox" style="margin-top:12px; border:1px solid #243049; border-radius:12px; padding:10px; background:#111827; color:#f8fafc;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:13px;">3D Dünya Haritası</strong>
+            <span id="globeCountryTag" style="font-size:12px; color:#84cc16; font-weight:700;">Dönüyor...</span>
+          </div>
+          <div id="globeCanvasWrap" style="width:100%; height:260px; border-radius:10px; overflow:hidden; background:#070b12; cursor:grab;"></div>
+        </div>
       </div>
 
-      <!-- 4. OYUN -->
       <div id="gameOddOne" class="hidden">
         <div class="row" style="justify-content:space-between; margin-bottom:10px;">
           <div class="row">
@@ -730,7 +713,6 @@
   </div>
 </div>
 
-<!-- MOBİL SIRALAMA MODALI -->
 <div id="mobileBoardModal" class="modal-backdrop">
   <div class="modal">
     <div class="modal-head">
@@ -741,7 +723,6 @@
   </div>
 </div>
 
-<!-- ÇOK OYUNCULU ODALAR MODALI -->
 <div id="roomsModal" class="modal-backdrop">
   <div class="modal">
     <div class="modal-head">
@@ -790,7 +771,6 @@
   </div>
 </div>
 
-<!-- ADMIN PANELİ MODALI -->
 <div id="adminModal" class="modal-backdrop">
   <div class="modal">
     <div class="modal-head">
@@ -846,7 +826,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
-/* ==================== TEMA ==================== */
 const themeToggleBtn = document.getElementById("themeToggleBtn");
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
@@ -858,7 +837,6 @@ themeToggleBtn.addEventListener("click", () => {
   applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
 });
 
-/* ==================== 100 EŞYA ==================== */
 const itemGroups = [
   `Cam şarap kadehi|Cam eşyalar|🍷|8|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 İnce belli çay bardağı|Cam eşyalar|🥛|15|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
@@ -870,7 +848,6 @@ Cam parfüm şişesi|Cam eşyalar|🧴|24|Yaklaşık oyun eşiği; ürün ölç�
 Küçük cam vazo|Cam eşyalar|🏺|45|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Cam salata kasesi|Cam eşyalar|🥣|38|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Düz cam servis tabağı|Cam eşyalar|🍽️|28|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.`,
-
   `Seramik kahve kupası|Seramik eşyalar|☕|30|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Porselen yemek tabağı|Seramik eşyalar|🍽️|50|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Seramik kahvaltı kasesi|Seramik eşyalar|🥣|35|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
@@ -881,7 +858,6 @@ Seramik sabunluk|Seramik eşyalar|🧼|26|Yaklaşık oyun eşiği; ürün ölç�
 Seramik biblo|Seramik eşyalar|🏺|18|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Küçük seramik yer karosu|Seramik eşyalar|◻️|120|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Kil çatı kiremidi|Seramik eşyalar|🧱|110|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.`,
-
   `İnce kâğıt bardak|Ambalaj ve kâğıt|🥤|3|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Karton yumurta viyolü|Ambalaj ve kâğıt|🥚|7|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Tek oluklu karton koli|Ambalaj ve kâğıt|📦|40|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
@@ -892,7 +868,6 @@ Karton makarna kutusu|Ambalaj ve kâğıt|🍝|12|Yaklaşık oyun eşiği; ürü
 Kâğıt havlu rulosu|Ambalaj ve kâğıt|🧻|10|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Oluklu mukavva levha|Ambalaj ve kâğıt|📄|18|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Strafor ambalaj bloğu|Ambalaj ve kâğıt|⬜|20|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.`,
-
   `Tek kullanımlık plastik bardak|Plastik eşyalar|🥤|3|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Boş PET su şişesi|Plastik eşyalar|🧴|16|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Boş süt şişesi|Plastik eşyalar|🧴|22|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
@@ -903,7 +878,6 @@ Plastik cetvel|Plastik eşyalar|📏|9|Yaklaşık oyun eşiği; ürün ölçüs�
 Plastik oyuncak araba gövdesi|Plastik eşyalar|🚗|20|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 İnce plastik saksı|Plastik eşyalar|🪴|18|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Plastik saklama kutusu|Plastik eşyalar|🗃️|55|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.`,
-
   `Kulaklık plastik kafa bandı|Elektronik eşyalar|🎧|25|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Televizyon kumandası|Elektronik eşyalar|📺|35|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Kablosuz bilgisayar faresi|Elektronik eşyalar|🖱️|40|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
@@ -914,7 +888,6 @@ Bilgisayar klavyesi|Elektronik eşyalar|⌨️|65|Yaklaşık oyun eşiği; ürü
 Tablet|Elektronik eşyalar|📱|75|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Taşınabilir hoparlör|Elektronik eşyalar|🔊|80|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Dizüstü bilgisayar|Elektronik eşyalar|💻|90|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.`,
-
   `Dondurma çubuğu|Ahşap eşyalar|🪵|7|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Bambu çöp şiş|Ahşap eşyalar|🥢|8|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Ahşap mandal|Ahşap eşyalar|🧷|10|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
@@ -925,7 +898,6 @@ Ahşap dübel|Ahşap eşyalar|🪵|80|Yaklaşık oyun eşiği; ürün ölçüsü
 MDF panel numunesi|Ahşap eşyalar|🪵|260|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Kontrplak numunesi|Ahşap eşyalar|🪵|320|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Ahşap tabure|Ahşap eşyalar|🪑|280|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.`,
-
   `Tebeşir çubuğu|Yapı malzemeleri|🖍️|3|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Alçıpan levha numunesi|Yapı malzemeleri|⬜|60|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Alçı blok|Yapı malzemeleri|⬜|180|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
@@ -936,7 +908,6 @@ Dolu kırmızı tuğla|Yapı malzemeleri|🧱|1300|Yaklaşık oyun eşiği; ür�
 Beton briket|Yapı malzemeleri|🧱|2200|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Beton parke taşı|Yapı malzemeleri|🪨|2700|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Kaldırım bordürü|Yapı malzemeleri|🧱|4000|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.`,
-
   `İnce arduvaz karo|Taş ve karo|◻️|300|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 İnce mermer numunesi|Taş ve karo|🪨|650|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Seramik duvar karosu|Taş ve karo|◻️|100|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
@@ -947,7 +918,6 @@ Beton döşeme taşı|Taş ve karo|⬜|1800|Yaklaşık oyun eşiği; ürün öl�
 Kireç taşı parçası|Taş ve karo|🪨|1200|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Çatı kiremidi|Taş ve karo|🧱|110|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Beton numune küpü|Taş ve karo|🧊|2500|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.`,
-
   `Ateşleme bujisi porseleni|Otomotiv parçaları|🔩|160|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Plastik trim bağlantı klipsi|Otomotiv parçaları|📎|8|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Sigorta kutusu kapağı|Otomotiv parçaları|🔲|35|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
@@ -958,7 +928,6 @@ Otomobil jant kapağı|Otomotiv parçaları|🛞|75|Yaklaşık oyun eşiği; ür
 Fren balatası numunesi|Otomotiv parçaları|◼️|700|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Plastik tampon numunesi|Otomotiv parçaları|🚘|130|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Yağ filtresi boş gövdesi|Otomotiv parçaları|🛢️|180|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.`,
-
   `Plastik oyuncak araba|Oyuncaklar|🚗|18|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Oyuncak kamyon|Oyuncaklar|🚚|45|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
 Plastik yapı bloğu|Oyuncaklar|🧱|120|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
@@ -991,7 +960,6 @@ const WEIGHT_PLATES = [
   { kg: 1000, w: 170, h: 44, font: 14.5 }
 ];
 
-/* ==================== BAYRAK HAVUZU ==================== */
 const FLAGS_EASY = [
   { code: "TR", name: "Türkiye" }, { code: "DE", name: "Almanya" }, { code: "FR", name: "Fransa" },
   { code: "IT", name: "İtalya" }, { code: "ES", name: "İspanya" }, { code: "GB", name: "Birleşik Krallık" },
@@ -1031,7 +999,6 @@ const FLAGS_HARD = [
 ];
 const ALL_FLAGS = [...FLAGS_EASY, ...FLAGS_MEDIUM, ...FLAGS_HARD];
 
-/* ==================== FIREBASE ==================== */
 const firebaseConfig = {
   apiKey: "AIzaSyBceq_nsc_FSC-ozUC8YypA9Qdpi6-g8ho",
   authDomain: "atbakalim.firebaseapp.com",
@@ -1078,7 +1045,6 @@ ensureAuth().then(ok => {
   checkInviteUrlRoom();
 });
 
-/* ==================== YARDIMCILAR & BAN ==================== */
 function todayKey() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -1135,7 +1101,6 @@ playerNameInput.addEventListener("change", () => {
 });
 playerNameInput.addEventListener("input", syncBanUIForCurrentPlayer);
 
-/* ==================== OYUN DURUMU ==================== */
 const state = {
   view: "home", mode: "weight", score: 0, correct: 0, attempts: 0, streak: 0, round: 1,
   timerId: null, autoNextTimer: null, timeLeft: 0,
@@ -1177,7 +1142,6 @@ function addPoints(basePts, extraBonus = 0, isSuccess = true, modeTag = state.mo
   if (state.roomId && state.roomData) submitRoomScore(total, isSuccess);
 }
 
-/* ==================== ANA MENÜ & GİZLİ YÖNETİM TETİĞİ ==================== */
 function showHomeMenu() {
   clearAllTimers();
   state.view = "home";
@@ -1209,7 +1173,10 @@ function openGameMode(newMode, fromRoom = false) {
 
   if (newMode === "weight") initWeightGame(null, fromRoom);
   else if (newMode === "blind") startBlindGame();
-  else if (newMode === "flag") nextFlagQuestion();
+  else if (newMode === "flag") {
+    if (typeof window.kureyiBaslat === "function") window.kureyiBaslat();
+    nextFlagQuestion();
+  }
   else if (newMode === "oddone") startOddOneGame(true);
 }
 
@@ -1255,7 +1222,6 @@ document.querySelectorAll(".hub-flag-diff").forEach(btn => {
 document.getElementById("hubFlagSoloBtn").addEventListener("click", () => openGameMode("flag"));
 document.getElementById("hubOddStartBtn").addEventListener("click", () => openGameMode("oddone"));
 
-/* ==================== 1. OYUN: NE KADAR TAŞIR ==================== */
 const weightState = {
   pickedInList: MATERIALS[0],
   activeMat: MATERIALS[0],
@@ -1496,7 +1462,6 @@ function finalizeWeightScore() {
   }
 }
 
-/* ==================== 2. OYUN: 10 KUTU KÖR SIRALAMA ==================== */
 const blindState = { maxRange: 100, slots: Array(10).fill(null), usedNumbers: new Set(), currentNum: null, gameOver: false };
 
 document.getElementById("blindRange50Btn").addEventListener("click", () => {
@@ -1574,7 +1539,6 @@ function handleBlindSlotClick(idx) {
   drawNextBlindNumber(); renderBlindSlots();
 }
 
-/* ==================== 3. OYUN: BAYRAK BİLMECE ==================== */
 const flagState = { difficulty: "easy", target: null, options: [], answered: false };
 
 document.querySelectorAll(".flag-diff-btn").forEach(btn => {
@@ -1599,6 +1563,8 @@ function getFlagPoolByDifficulty(diff) {
 
 function nextFlagQuestion(forcedCode = null) {
   clearAllTimers(); clearFeedback(); flagState.answered = false;
+  if (typeof window.kureyiSifirlaDon === "function") window.kureyiSifirlaDon();
+
   const pool = getFlagPoolByDifficulty(flagState.difficulty);
   let target = forcedCode ? ALL_FLAGS.find(f => f.code === forcedCode) : null;
   if (!target) {
@@ -1632,6 +1598,7 @@ function handleFlagTimeout() {
   if (flagState.answered) return;
   flagState.answered = true;
   document.querySelectorAll("#flagOptions .opt-btn").forEach(b => { b.disabled = true; if (b.dataset.code === flagState.target.code) b.classList.add("correct"); });
+  if (typeof window.ulkeyiKuredeGoster === "function") window.ulkeyiKuredeGoster(flagState.target.code, flagState.target.name);
   showFeedback(`Süre doldu! Doğru: ${flagState.target.name}`, "bad");
   addPoints(0, 0, false, "flag"); scheduleFlagAutoAdvance();
 }
@@ -1640,6 +1607,8 @@ function evaluateFlagAnswer(isCorrect, clickedBtn) {
   if (flagState.answered) return;
   flagState.answered = true; clearInterval(state.timerId);
   document.querySelectorAll("#flagOptions .opt-btn").forEach(b => { b.disabled = true; if (b.dataset.code === flagState.target.code) b.classList.add("correct"); });
+  if (typeof window.ulkeyiKuredeGoster === "function") window.ulkeyiKuredeGoster(flagState.target.code, flagState.target.name);
+
   if (isCorrect) {
     const pts = Math.min(100, 60 + state.timeLeft * 4);
     const extra = flagState.difficulty === "hard" ? 50 : (flagState.difficulty === "medium" ? 25 : 0);
@@ -1656,11 +1625,10 @@ function evaluateFlagAnswer(isCorrect, clickedBtn) {
 
 function scheduleFlagAutoAdvance() {
   if (!state.roomId && document.getElementById("flagAutoNextChk").checked) {
-    state.autoNextTimer = setTimeout(() => { state.round += 1; nextFlagQuestion(); }, 1300);
+    state.autoNextTimer = setTimeout(() => { state.round += 1; nextFlagQuestion(); }, 2200);
   }
 }
 
-/* ==================== 4. OYUN: FARKLI SAYIYI BUL ==================== */
 const oddState = { size: 4, locked: false };
 document.getElementById("restartOddBtn").addEventListener("click", () => startOddOneGame(true));
 
@@ -1730,7 +1698,6 @@ function handleOddCellClick(isOdd, clickedBtn, oddIndex) {
   }
 }
 
-/* ==================== ONLINE GÜNLÜK SIRALAMA ==================== */
 function getLocalLeaderboard() { try { return JSON.parse(localStorage.getItem("atbakalim_daily_board") || "{}")[todayKey()] || []; } catch (_) { return []; } }
 function saveLocalLeaderboard(entries) {
   try { const raw = JSON.parse(localStorage.getItem("atbakalim_daily_board") || "{}"); raw[todayKey()] = entries; localStorage.setItem("atbakalim_daily_board", JSON.stringify(raw)); } catch (_) {}
@@ -1793,7 +1760,6 @@ async function subscribeLeaderboard() {
   }
 }
 
-/* ==================== ODALAR ==================== */
 const mobileBoardModal = document.getElementById("mobileBoardModal");
 document.getElementById("openMobileBoardBtn").addEventListener("click", () => { renderLeaderboard(latestLeaderboardList); mobileBoardModal.classList.add("open"); });
 document.getElementById("closeMobileBoardBtn").addEventListener("click", () => mobileBoardModal.classList.remove("open"));
@@ -1958,7 +1924,6 @@ function leaveRoom() {
   document.getElementById("roomNextBtn").classList.add("hidden");
 }
 
-/* ==================== YÖNETİM PANELİ ==================== */
 const adminModal = document.getElementById("adminModal");
 const OPS_KEY_DIGEST = "8e6c678e4234389861175f375890f0a4f1b4b29384d1a002d739e254d1186764";
 let isAdminLoggedIn = false;
@@ -2055,12 +2020,6 @@ document.getElementById("admResetLocalBtn").addEventListener("click", () => {
   updateStatsUI("-"); saveLocalLeaderboard([]); renderLeaderboard([]);
 });
 
-/* ==================== BAŞLANGIÇ ==================== */
-syncBanUIForCurrentPlayer();
-renderLeaderboard(getLocalLeaderboard());
-showHomeMenu();
-</script>
-<script>
 const ULKE_KONUM = {
   TR: { lat: 39.0, lon: 35.0, ad: "Türkiye" },
   DE: { lat: 51.1, lon: 10.4, ad: "Almanya" },
@@ -2078,8 +2037,80 @@ const ULKE_KONUM = {
   CA: { lat: 56.1, lon: -106.3, ad: "Kanada" },
   GR: { lat: 39.1, lon: 21.8, ad: "Yunanistan" },
   AZ: { lat: 40.1, lon: 47.6, ad: "Azerbaycan" },
+  NL: { lat: 52.1, lon: 5.3, ad: "Hollanda" },
+  PT: { lat: 39.4, lon: -8.2, ad: "Portekiz" },
+  SE: { lat: 60.1, lon: 18.6, ad: "İsveç" },
+  CH: { lat: 46.8, lon: 8.2, ad: "İsviçre" },
+  NO: { lat: 60.5, lon: 8.5, ad: "Norveç" },
+  FI: { lat: 61.9, lon: 25.7, ad: "Finlandiya" },
+  DK: { lat: 56.2, lon: 9.5, ad: "Danimarka" },
+  PL: { lat: 51.9, lon: 19.1, ad: "Polonya" },
+  UA: { lat: 48.4, lon: 31.2, ad: "Ukrayna" },
+  RO: { lat: 45.9, lon: 25.0, ad: "Romanya" },
+  BG: { lat: 42.7, lon: 25.5, ad: "Bulgaristan" },
+  HR: { lat: 45.1, lon: 15.2, ad: "Hırvatistan" },
+  RS: { lat: 44.0, lon: 21.0, ad: "Sırbistan" },
+  CZ: { lat: 49.8, lon: 15.5, ad: "Çekya" },
+  HU: { lat: 47.2, lon: 19.5, ad: "Macaristan" },
+  AT: { lat: 47.5, lon: 14.5, ad: "Avusturya" },
+  BE: { lat: 50.5, lon: 4.5, ad: "Belçika" },
+  IE: { lat: 53.1, lon: -7.7, ad: "İrlanda" },
+  MX: { lat: 23.6, lon: -102.5, ad: "Meksika" },
+  CL: { lat: -35.7, lon: -71.5, ad: "Şili" },
+  CO: { lat: 4.6, lon: -74.3, ad: "Kolombiya" },
+  PE: { lat: -9.2, lon: -75.0, ad: "Peru" },
   EG: { lat: 26.8, lon: 30.8, ad: "Mısır" },
-  AU: { lat: -25.3, lon: 133.8, ad: "Avustralya" }
+  MA: { lat: 31.8, lon: -7.1, ad: "Fas" },
+  ZA: { lat: -30.6, lon: 22.9, ad: "Güney Afrika" },
+  NG: { lat: 9.1, lon: 8.7, ad: "Nijerya" },
+  KE: { lat: -0.02, lon: 37.9, ad: "Kenya" },
+  SA: { lat: 23.9, lon: 45.1, ad: "Suudi Arabistan" },
+  IN: { lat: 20.6, lon: 78.9, ad: "Hindistan" },
+  ID: { lat: -0.8, lon: 113.9, ad: "Endonezya" },
+  TH: { lat: 15.9, lon: 100.9, ad: "Tayland" },
+  VN: { lat: 14.1, lon: 108.3, ad: "Vietnam" },
+  AU: { lat: -25.3, lon: 133.8, ad: "Avustralya" },
+  NZ: { lat: -40.9, lon: 174.9, ad: "Yeni Zelanda" },
+  NR: { lat: -0.5, lon: 166.9, ad: "Nauru" },
+  TV: { lat: -7.1, lon: 177.6, ad: "Tuvalu" },
+  KI: { lat: 1.9, lon: -157.4, ad: "Kiribati" },
+  PW: { lat: 7.5, lon: 134.6, ad: "Palau" },
+  FM: { lat: 7.4, lon: 150.6, ad: "Mikronezya" },
+  MH: { lat: 7.1, lon: 171.2, ad: "Marshall Adaları" },
+  VU: { lat: -15.4, lon: 166.9, ad: "Vanuatu" },
+  SB: { lat: -9.6, lon: 160.2, ad: "Solomon Adaları" },
+  TO: { lat: -21.2, lon: -175.2, ad: "Tonga" },
+  WS: { lat: -13.8, lon: -172.1, ad: "Samoa" },
+  SZ: { lat: -26.5, lon: 31.5, ad: "Esvatini" },
+  LS: { lat: -29.6, lon: 28.2, ad: "Lesotho" },
+  KM: { lat: -11.9, lon: 43.9, ad: "Komorlar" },
+  ST: { lat: 0.2, lon: 6.6, ad: "São Tomé ve Príncipe" },
+  GW: { lat: 11.8, lon: -15.2, ad: "Gine-Bissau" },
+  GQ: { lat: 1.7, lon: 10.3, ad: "Ekvator Ginesi" },
+  DJ: { lat: 11.8, lon: 42.6, ad: "Cibuti" },
+  ER: { lat: 15.2, lon: 39.8, ad: "Eritre" },
+  MR: { lat: 21.0, lon: -10.9, ad: "Moritanya" },
+  BF: { lat: 12.2, lon: -1.6, ad: "Burkina Faso" },
+  BI: { lat: -3.4, lon: 29.9, ad: "Burundi" },
+  MW: { lat: -13.3, lon: 34.3, ad: "Malavi" },
+  ZM: { lat: -13.1, lon: 27.8, ad: "Zambiya" },
+  ZW: { lat: -19.0, lon: 29.2, ad: "Zimbabve" },
+  BT: { lat: 27.5, lon: 90.4, ad: "Butan" },
+  TL: { lat: -8.9, lon: 125.7, ad: "Doğu Timor" },
+  BN: { lat: 4.5, lon: 114.7, ad: "Brunei" },
+  LA: { lat: 19.9, lon: 102.5, ad: "Laos" },
+  KG: { lat: 41.2, lon: 74.8, ad: "Kırgızistan" },
+  TJ: { lat: 38.9, lon: 71.3, ad: "Tacikistan" },
+  TM: { lat: 38.9, lon: 59.6, ad: "Türkmenistan" },
+  SR: { lat: 3.9, lon: -56.0, ad: "Surinam" },
+  GY: { lat: 4.9, lon: -58.9, ad: "Guyana" },
+  BZ: { lat: 17.2, lon: -88.5, ad: "Belize" },
+  VC: { lat: 13.2, lon: -61.3, ad: "Saint Vincent ve Grenadinler" },
+  LC: { lat: 13.9, lon: -61.0, ad: "Saint Lucia" },
+  GD: { lat: 12.1, lon: -61.7, ad: "Grenada" },
+  DM: { lat: 15.4, lon: -61.4, ad: "Dominika" },
+  AG: { lat: 17.1, lon: -61.8, ad: "Antigua ve Barbuda" },
+  KN: { lat: 17.4, lon: -62.8, ad: "Saint Kitts ve Nevis" }
 };
 
 let kureSahne, kureKamera, kureRender, dunyaGrubu, isaretMesh;
@@ -2097,13 +2128,20 @@ function enlemBoylamNokta(lat, lon, r = KURE_YARICAP) {
   );
 }
 
-async function kureyiBaslat() {
-  if (kureRender || typeof THREE === "undefined") return;
+window.kureyiBaslat = async function kureyiBaslat() {
+  if (typeof THREE === "undefined") return;
   const wrap = document.getElementById("globeCanvasWrap");
   if (!wrap) return;
 
-  const w = wrap.clientWidth || 340;
-  const h = wrap.clientHeight || 260;
+  const w = Math.max(240, wrap.clientWidth || 340);
+  const h = Math.max(200, wrap.clientHeight || 260);
+
+  if (kureRender) {
+    kureKamera.aspect = w / h;
+    kureKamera.updateProjectionMatrix();
+    kureRender.setSize(w, h);
+    return;
+  }
 
   kureSahne = new THREE.Scene();
   kureKamera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
@@ -2139,7 +2177,7 @@ async function kureyiBaslat() {
   }
 
   isaretMesh = new THREE.Mesh(
-    new THREE.SphereGeometry(0.045, 16, 16),
+    new THREE.SphereGeometry(0.055, 18, 18),
     new THREE.MeshBasicMaterial({ color: 0x84cc16 })
   );
   isaretMesh.visible = false;
@@ -2199,10 +2237,10 @@ async function kureyiBaslat() {
     dunyaGrubu.rotation.y = -THREE.MathUtils.degToRad(suAnBoylam) + Math.PI / 2;
     kureRender.render(kureSahne, kureKamera);
   })();
-}
+};
 
 window.ulkeyiKuredeGoster = function(code, ad) {
-  kureyiBaslat();
+  window.kureyiBaslat();
   const bilgi = ULKE_KONUM[code];
   const etiket = document.getElementById("globeCountryTag");
   if (!bilgi) {
@@ -2212,56 +2250,25 @@ window.ulkeyiKuredeGoster = function(code, ad) {
   hedefEnlem = bilgi.lat;
   hedefBoylam = bilgi.lon;
   otomatikDonus = false;
-  isaretMesh.position.copy(enlemBoylamNokta(bilgi.lat, bilgi.lon, KURE_YARICAP + 0.02));
-  isaretMesh.visible = true;
+  if (isaretMesh) {
+    isaretMesh.position.copy(enlemBoylamNokta(bilgi.lat, bilgi.lon, KURE_YARICAP + 0.025));
+    isaretMesh.visible = true;
+  }
   if (etiket) etiket.textContent = `${bilgi.ad} (${bilgi.lat}°K, ${bilgi.lon}°D)`;
 };
 
 window.kureyiSifirlaDon = function() {
-  kureyiBaslat();
+  window.kureyiBaslat();
   otomatikDonus = true;
   if (isaretMesh) isaretMesh.visible = false;
   const etiket = document.getElementById("globeCountryTag");
   if (etiket) etiket.textContent = "Dönüyor...";
 };
 
-kureyiBaslat();
-kureyiBaslat();
-
-(function otoBaglaBayrakKuresi() {
-  const ulkeListesi = [
-    ["TR", "Türkiye"], ["DE", "Almanya"], ["FR", "Fransa"], ["IT", "İtalya"],
-    ["ES", "İspanya"], ["GB", "Birleşik Krallık"], ["US", "ABD"], ["BR", "Brezilya"],
-    ["AR", "Arjantin"], ["JP", "Japonya"], ["KR", "Güney Kore"], ["CN", "Çin"],
-    ["RU", "Rusya"], ["CA", "Kanada"], ["GR", "Yunanistan"], ["AZ", "Azerbaycan"],
-    ["EG", "Mısır"], ["AU", "Avustralya"]
-  ];
-
-  function metindenUlkeBul(metin) {
-    const kucuk = (metin || "").toLocaleLowerCase("tr");
-    return ulkeListesi.find(([, ad]) => kucuk.includes(ad.toLocaleLowerCase("tr"))) || null;
-  }
-
-  let sonBayrakSrc = "";
-  setInterval(() => {
-    const img = document.getElementById("flagImg");
-    if (img && img.src && img.src !== sonBayrakSrc) {
-      sonBayrakSrc = img.src;
-      if (typeof window.kureyiSifirlaDon === "function") window.kureyiSifirlaDon();
-    }
-
-    const fb = document.getElementById("feedbackBox");
-    const tag = document.getElementById("globeCountryTag");
-    if (fb && fb.textContent && tag && tag.textContent === "Dönüyor...") {
-      const bulunan = metindenUlkeBul(fb.textContent);
-      if (bulunan && typeof window.ulkeyiKuredeGoster === "function") {
-        window.ulkeyiKuredeGoster(bulunan[0], bulunan[1]);
-      }
-    }
-  }, 250);
-})();
-</script>
-</body>
+syncBanUIForCurrentPlayer();
+renderLeaderboard(getLocalLeaderboard());
+showHomeMenu();
+window.kureyiBaslat();
 </script>
 </body>
 </html>
