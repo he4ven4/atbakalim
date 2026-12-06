@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr" data-theme="dark">
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -698,7 +700,15 @@
           <img id="flagImg" class="flag-img" alt="Bayrak" />
           <div id="flagDiffTag" class="muted" style="margin-top:8px; font-weight:800;">Kolay • 10 sn</div>
         </div>
-        <div id="flagOptions" class="options"></div>
+        <div id="flagOptions" class="options"></div></div>
+    <div id="globeBox" style="margin-top:12px; border:1px solid #243049; border-radius:12px; padding:10px; background:#111827; color:#f8fafc;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong style="font-size:13px;">3D Dünya Haritası</strong>
+        <span id="globeCountryTag" style="font-size:12px; color:#84cc16; font-weight:700;">Dönüyor...</span>
+      </div>
+      <div id="globeCanvasWrap" style="width:100%; height:260px; border-radius:10px; overflow:hidden; background:#070b12; cursor:grab;"></div>
+    </div>
+  </div>
       </div>
 
       <!-- 4. OYUN -->
@@ -2049,6 +2059,173 @@ document.getElementById("admResetLocalBtn").addEventListener("click", () => {
 syncBanUIForCurrentPlayer();
 renderLeaderboard(getLocalLeaderboard());
 showHomeMenu();
+</script>
+<script>
+const ULKE_KONUM = {
+  TR: { lat: 39.0, lon: 35.0, ad: "Türkiye" },
+  DE: { lat: 51.1, lon: 10.4, ad: "Almanya" },
+  FR: { lat: 46.2, lon: 2.2, ad: "Fransa" },
+  IT: { lat: 41.9, lon: 12.6, ad: "İtalya" },
+  ES: { lat: 40.4, lon: -3.7, ad: "İspanya" },
+  GB: { lat: 54.0, lon: -2.0, ad: "Birleşik Krallık" },
+  US: { lat: 39.8, lon: -98.5, ad: "ABD" },
+  BR: { lat: -14.2, lon: -51.9, ad: "Brezilya" },
+  AR: { lat: -38.4, lon: -63.6, ad: "Arjantin" },
+  JP: { lat: 36.2, lon: 138.2, ad: "Japonya" },
+  KR: { lat: 35.9, lon: 127.8, ad: "Güney Kore" },
+  CN: { lat: 35.8, lon: 104.2, ad: "Çin" },
+  RU: { lat: 61.5, lon: 105.3, ad: "Rusya" },
+  CA: { lat: 56.1, lon: -106.3, ad: "Kanada" },
+  GR: { lat: 39.1, lon: 21.8, ad: "Yunanistan" },
+  AZ: { lat: 40.1, lon: 47.6, ad: "Azerbaycan" },
+  EG: { lat: 26.8, lon: 30.8, ad: "Mısır" },
+  AU: { lat: -25.3, lon: 133.8, ad: "Avustralya" }
+};
+
+let kureSahne, kureKamera, kureRender, dunyaGrubu, isaretMesh;
+let hedefEnlem = 25, hedefBoylam = 30, suAnEnlem = 25, suAnBoylam = 30;
+let otomatikDonus = true, surukleniyor = false, oncekiFare = { x: 0, y: 0 };
+const KURE_YARICAP = 1.4;
+
+function enlemBoylamNokta(lat, lon, r = KURE_YARICAP) {
+  const phi = (90 - lat) * Math.PI / 180;
+  const theta = (lon + 180) * Math.PI / 180;
+  return new THREE.Vector3(
+    -r * Math.sin(phi) * Math.cos(theta),
+    r * Math.cos(phi),
+    r * Math.sin(phi) * Math.sin(theta)
+  );
+}
+
+async function kureyiBaslat() {
+  if (kureRender || typeof THREE === "undefined") return;
+  const wrap = document.getElementById("globeCanvasWrap");
+  if (!wrap) return;
+
+  const w = wrap.clientWidth || 340;
+  const h = wrap.clientHeight || 260;
+
+  kureSahne = new THREE.Scene();
+  kureKamera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+  kureKamera.position.z = 4.1;
+
+  kureRender = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  kureRender.setSize(w, h);
+  wrap.appendChild(kureRender.domElement);
+
+  kureSahne.add(new THREE.AmbientLight(0xffffff, 1.3));
+  const isik = new THREE.DirectionalLight(0xffffff, 1.1);
+  isik.position.set(4, 3, 5);
+  kureSahne.add(isik);
+
+  dunyaGrubu = new THREE.Group();
+  kureSahne.add(dunyaGrubu);
+
+  dunyaGrubu.add(new THREE.Mesh(
+    new THREE.SphereGeometry(KURE_YARICAP, 48, 48),
+    new THREE.MeshPhongMaterial({ color: 0x0d2440, emissive: 0x05101f })
+  ));
+
+  const agMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.18 });
+  for (let lat = -60; lat <= 60; lat += 30) {
+    const pts = [];
+    for (let lon = -180; lon <= 180; lon += 5) pts.push(enlemBoylamNokta(lat, lon, KURE_YARICAP + 0.002));
+    dunyaGrubu.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), agMat));
+  }
+  for (let lon = -180; lon < 180; lon += 30) {
+    const pts = [];
+    for (let lat = -90; lat <= 90; lat += 5) pts.push(enlemBoylamNokta(lat, lon, KURE_YARICAP + 0.002));
+    dunyaGrubu.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), agMat));
+  }
+
+  isaretMesh = new THREE.Mesh(
+    new THREE.SphereGeometry(0.045, 16, 16),
+    new THREE.MeshBasicMaterial({ color: 0x84cc16 })
+  );
+  isaretMesh.visible = false;
+  dunyaGrubu.add(isaretMesh);
+
+  if (typeof topojson !== "undefined") {
+    try {
+      const res = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json");
+      const topo = await res.json();
+      const geo = topojson.feature(topo, topo.objects.countries);
+      const sinirMat = new THREE.LineBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.65 });
+
+      const cizgiEkle = (ring, dizi) => {
+        for (let i = 0; i < ring.length - 1; i++) {
+          const [lon1, lat1] = ring[i];
+          const [lon2, lat2] = ring[i + 1];
+          if (Math.abs(lon2 - lon1) > 120) continue;
+          dizi.push(enlemBoylamNokta(lat1, lon1, KURE_YARICAP + 0.004));
+          dizi.push(enlemBoylamNokta(lat2, lon2, KURE_YARICAP + 0.004));
+        }
+      };
+
+      geo.features.forEach(f => {
+        const noktalar = [];
+        const g = f.geometry;
+        if (!g) return;
+        if (g.type === "Polygon") g.coordinates.forEach(r => cizgiEkle(r, noktalar));
+        if (g.type === "MultiPolygon") g.coordinates.forEach(p => p.forEach(r => cizgiEkle(r, noktalar)));
+        if (noktalar.length >= 2) {
+          dunyaGrubu.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(noktalar), sinirMat));
+        }
+      });
+    } catch (_) {}
+  }
+
+  wrap.addEventListener("pointerdown", e => {
+    surukleniyor = true;
+    otomatikDonus = false;
+    oncekiFare = { x: e.clientX, y: e.clientY };
+  });
+  window.addEventListener("pointermove", e => {
+    if (!surukleniyor) return;
+    hedefBoylam -= (e.clientX - oncekiFare.x) * 0.45;
+    hedefEnlem = Math.max(-75, Math.min(75, hedefEnlem + (e.clientY - oncekiFare.y) * 0.45));
+    oncekiFare = { x: e.clientX, y: e.clientY };
+  });
+  window.addEventListener("pointerup", () => { surukleniyor = false; });
+
+  (function dongu() {
+    requestAnimationFrame(dongu);
+    if (otomatikDonus && !surukleniyor) hedefBoylam += 0.35;
+    const farkLon = ((hedefBoylam - suAnBoylam + 540) % 360) - 180;
+    suAnBoylam += farkLon * 0.08;
+    suAnEnlem += (hedefEnlem - suAnEnlem) * 0.08;
+
+    dunyaGrubu.rotation.x = THREE.MathUtils.degToRad(suAnEnlem);
+    dunyaGrubu.rotation.y = -THREE.MathUtils.degToRad(suAnBoylam) + Math.PI / 2;
+    kureRender.render(kureSahne, kureKamera);
+  })();
+}
+
+window.ulkeyiKuredeGoster = function(code, ad) {
+  kureyiBaslat();
+  const bilgi = ULKE_KONUM[code];
+  const etiket = document.getElementById("globeCountryTag");
+  if (!bilgi) {
+    if (etiket) etiket.textContent = ad || code;
+    return;
+  }
+  hedefEnlem = bilgi.lat;
+  hedefBoylam = bilgi.lon;
+  otomatikDonus = false;
+  isaretMesh.position.copy(enlemBoylamNokta(bilgi.lat, bilgi.lon, KURE_YARICAP + 0.02));
+  isaretMesh.visible = true;
+  if (etiket) etiket.textContent = `${bilgi.ad} (${bilgi.lat}°K, ${bilgi.lon}°D)`;
+};
+
+window.kureyiSifirlaDon = function() {
+  kureyiBaslat();
+  otomatikDonus = true;
+  if (isaretMesh) isaretMesh.visible = false;
+  const etiket = document.getElementById("globeCountryTag");
+  if (etiket) etiket.textContent = "Dönüyor...";
+};
+
+kureyiBaslat();
 </script>
 </body>
 </html>
