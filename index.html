@@ -1,61 +1,92 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0f172a">
-  <title>Oyun Merkezi · Mini Oyun Portalı</title>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <title>Oyun Merkezi · Tek ve Çok Oyunculu Mini Oyunlar</title>
+  <meta name="description" content="Ne Kadar Taşır, 10 Kutu Sıralama, Bayrak & 3D Dünya Bulmaca ve Farklı Sayıyı Bul oyunlarını oyna.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #0b1120;
+      --bg: #090d16;
       --bg-soft: #111827;
-      --card: #161f33;
-      --card-2: #1c2740;
+      --card: #151e32;
+      --surface-elev: #0d1322;
+      --line: rgba(148, 163, 184, 0.22);
       --ink: #f8fafc;
-      --muted: #94a3b8;
-      --line: rgba(148, 163, 184, 0.18);
+      --muted: #cbd5e1;
       --green: #a3e635;
-      --green-dark: #142206;
+      --green-dark: #3f6212;
+      --amber: #fbbf24;
+      --red: #fb7185;
       --cyan: #38bdf8;
-      --purple: #a855f7;
-      --amber: #f59e0b;
-      --red: #f43f5e;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --purple: #c084fc;
+      --shadow: 0 18px 42px rgba(0, 0, 0, .48);
+      --header-bg: rgba(9, 13, 22, 0.90);
+      --stage-bg: radial-gradient(circle at 38% 18%, rgba(56, 189, 248, 0.14), transparent 52%),
+                  linear-gradient(180deg, #10192e 0%, #0b1120 75%, #1e293b 76%, #0f172a 100%);
+    }
+
+    body.light-mode {
+      --bg: #f1f5f9;
+      --bg-soft: #e2e8f0;
+      --card: #ffffff;
+      --surface-elev: #f8fafc;
+      --line: rgba(15, 23, 42, 0.16);
+      --ink: #0f172a;
+      --muted: #475569;
+      --green: #65a30d;
+      --green-dark: #3f6212;
+      --amber: #d97706;
+      --red: #e11d48;
+      --cyan: #0284c7;
+      --purple: #7e22ce;
+      --shadow: 0 14px 34px rgba(15, 23, 42, 0.10);
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --stage-bg: radial-gradient(circle at 38% 18%, rgba(2, 132, 199, 0.12), transparent 55%),
+                  linear-gradient(180deg, #e0f2fe 0%, #f1f5f9 75%, #cbd5e1 76%, #94a3b8 100%);
     }
 
     * { box-sizing: border-box; }
 
+    html {
+      font-size: 17px;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.14), transparent 34%),
-        radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.15), transparent 36%),
-        radial-gradient(circle at 50% 95%, rgba(163, 230, 53, 0.10), transparent 40%),
+        radial-gradient(circle at 12% 8%, rgba(163, 230, 53, .08), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, .10), transparent 40%),
         var(--bg);
+      transition: background-color .2s ease, color .2s ease;
     }
 
-    button, input, select { font: inherit; }
-    button { color: inherit; }
+    button, input, select { font: inherit; color: inherit; }
+    .hidden { display: none !important; }
 
-    button:focus-visible, input:focus-visible, select:focus-visible {
-      outline: 2px solid var(--green);
-      outline-offset: 2px;
-    }
-
-    /* ÜST MENÜ */
     .site-header {
-      width: min(1200px, calc(100% - 32px));
-      min-height: 70px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: min(1440px, calc(100% - 28px));
+      min-height: 74px;
       margin: 0 auto;
+      padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       border-bottom: 1px solid var(--line);
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-radius: 0 0 16px 16px;
     }
 
     .brand {
@@ -64,77 +95,78 @@
       gap: 11px;
       color: var(--ink);
       text-decoration: none;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 900;
-      letter-spacing: -.4px;
+      letter-spacing: -.01em;
+      user-select: none;
     }
 
     .brand-mark {
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       display: grid;
       place-items: center;
       border-radius: 10px;
       background: linear-gradient(135deg, #a3e635, #38bdf8);
       color: #0b1120;
-      font-size: 15px;
+      font-size: 18px;
       font-weight: 950;
-      box-shadow: 0 4px 14px rgba(163, 230, 53, 0.32);
+      box-shadow: 0 4px 14px rgba(163, 230, 53, .3);
     }
 
     .brand-sub {
       display: block;
-      font-size: 10px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 650;
       color: var(--muted);
-      letter-spacing: 0;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
+      flex-wrap: wrap;
     }
 
     .header-button, .small-button {
-      min-height: 36px;
-      padding: 0 12px;
+      min-height: 40px;
+      padding: 0 15px;
       border: 1px solid var(--line);
-      border-radius: 9px;
-      background: rgba(30, 41, 59, 0.85);
+      border-radius: 10px;
+      background: var(--card);
       color: var(--ink);
-      font-size: 11px;
-      font-weight: 800;
+      font-size: 13.5px;
+      font-weight: 750;
       cursor: pointer;
-      transition: .16s;
+      transition: .14s;
     }
 
     .header-button:hover, .small-button:hover {
-      border-color: rgba(163, 230, 53, 0.5);
-      background: #24324d;
+      border-color: var(--green);
+      transform: translateY(-1px);
     }
 
     .header-button.accent {
-      border-color: rgba(163, 230, 53, 0.5);
-      background: linear-gradient(135deg, #a3e635, #84cc16);
-      color: #0f1a05;
+      border-color: rgba(132, 204, 22, 0.45);
+      background: rgba(163, 230, 53, 0.14);
+      color: var(--green);
     }
 
     .header-button.admin-badge {
-      border-color: rgba(56, 189, 248, 0.45);
-      background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--amber);
     }
 
     .page {
-      width: min(1200px, calc(100% - 32px));
+      width: min(1440px, calc(100% - 28px));
       margin: 0 auto;
-      padding: 28px 0 34px;
+      padding: 26px 0 48px;
     }
 
-    /* HERO */
     .hero {
-      margin-bottom: 24px;
+      max-width: 820px;
+      margin: 0 auto 24px;
       text-align: center;
     }
 
@@ -142,61 +174,64 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 12px;
+      margin-bottom: 10px;
+      padding: 5px 14px;
+      border: 1px solid rgba(132, 204, 22, 0.35);
       border-radius: 999px;
-      border: 1px solid rgba(163, 230, 53, 0.35);
-      background: rgba(163, 230, 53, 0.1);
+      background: rgba(163, 230, 53, 0.12);
       color: var(--green);
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 1.4px;
+      font-size: 12.5px;
+      font-weight: 850;
+      letter-spacing: .04em;
       text-transform: uppercase;
     }
 
     h1 {
-      margin: 12px 0 8px;
-      font-size: clamp(32px, 5.5vw, 54px);
-      line-height: 1.02;
-      letter-spacing: -2px;
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4.2vw, 44px);
+      font-weight: 950;
+      line-height: 1.1;
+      letter-spacing: -.03em;
     }
 
     .gradient-text {
-      background: linear-gradient(90deg, #a3e635, #38bdf8, #c084fc);
+      background: linear-gradient(120deg, #a3e635 15%, #38bdf8 85%);
       -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    body.light-mode .gradient-text {
+      background: linear-gradient(120deg, #4d7c0f 15%, #0284c7 85%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hero p {
-      margin: 0 auto;
-      max-width: 580px;
+      margin: 0;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 15.5px;
       line-height: 1.55;
     }
 
     .panel {
       border: 1px solid var(--line);
-      border-radius: 16px;
-      background: linear-gradient(180deg, rgba(28, 39, 64, 0.92), rgba(22, 31, 51, 0.96));
-      box-shadow: 0 14px 34px rgba(2, 6, 23, 0.42);
-      backdrop-filter: blur(8px);
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: var(--shadow);
     }
 
-    /* ANA LOBİ */
     .hub-wrap {
-      max-width: 1060px;
-      margin: 0 auto;
+      display: grid;
+      gap: 18px;
     }
 
     .player-bar {
-      padding: 16px 20px;
-      margin-bottom: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      border-color: rgba(163, 230, 53, 0.25);
+      gap: 16px;
+      padding: 16px 20px;
+      flex-wrap: wrap;
     }
 
     .player-bar-info {
@@ -206,58 +241,57 @@
     }
 
     .avatar-pill {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 44px;
+      height: 44px;
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, rgba(163, 230, 53, 0.2), rgba(56, 189, 248, 0.2));
-      border: 1px solid rgba(163, 230, 53, 0.35);
-      font-size: 20px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 22px;
     }
 
     .player-bar-info strong {
       display: block;
-      font-size: 14px;
+      font-size: 15px;
+      font-weight: 850;
     }
 
     .player-bar-info span {
+      display: block;
+      font-size: 13px;
       color: var(--muted);
-      font-size: 11px;
     }
 
     .player-bar-input {
-      width: 260px;
-      height: 42px;
-      padding: 0 13px;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.85);
+      width: min(330px, 100%);
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface-elev);
       color: var(--ink);
+      font-size: 14.5px;
       font-weight: 700;
-      outline: none;
     }
 
-    .player-bar-input:focus {
+    .player-bar-input:focus, .search-input:focus, .text-input:focus, .select-input:focus {
+      outline: none;
       border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.15);
+      box-shadow: 0 0 0 3px rgba(132, 204, 22, 0.22);
     }
 
     .hub-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr);
-      gap: 16px;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 18px;
       align-items: start;
     }
 
     .games-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .games-grid .game-select-card.wide-card {
-      grid-column: 1 / -1;
+      gap: 18px;
     }
 
     .game-select-card {
@@ -265,361 +299,307 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+      transition: transform .16s ease, border-color .16s ease;
     }
 
     .game-select-card:hover {
       transform: translateY(-3px);
-      border-color: rgba(163, 230, 53, 0.45);
-      box-shadow: 0 18px 38px rgba(2, 6, 23, 0.55);
+      border-color: rgba(132, 204, 22, 0.45);
     }
 
     .card-banner {
-      height: 86px;
-      padding: 14px 18px;
+      height: 110px;
+      padding: 16px 20px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-start;
       position: relative;
       overflow: hidden;
     }
 
     .banner-weight {
-      background: linear-gradient(135deg, #1e293b 0%, #3f6212 100%);
+      background: linear-gradient(135deg, #1e293b 0%, #365314 100%);
+      border-bottom: 1px solid rgba(163, 230, 53, .28);
     }
 
     .banner-slots {
-      background: linear-gradient(135deg, #1e1b4b 0%, #6d28d9 100%);
+      background: linear-gradient(135deg, #1e1b4b 0%, #0369a1 100%);
+      border-bottom: 1px solid rgba(56, 189, 248, .28);
     }
 
     .banner-globe {
-      background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 52%, #15803d 100%);
+      background: linear-gradient(135deg, #064e3b 0%, #1d4ed8 100%);
+      border-bottom: 1px solid rgba(52, 211, 153, .28);
+    }
+
+    .banner-odd {
+      background: linear-gradient(135deg, #3b0764 0%, #be123c 100%);
+      border-bottom: 1px solid rgba(244, 114, 182, .28);
     }
 
     .card-icon-big {
-      width: 48px;
-      height: 48px;
+      width: 58px;
+      height: 58px;
       display: grid;
       place-items: center;
-      border-radius: 13px;
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      font-size: 24px;
-      backdrop-filter: blur(6px);
+      border-radius: 15px;
+      background: rgba(15, 23, 42, .55);
+      border: 1px solid rgba(255, 255, 255, .20);
+      font-size: 32px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .3);
     }
 
     .card-badge {
-      padding: 5px 9px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #f8fafc;
-      font-size: 9px;
+      background: rgba(15, 23, 42, .62);
+      border: 1px solid rgba(255, 255, 255, .20);
+      font-size: 12px;
       font-weight: 850;
-      letter-spacing: .3px;
+      color: #f8fafc;
+      letter-spacing: .02em;
     }
 
     .card-body {
-      padding: 16px 18px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      padding: 18px 20px 20px;
+      display: grid;
       gap: 14px;
-      flex: 1;
     }
 
     .game-select-card h2 {
       margin: 0 0 6px;
-      font-size: 18px;
-      letter-spacing: -.3px;
+      font-size: 20px;
+      font-weight: 900;
     }
 
     .game-select-card p {
       margin: 0;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 14px;
       line-height: 1.5;
     }
 
-    .diff-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 12px;
-    }
+    .card-actions { display: grid; gap: 9px; }
 
-    .diff-chip {
-      min-height: 30px;
-      padding: 0 11px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.7);
-      color: var(--muted);
-      font-size: 10px;
+    .primary-button, .secondary-button, .plain-button {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 11px;
+      font-size: 14px;
       font-weight: 850;
       cursor: pointer;
       transition: .14s;
     }
 
-    .diff-chip:hover {
-      border-color: rgba(56, 189, 248, 0.45);
+    .primary-button {
+      background: linear-gradient(135deg, #a3e635, #84cc16);
+      color: #0b1120;
+      box-shadow: 0 6px 18px rgba(132, 204, 22, .28);
+    }
+
+    .primary-button:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .primary-button:disabled {
+      opacity: .42;
+      cursor: not-allowed;
+    }
+
+    .secondary-button {
+      border: 1px solid rgba(2, 132, 199, 0.4);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+    }
+
+    .plain-button {
+      border: 1px solid var(--line);
+      background: var(--surface-elev);
       color: var(--ink);
     }
 
-    .diff-chip.active {
-      border-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.2);
-      color: #bae6fd;
+    .plain-button:hover, .secondary-button:hover {
+      border-color: var(--green);
+      transform: translateY(-1px);
     }
 
-    .card-actions {
-      display: grid;
-      gap: 8px;
-    }
-
-    .card-actions-two {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    /* LİDERLİK TABLOSU */
     .global-board-card {
       padding: 18px;
-      border-color: rgba(245, 158, 11, 0.28);
     }
 
     .global-board-head {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
       margin-bottom: 12px;
     }
 
     .global-board-head h2 {
       margin: 0;
-      font-size: 15px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      font-size: 16px;
+      font-weight: 900;
     }
 
     .live-dot {
-      font-size: 9px;
-      font-weight: 900;
-      color: #fde68a;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .field-label {
-      display: block;
-      margin: 12px 0 7px;
-      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
       font-weight: 850;
+      color: var(--green);
+      background: rgba(163, 230, 53, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(132, 204, 22, 0.35);
     }
 
-    .text-input, .search-input {
-      width: 100%;
-      height: 43px;
-      padding: 0 12px;
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      border-radius: 9px;
-      outline: none;
-      background: rgba(15, 23, 42, 0.85);
-      color: var(--ink);
+    /* EŞYA SEÇİM EKRANI */
+    .picker-panel {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
     }
-
-    .text-input:focus, .search-input:focus { border-color: var(--green); }
-    .text-input::placeholder, .search-input::placeholder { color: #64748b; }
-
-    .primary-button, .secondary-button, .danger-button {
-      min-height: 41px;
-      padding: 0 13px;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      font-size: 11px;
-      font-weight: 900;
-      cursor: pointer;
-      transition: .16s;
-    }
-
-    .primary-button {
-      background: linear-gradient(135deg, #a3e635, #84cc16);
-      color: #101d04;
-      box-shadow: 0 4px 14px rgba(163, 230, 53, 0.25);
-    }
-
-    .primary-button:hover:not(:disabled) {
-      filter: brightness(1.05);
-      transform: translateY(-1px);
-    }
-
-    .secondary-button {
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      color: #04131d;
-      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.22);
-    }
-
-    .secondary-button:hover:not(:disabled) {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-    }
-
-    .danger-button {
-      background: rgba(244, 63, 94, 0.16);
-      color: #fda4af;
-      border-color: rgba(244, 63, 94, 0.4);
-      min-height: 32px;
-      font-size: 10px;
-    }
-
-    .danger-button:hover:not(:disabled) { background: rgba(244, 63, 94, 0.26); }
-
-    .plain-button {
-      min-height: 38px;
-      padding: 0 12px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.65);
-      color: var(--ink);
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: .15s;
-    }
-
-    .plain-button:hover {
-      border-color: rgba(148, 163, 184, 0.45);
-      background: rgba(30, 41, 59, 0.9);
-    }
-
-    button:disabled { opacity: .45; cursor: not-allowed; }
-
-    .hidden { display: none !important; }
-
-    /* EŞYA SEÇİCİ VE ADMİN */
-    .picker-panel, .admin-panel { padding: 20px; }
 
     .picker-top {
       display: flex;
       justify-content: space-between;
-      align-items: end;
-      gap: 15px;
-      margin-bottom: 14px;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
     }
 
-    .picker-top h2 {
-      margin: 0 0 4px;
-      font-size: 18px;
-      letter-spacing: -.4px;
-    }
-
-    .picker-top p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 11px;
-    }
+    .picker-top h2 { margin: 0 0 4px; font-size: 22px; font-weight: 900; }
+    .picker-top p { margin: 0; color: var(--muted); font-size: 14px; }
 
     .picker-tools {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .search-input { width: 210px; height: 37px; font-size: 11px; }
+    .search-input {
+      width: 260px;
+      height: 42px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface-elev);
+      color: var(--ink);
+      font-size: 14px;
+    }
 
     .count-label {
       color: var(--muted);
-      font-size: 10px;
+      font-size: 13px;
+      font-weight: 800;
       white-space: nowrap;
     }
 
     .item-grid {
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 4px;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 8px;
-      max-height: 445px;
-      overflow: auto;
-      padding: 2px 4px 4px 2px;
+      gap: 10px;
     }
 
     .item-choice {
-      min-height: 60px;
-      padding: 9px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      text-align: left;
+      min-height: 92px;
+      padding: 11px 9px;
       border: 1px solid var(--line);
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.72);
+      border-radius: 12px;
+      background: var(--surface-elev);
+      color: var(--ink);
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 6px;
+      text-align: center;
       cursor: pointer;
-      transition: .14s;
+      transition: .12s;
     }
 
     .item-choice:hover {
-      border-color: rgba(163, 230, 53, 0.45);
-      background: rgba(30, 41, 59, 0.9);
+      border-color: rgba(132, 204, 22, 0.55);
+      transform: translateY(-2px);
     }
 
     .item-choice.selected {
       border-color: var(--green);
       background: rgba(163, 230, 53, 0.16);
-      box-shadow: inset 0 0 0 1px rgba(163, 230, 53, 0.5);
+      box-shadow: inset 0 0 0 1px rgba(132, 204, 22, 0.35);
     }
 
-    .item-emoji { font-size: 21px; line-height: 1; }
-    .item-choice-name { font-size: 10px; font-weight: 800; line-height: 1.25; }
+    .item-emoji { font-size: 28px; line-height: 1; }
+
+    .item-choice-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
 
     .picker-bottom {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-top: 14px;
-      padding-top: 13px;
+      margin-top: 16px;
+      padding-top: 16px;
       border-top: 1px solid var(--line);
+      flex-wrap: wrap;
     }
 
-    .selection-label {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
+    .selection-label { color: var(--muted); font-size: 14px; }
     .selection-label strong { color: var(--green); }
-    .picker-bottom-actions { display: flex; gap: 8px; }
+
+    .picker-bottom-actions {
+      display: flex;
+      gap: 9px;
+    }
+
+    .picker-bottom-actions .plain-button { width: auto; min-width: 100px; }
+    .picker-bottom-actions .primary-button { width: auto; min-width: 185px; }
+
+    /* ADMİN PANELİ */
+    .admin-panel {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 24px;
+    }
 
     .admin-stats {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .stat-box {
-      padding: 12px;
+      padding: 15px 16px;
       border: 1px solid var(--line);
-      border-radius: 11px;
-      background: rgba(15, 23, 42, 0.65);
+      border-radius: 13px;
+      background: var(--surface-elev);
     }
 
     .stat-box small {
       display: block;
       color: var(--muted);
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: .5px;
+      margin-bottom: 4px;
     }
 
     .stat-box strong {
-      display: block;
-      margin-top: 4px;
-      font-size: 20px;
+      font-size: 24px;
       font-weight: 950;
       color: var(--green);
     }
@@ -627,482 +607,488 @@
     .admin-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 16px;
     }
 
     .admin-card {
-      padding: 14px;
+      padding: 16px;
       border: 1px solid var(--line);
-      border-radius: 11px;
-      background: rgba(15, 23, 42, 0.6);
+      border-radius: 13px;
+      background: var(--surface-elev);
     }
 
     .admin-card h3 {
-      margin: 0 0 10px;
-      font-size: 13px;
+      margin: 0 0 12px;
+      font-size: 15.5px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .admin-list {
+      max-height: 360px;
+      overflow-y: auto;
       display: grid;
-      gap: 7px;
-      max-height: 310px;
-      overflow: auto;
+      gap: 8px;
     }
 
     .admin-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
       border: 1px solid var(--line);
-      border-radius: 9px;
-      background: rgba(30, 41, 59, 0.7);
-      font-size: 11px;
+      border-radius: 10px;
+      background: var(--card);
+      font-size: 13px;
     }
 
-    .admin-row-info strong { display: block; font-size: 11px; }
-    .admin-row-info span { color: var(--muted); font-size: 9px; }
+    .admin-row-info strong {
+      display: block;
+      font-size: 13.5px;
+    }
 
-    /* ORTAK OYUN ÇERÇEVESİ */
+    .admin-row-info span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .danger-button {
+      min-height: 32px;
+      padding: 0 11px;
+      border: 1px solid rgba(244, 63, 94, .45);
+      border-radius: 8px;
+      background: rgba(244, 63, 94, .14);
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 850;
+      cursor: pointer;
+    }
+
+    /* OYUN EKRANI (BÜYÜTÜLMÜŞ ALAN) */
     .game-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-      padding: 12px 15px;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding: 14px 20px;
     }
 
-    .game-bar-title {
-      margin-bottom: 3px;
-      font-size: 13px;
-      font-weight: 900;
-    }
-
-    .game-bar-subtitle {
-      color: var(--muted);
-      font-size: 11px;
-    }
+    .game-bar-title { font-size: 17px; font-weight: 900; }
+    .game-bar-subtitle { margin-top: 2px; color: var(--muted); font-size: 13.5px; }
 
     .bar-actions {
       display: flex;
+      gap: 8px;
       flex-wrap: wrap;
       justify-content: flex-end;
-      gap: 7px;
     }
 
     .game-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 315px;
-      gap: 14px;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 18px;
       align-items: start;
     }
 
-    .game-card {
-      padding: 16px;
-    }
+    .game-card { padding: 24px 26px; }
 
     .game-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
     }
 
-    .round-label, .status-label {
-      padding: 6px 10px;
-      border: 1px solid var(--line);
+    .round-label { color: var(--muted); font-weight: 800; }
+
+    .status-label {
+      padding: 4px 12px;
       border-radius: 999px;
+      background: var(--bg-soft);
       color: var(--muted);
-      font-size: 9px;
-      font-weight: 900;
+      font-size: 12.5px;
+      font-weight: 850;
     }
 
-    .round-label {
-      border-color: rgba(56, 189, 248, 0.4);
-      background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
-    }
+    .status-label.active { background: rgba(56, 189, 248, 0.16); color: var(--cyan); }
+    .status-label.done { background: rgba(132, 204, 22, 0.18); color: var(--green); }
+    .status-label.fail { background: rgba(244, 63, 94, 0.18); color: var(--red); }
 
-    .status-label.active {
-      border-color: rgba(245, 158, 11, 0.45);
-      background: rgba(245, 158, 11, 0.15);
-      color: #fcd34d;
-    }
-
-    .status-label.done {
-      border-color: rgba(163, 230, 53, 0.45);
-      background: rgba(163, 230, 53, 0.16);
+    .final-banner {
+      margin-bottom: 14px;
+      padding: 13px 16px;
+      border: 1px solid rgba(132, 204, 22, 0.45);
+      border-radius: 12px;
+      background: rgba(163, 230, 53, 0.14);
       color: var(--green);
-    }
-
-    .status-label.fail {
-      border-color: rgba(244, 63, 94, 0.45);
-      background: rgba(244, 63, 94, 0.16);
-      color: #fda4af;
+      font-size: 15px;
+      font-weight: 850;
+      text-align: center;
     }
 
     .game-item {
-      margin: 14px 0 0;
-      text-align: center;
-      font-size: 20px;
-      letter-spacing: -.4px;
+      margin: 0 0 4px;
+      font-size: clamp(23px, 2.8vw, 31px);
+      font-weight: 950;
+      letter-spacing: -.02em;
     }
 
     .game-category {
-      margin-top: 4px;
+      margin-bottom: 14px;
       color: var(--muted);
-      font-size: 11px;
-      text-align: center;
+      font-size: 14px;
     }
 
-    .final-banner {
-      margin: 10px 0 4px;
-      padding: 11px;
-      border: 1px solid rgba(163, 230, 53, 0.45);
-      border-radius: 10px;
-      background: rgba(163, 230, 53, 0.14);
-      color: var(--green);
-      font-size: 12px;
-      font-weight: 900;
-      text-align: center;
-    }
-
-    /* OYUN 1: AĞIRLIK SAHNESİ */
+    /* OYUN 1 SAHNESİ (BÜYÜTÜLMÜŞ) */
     .stage {
       position: relative;
-      height: 274px;
-      margin-top: 10px;
+      height: 410px;
       overflow: hidden;
       border: 1px solid var(--line);
-      border-radius: 12px;
-      background:
-        linear-gradient(rgba(148,163,184,.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148,163,184,.07) 1px, transparent 1px),
-        #0f172a;
-      background-size: 25px 25px;
-      transition: background-color .2s, border-color .2s;
+      border-radius: 16px;
+      background: var(--stage-bg);
     }
 
-    .stage.critical-stress {
-      border-color: var(--amber);
-      background-color: #1f1712;
+    .stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+
+    .stage.shaking::after {
+      opacity: 1;
+      box-shadow: inset 0 0 38px rgba(245, 158, 11, .28);
+    }
+
+    .stage.critical-stress::after {
+      opacity: 1;
+      box-shadow: inset 0 0 54px rgba(244, 63, 94, .44);
     }
 
     .stage.broken {
-      border-color: var(--red);
-      background-color: #221118;
-      animation: stageImpact .35s cubic-bezier(.36,.07,.19,.97) both;
+      animation: stageImpact .38s ease;
+    }
+
+    .stage.broken::after {
+      opacity: 1;
+      box-shadow: inset 0 0 64px rgba(244, 63, 94, .56);
+    }
+
+    .platform {
+      position: absolute;
+      left: 36%;
+      bottom: 18px;
+      width: min(50%, 340px);
+      height: 15px;
+      border: 1px solid rgba(148, 163, 184, .35);
+      border-radius: 999px;
+      background: linear-gradient(180deg, #475569, #1e293b);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, .55);
+      transform: translateX(-50%);
     }
 
     .object-art {
       position: absolute;
-      z-index: 3;
-      bottom: 20px;
       left: 36%;
-      width: 96px;
-      height: 82px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      font-size: 74px;
+      bottom: 31px;
+      z-index: 2;
+      width: 124px;
+      height: 106px;
+      display: grid;
+      place-items: center;
+      font-size: 94px;
       line-height: 1;
       transform: translateX(-50%);
       transform-origin: bottom center;
-      filter: drop-shadow(0 8px 12px rgba(0,0,0,.45));
+      transition: transform .18s ease, filter .18s ease;
       user-select: none;
-      transition: transform .18s ease-out, filter .2s;
     }
 
     .crack-overlay {
       position: absolute;
-      z-index: 5;
-      bottom: 16px;
       left: 36%;
-      width: 112px;
-      height: 92px;
+      bottom: 26px;
+      z-index: 4;
+      width: 140px;
+      height: 112px;
       transform: translateX(-50%);
       pointer-events: none;
       opacity: 0;
-      transition: opacity .15s;
+      transition: opacity .2s ease;
     }
 
-    .stage.critical-stress .crack-overlay { opacity: .65; }
-    .stage.broken .crack-overlay { opacity: 1; }
+    .stage.shaking .crack-overlay {
+      opacity: .55;
+    }
+
+    .stage.critical-stress .crack-overlay,
+    .stage.broken .crack-overlay {
+      opacity: 1;
+    }
 
     .shatter-shards {
       position: absolute;
-      z-index: 6;
-      bottom: 44px;
       left: 36%;
-      width: 140px;
-      height: 90px;
+      bottom: 44px;
+      z-index: 6;
+      width: 160px;
+      height: 120px;
       transform: translateX(-50%);
       pointer-events: none;
     }
 
     .shard {
       position: absolute;
-      width: 9px;
-      height: 9px;
-      background: #94a3b8;
+      width: 11px;
+      height: 11px;
       border-radius: 2px;
+      background: #cbd5e1;
       opacity: 0;
-    }
-
-    .stage.broken .shard {
-      animation: shardFly .58s cubic-bezier(.16,.84,.44,1) forwards;
-    }
-
-    .platform {
-      position: absolute;
-      z-index: 2;
-      bottom: 10px;
-      left: 36%;
-      width: min(56%, 250px);
-      height: 14px;
-      border: 1px solid #64748b;
-      border-radius: 50%;
-      background: linear-gradient(#475569, #1e293b);
-      transform: translateX(-50%);
+      animation: shardFly .65s cubic-bezier(.16,.84,.44,1) forwards;
     }
 
     .weight-stack {
       position: absolute;
-      z-index: 4;
-      bottom: 96px;
       left: 36%;
-      width: 142px;
-      max-height: 118px;
+      bottom: 132px;
+      z-index: 3;
+      width: 185px;
+      max-height: 165px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
+      gap: 2px;
+      overflow: hidden;
       transform: translateX(-50%);
       pointer-events: none;
-      transition: bottom .15s ease-out;
-    }
-
-    .stage.broken .weight-stack {
-      bottom: 52px;
-      transition: bottom .28s cubic-bezier(.55,.06,.68,.19);
+      transition: bottom .18s ease;
     }
 
     .stack-badge {
-      margin-bottom: 3px;
-      padding: 2px 8px;
+      padding: 3px 10px;
+      margin-bottom: 2px;
       border-radius: 999px;
-      background: var(--green);
-      color: #0f1a05;
-      font-size: 8px;
-      font-weight: 900;
-      letter-spacing: .3px;
+      background: rgba(15, 23, 42, .9);
+      border: 1px solid rgba(163, 230, 53, .45);
+      color: #a3e635;
+      font-size: 11px;
+      font-weight: 850;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,.45);
     }
 
     .weight-plate {
-      width: 106px;
-      height: 15px;
-      flex: 0 0 auto;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      border: 1px solid #94a3b8;
-      border-radius: 4px;
-      background: linear-gradient(#64748b, #334155);
-      box-shadow: 0 2px 5px rgba(0,0,0,.35);
-      color: white;
-      font-size: 8px;
+      width: 100%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, .28);
+      border-radius: 5px;
+      background: linear-gradient(90deg, #334155, #64748b 45%, #334155);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, .4);
+      color: #f8fafc;
+      font-size: 11px;
       font-weight: 900;
-      white-space: nowrap;
-      animation: plateDrop .16s ease-out;
+      line-height: 1;
+      overflow: hidden;
+      animation: plateDrop .18s ease-out;
     }
-
-    .weight-plate:nth-child(even) { width: 120px; }
 
     .drop-target {
       position: absolute;
-      z-index: 6;
       left: 36%;
-      bottom: 102px;
-      width: 162px;
-      height: 44px;
-      display: grid;
-      place-items: center;
-      border: 2px dashed transparent;
-      border-radius: 10px;
-      color: transparent;
+      bottom: 138px;
+      z-index: 5;
+      width: 210px;
+      height: 64px;
+      border: 1px dashed transparent;
+      border-radius: 13px;
       transform: translateX(-50%);
-      pointer-events: none;
-      transition: .15s;
+      transition: .14s;
     }
 
     .stage.drag-active .drop-target {
-      border-color: var(--green);
-      color: var(--green);
-      background: rgba(163, 230, 53, 0.16);
-    }
-
-    .stage.drag-active .drop-target::before {
-      content: "AĞIRLIĞI BURAYA BIRAK";
-      font-size: 8px;
-      font-weight: 900;
-      letter-spacing: .5px;
+      border-color: rgba(163, 230, 53, .95);
+      background: rgba(163, 230, 53, .16);
+      box-shadow: 0 0 24px rgba(163, 230, 53, .22);
     }
 
     .weight-rack {
       position: absolute;
+      right: 18px;
+      bottom: 18px;
       z-index: 7;
-      right: 1.5%;
-      bottom: 16px;
-      width: 114px;
-      display: grid;
-      gap: 6px;
-      padding: 8px;
+      width: 162px;
+      padding: 12px;
       border: 1px solid var(--line);
-      border-radius: 10px;
-      background: rgba(30, 41, 59, 0.94);
-      box-shadow: 0 6px 16px rgba(0,0,0,.35);
+      border-radius: 14px;
+      background: var(--card);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .28);
+      display: grid;
+      gap: 9px;
     }
 
     .rack-label {
       color: var(--muted);
-      font-size: 8px;
-      font-weight: 900;
-      text-align: center;
-      text-transform: uppercase;
-      letter-spacing: .6px;
+      font-size: 12.5px;
+      font-weight: 800;
     }
 
-    .select-input {
+    .select-input, .text-input {
       width: 100%;
-      height: 31px;
-      padding: 0 6px;
+      height: 40px;
+      padding: 0 11px;
       border: 1px solid var(--line);
-      border-radius: 7px;
-      background: #0f172a;
+      border-radius: 9px;
+      background: var(--surface-elev);
       color: var(--ink);
-      font-size: 9px;
+      font-size: 14px;
+      font-weight: 700;
     }
+
+    .select-input:disabled, .text-input:disabled { opacity: .45; }
 
     .drag-plate {
-      min-height: 51px;
+      min-height: 58px;
+      padding: 8px;
+      border: 1px solid rgba(163, 230, 53, .55);
+      border-radius: 11px;
+      background: linear-gradient(135deg, #4d7c0f, #365314);
+      color: #ffffff;
       display: grid;
       place-items: center;
-      align-content: center;
       gap: 2px;
-      border: 1px solid rgba(163, 230, 53, 0.45);
-      border-radius: 7px;
-      background: linear-gradient(135deg, #4d7c0f, #365314);
-      color: white;
       cursor: grab;
-      user-select: none;
       touch-action: none;
+      user-select: none;
+      transition: .14s;
     }
 
-    .drag-plate:active { cursor: grabbing; }
-    .drag-plate strong { font-size: 13px; color: #ecfccb; }
-    .drag-plate small { color: #bef264; font-size: 7px; font-weight: 850; }
+    .drag-plate:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
 
-    /* OYUN 2: 10 KUTU RASTGELE SAYI SIRALAMA */
+    .drag-plate:disabled {
+      opacity: .42;
+      cursor: not-allowed;
+    }
+
+    .drag-plate strong { font-size: 17px; font-weight: 950; }
+    .drag-plate small { color: #ecfccb; font-size: 10.5px; font-weight: 850; letter-spacing: .04em; }
+
+    /* OYUN 2: 10 KUTU RASTGELE SAYI SIRALAMA (BÜYÜTÜLMÜŞ) */
     .slots-board {
-      margin-top: 12px;
-      padding: 16px;
+      margin-top: 14px;
+      padding: 22px;
       border: 1px solid var(--line);
-      border-radius: 12px;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.14), transparent 55%),
-        #0f172a;
+      border-radius: 16px;
+      background: var(--surface-elev);
     }
 
     .slots-top-controls {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     .pool-toggle {
-      display: flex;
-      gap: 6px;
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 11px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      gap: 5px;
     }
 
     .pool-btn {
-      min-height: 30px;
-      padding: 0 11px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(30, 41, 59, 0.8);
+      padding: 7px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
       color: var(--muted);
-      font-size: 10px;
+      font-size: 13px;
       font-weight: 850;
       cursor: pointer;
     }
 
     .pool-btn.active {
-      border-color: var(--purple);
-      background: rgba(168, 85, 247, 0.22);
-      color: #e9d5ff;
+      background: var(--green);
+      color: #0b1120;
     }
 
     .drawn-card {
-      margin: 0 auto 16px;
-      max-width: 240px;
-      padding: 13px 16px;
-      border: 2px solid var(--purple);
-      border-radius: 14px;
-      background: linear-gradient(180deg, #1e1b4b, #0f172a);
+      margin: 0 auto 20px;
+      max-width: 280px;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(2, 132, 199, 0.45);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(163, 230, 53, 0.14));
       text-align: center;
-      box-shadow: 0 8px 22px rgba(168, 85, 247, 0.22);
-    }
-
-    .drawn-card.dead {
-      border-color: var(--red);
-      background: linear-gradient(180deg, #3b0d1b, #0f172a);
-      box-shadow: 0 8px 22px rgba(244, 63, 94, 0.25);
-    }
-
-    .drawn-card.complete {
-      border-color: var(--green);
-      background: linear-gradient(180deg, #1a2e05, #0f172a);
-      box-shadow: 0 8px 22px rgba(163, 230, 53, 0.25);
     }
 
     .drawn-card small {
       display: block;
       color: var(--muted);
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 850;
       text-transform: uppercase;
-      letter-spacing: .8px;
+      letter-spacing: .05em;
+      margin-bottom: 4px;
     }
 
     .drawn-number {
-      margin-top: 2px;
-      font-size: 40px;
+      font-size: 52px;
       font-weight: 950;
-      line-height: 1.05;
-      letter-spacing: -1.5px;
-      color: #f8fafc;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .drawn-card.dead {
+      border-color: rgba(244, 63, 94, .55);
+      background: rgba(244, 63, 94, .16);
+    }
+
+    .drawn-card.dead .drawn-number {
+      color: var(--red);
+    }
+
+    .drawn-card.complete {
+      border-color: rgba(132, 204, 22, .65);
+      background: rgba(163, 230, 53, .18);
+    }
+
+    .drawn-card.complete .drawn-number {
+      color: var(--green);
     }
 
     .slots-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 8px;
+      gap: 12px;
     }
 
     .slot-box {
-      min-height: 78px;
-      padding: 8px;
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      background: rgba(30, 41, 59, 0.78);
+      min-height: 92px;
+      padding: 12px 10px;
+      border: 1px dashed rgba(148, 163, 184, .45);
+      border-radius: 14px;
+      background: var(--card);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1112,168 +1098,168 @@
     }
 
     .slot-box:hover:not(:disabled) {
+      border-style: solid;
       border-color: var(--green);
-      background: rgba(163, 230, 53, 0.14);
+      background: rgba(163, 230, 53, .12);
       transform: translateY(-2px);
     }
 
-    .slot-box.filled {
-      border-color: rgba(163, 230, 53, 0.55);
-      background: rgba(163, 230, 53, 0.16);
+    .slot-box:disabled {
       cursor: default;
     }
 
+    .slot-box.filled {
+      border-style: solid;
+      border-color: rgba(132, 204, 22, .55);
+      background: rgba(163, 230, 53, .14);
+    }
+
     .slot-box.invalid-hint {
-      border-color: rgba(244, 63, 94, 0.25);
-      background: rgba(15, 23, 42, 0.45);
-      opacity: .52;
+      opacity: .42;
+      border-color: rgba(244, 63, 94, .35);
     }
 
     .slot-index {
       width: 100%;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 9px;
-      font-weight: 900;
+      font-size: 12px;
+      font-weight: 850;
       color: var(--muted);
     }
 
     .slot-val {
-      font-size: 22px;
+      font-size: 26px;
       font-weight: 950;
-      color: var(--green);
+      color: var(--ink);
     }
 
     .slot-empty-text {
-      font-size: 10px;
-      font-weight: 800;
-      color: #64748b;
+      font-size: 13px;
+      font-weight: 750;
+      color: var(--muted);
     }
 
-    /* OYUN 3: BAYRAK & 3D DÜNYA BULMACA */
+    /* OYUN 3: BAYRAK & 3D DÜNYA BULMACA (BÜYÜTÜLMÜŞ) */
     .geo-top-bar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-top: 10px;
-      padding: 10px 13px;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 12px 16px;
       border: 1px solid var(--line);
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.72);
+      border-radius: 13px;
+      background: var(--surface-elev);
     }
 
     .timer-badge {
-      padding: 4px 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.18);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #7dd3fc;
-      font-size: 12px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(2, 132, 199, 0.4);
+      color: var(--cyan);
+      font-size: 14.5px;
       font-weight: 950;
     }
 
     .timer-badge.urgent {
       background: rgba(244, 63, 94, 0.2);
       border-color: rgba(244, 63, 94, 0.5);
-      color: #fda4af;
+      color: var(--red);
     }
 
     .geo-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 290px;
-      gap: 12px;
-      margin-top: 10px;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
       align-items: stretch;
     }
 
     .flag-box {
-      padding: 15px;
+      padding: 18px;
       border: 1px solid var(--line);
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.72);
+      border-radius: 15px;
+      background: var(--surface-elev);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 13px;
+      justify-content: space-between;
+      gap: 14px;
     }
 
     .flag-frame {
-      width: 210px;
-      height: 132px;
-      border: 2px solid rgba(148, 163, 184, 0.35);
-      border-radius: 10px;
-      overflow: hidden;
-      background: #0b1120;
+      height: 190px;
       display: grid;
       place-items: center;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      border-radius: 12px;
+      background: rgba(15, 23, 42, .45);
+      border: 1px solid var(--line);
+      padding: 12px;
     }
 
     .flag-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+      max-width: 100%;
+      max-height: 164px;
+      border-radius: 7px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, .45);
     }
 
     .options-grid {
-      width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 9px;
     }
 
     .option-btn {
-      min-height: 44px;
-      padding: 8px 10px;
+      min-height: 48px;
+      padding: 9px 12px;
       border: 1px solid var(--line);
-      border-radius: 10px;
-      background: rgba(30, 41, 59, 0.85);
+      border-radius: 11px;
+      background: var(--card);
       color: var(--ink);
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 850;
-      cursor: pointer;
-      transition: .14s;
       text-align: center;
+      cursor: pointer;
+      transition: .12s;
     }
 
     .option-btn:hover:not(:disabled) {
       border-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.16);
+      transform: translateY(-1px);
     }
+
+    .option-btn:disabled { cursor: default; }
 
     .option-btn.correct {
       border-color: var(--green);
-      background: rgba(163, 230, 53, 0.25);
-      color: #ecfccb;
+      background: rgba(163, 230, 53, .22);
+      color: var(--green);
     }
 
     .option-btn.wrong {
       border-color: var(--red);
-      background: rgba(244, 63, 94, 0.22);
-      color: #fecdd3;
+      background: rgba(244, 63, 94, .22);
+      color: var(--red);
     }
 
     .globe-box {
       position: relative;
-      min-height: 278px;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 12px;
+      min-height: 360px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: radial-gradient(circle at center, #0c223f 0%, #060a14 100%);
       overflow: hidden;
-      background:
-        radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.22), transparent 55%),
-        radial-gradient(circle at 50% 50%, #091326, #030712 85%);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
     }
 
     #globeCanvasHost {
       width: 100%;
-      height: 244px;
+      height: 360px;
       cursor: grab;
     }
 
@@ -1282,49 +1268,131 @@
     }
 
     .globe-caption {
-      padding: 7px 10px;
-      border-top: 1px solid var(--line);
-      background: rgba(15, 23, 42, 0.9);
-      font-size: 10px;
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(9, 13, 22, 0.86);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 13px;
       font-weight: 850;
-      color: #bae6fd;
+      color: #e0f2fe;
       text-align: center;
+    }
+
+    /* OYUN 4: FARKLI SAYIYI BUL (4x4 -> 20x20) */
+    .odd-board {
+      margin-top: 14px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface-elev);
+    }
+
+    .odd-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .odd-target-pill {
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(168, 85, 247, 0.38);
+      color: var(--purple);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .odd-grid-wrap {
+      width: 100%;
+      max-width: 740px;
+      aspect-ratio: 1 / 1;
+      max-height: 600px;
+      margin: 0 auto;
+      display: grid;
+      gap: 4px;
+    }
+
+    .odd-cell {
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 900;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform .08s ease, border-color .12s ease, background-color .12s ease;
+    }
+
+    .odd-cell:hover:not(:disabled) {
+      border-color: var(--cyan);
+      background: var(--bg-soft);
+      transform: scale(1.04);
+      z-index: 2;
+    }
+
+    .odd-cell.found-odd {
+      border-color: var(--green);
+      background: rgba(132, 204, 22, 0.25);
+      color: var(--green);
+    }
+
+    .odd-cell.wrong-pick {
+      border-color: var(--red);
+      background: rgba(244, 63, 94, 0.22);
+      color: var(--red);
     }
 
     .game-bottom {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-top: 11px;
-      padding-top: 11px;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
       border-top: 1px solid var(--line);
     }
 
     .load-value {
       color: var(--green);
-      font-size: 21px;
+      font-size: 27px;
       font-weight: 950;
     }
 
     .load-label {
-      margin-left: 5px;
+      margin-left: 6px;
       color: var(--muted);
-      font-size: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
     }
 
     .round-message {
       color: var(--muted);
-      font-size: 10px;
+      font-size: 13.5px;
       text-align: right;
     }
 
     .telemetry-box {
-      margin-top: 10px;
-      padding: 10px;
+      margin-top: 14px;
+      padding: 14px;
       border: 1px solid var(--line);
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.65);
+      border-radius: 12px;
+      background: var(--surface-elev);
     }
 
     .telemetry-head {
@@ -1332,111 +1400,101 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 6px;
-      font-size: 9px;
+      margin-bottom: 9px;
+      font-size: 12.5px;
       font-weight: 850;
       color: var(--muted);
     }
 
     .telemetry-head strong {
       color: var(--ink);
-      font-size: 10px;
+      font-size: 13.5px;
     }
 
     .stress-pill {
-      padding: 2px 8px;
+      padding: 4px 11px;
       border-radius: 999px;
-      background: rgba(163, 230, 53, 0.16);
+      background: rgba(132, 204, 22, 0.16);
       color: var(--green);
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 900;
     }
 
     .stress-pill.warn {
       background: rgba(245, 158, 11, 0.18);
-      color: #fcd34d;
+      color: var(--amber);
     }
 
     .stress-pill.crit {
       background: rgba(244, 63, 94, 0.2);
-      color: #fda4af;
+      color: var(--red);
     }
 
     .force-canvas {
       display: block;
       width: 100%;
-      height: 82px;
+      height: 94px;
       border: 1px solid var(--line);
-      border-radius: 7px;
-      background: #0b1120;
+      border-radius: 9px;
+      background: var(--card);
     }
 
     .mechanics-note {
-      margin-top: 10px;
-      padding: 9px 11px;
+      margin-top: 14px;
+      padding: 13px 15px;
       border: 1px solid var(--line);
-      border-radius: 9px;
-      background: rgba(15, 23, 42, 0.55);
+      border-radius: 11px;
+      background: var(--surface-elev);
       color: var(--muted);
-      font-size: 10px;
-      line-height: 1.5;
+      font-size: 13.5px;
+      line-height: 1.55;
     }
 
     .mechanics-note strong { color: var(--ink); }
 
     /* SAĞ KOLON */
-    .side-column { display: grid; gap: 12px; }
-    .side-card { padding: 15px; }
+    .side-column { display: grid; gap: 16px; }
+    .side-card { padding: 18px; }
 
     .side-card h2 {
-      margin: 0 0 10px;
-      font-size: 13px;
+      margin: 0 0 13px;
+      font-size: 16px;
     }
 
-    .players-list, .score-list, .action-area { display: grid; gap: 7px; }
+    .players-list, .score-list, .action-area { display: grid; gap: 9px; }
 
     .player-row, .score-row {
-      min-height: 36px;
+      min-height: 44px;
       display: grid;
-      grid-template-columns: 24px 1fr auto;
+      grid-template-columns: 28px 1fr auto;
       align-items: center;
-      gap: 8px;
-      padding: 6px 8px;
+      gap: 10px;
+      padding: 8px 11px;
       border: 1px solid var(--line);
-      border-radius: 9px;
-      background: rgba(15, 23, 42, 0.68);
+      border-radius: 11px;
+      background: var(--surface-elev);
     }
 
     .player-icon, .score-rank {
-      width: 22px;
-      height: 22px;
+      width: 26px;
+      height: 26px;
       display: grid;
       place-items: center;
-      border-radius: 6px;
-      background: rgba(148, 163, 184, 0.16);
+      border-radius: 7px;
+      background: var(--bg-soft);
       color: var(--muted);
-      font-size: 10px;
+      font-size: 12.5px;
       font-weight: 900;
     }
 
     .score-row:first-child .score-rank {
       background: rgba(245, 158, 11, 0.25);
-      color: #fde68a;
-    }
-
-    .score-row:nth-child(2) .score-rank {
-      background: rgba(148, 163, 184, 0.28);
-      color: #e2e8f0;
-    }
-
-    .score-row:nth-child(3) .score-rank {
-      background: rgba(217, 119, 6, 0.25);
-      color: #fed7aa;
+      color: var(--amber);
     }
 
     .player-name, .score-name {
       overflow: hidden;
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 800;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -1444,38 +1502,38 @@
 
     .player-state {
       color: var(--muted);
-      font-size: 9px;
+      font-size: 12px;
       text-align: right;
     }
 
     .score-points {
       color: var(--green);
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 900;
       white-space: nowrap;
     }
 
     .waiting-message {
-      padding: 10px;
+      padding: 13px;
       border: 1px dashed var(--line);
-      border-radius: 9px;
+      border-radius: 11px;
       color: var(--muted);
-      font-size: 10px;
-      line-height: 1.45;
+      font-size: 13.5px;
+      line-height: 1.5;
       text-align: center;
     }
 
-    .round-form { display: grid; gap: 7px; }
-    .round-form .field-label { margin-top: 2px; }
-    .round-form .text-input { height: 39px; }
-    .round-form .primary-button { min-height: 40px; }
+    .round-form { display: grid; gap: 9px; }
+    .round-form .field-label { margin-top: 2px; font-size: 13.5px; font-weight: 700; }
+    .round-form .text-input { height: 43px; }
+    .round-form .primary-button { min-height: 44px; }
 
     .result-box {
-      padding: 11px;
-      border: 1px solid rgba(163, 230, 53, 0.35);
-      border-radius: 9px;
-      background: rgba(163, 230, 53, 0.1);
-      font-size: 11px;
+      padding: 13px;
+      border: 1px solid rgba(132, 204, 22, 0.4);
+      border-radius: 11px;
+      background: rgba(163, 230, 53, 0.12);
+      font-size: 14px;
       line-height: 1.55;
     }
 
@@ -1485,38 +1543,38 @@
     }
 
     .result-box strong { color: var(--green); }
-    .result-box.fail-box strong { color: #fda4af; }
+    .result-box.fail-box strong { color: var(--red); }
 
     .drag-help {
-      padding: 10px;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 9px;
-      background: rgba(56, 189, 248, 0.1);
-      color: #bae6fd;
-      font-size: 10px;
+      padding: 13px;
+      border: 1px solid rgba(2, 132, 199, 0.35);
+      border-radius: 11px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--ink);
+      font-size: 13.5px;
       line-height: 1.5;
     }
 
     .drag-help strong {
       display: block;
-      margin-bottom: 3px;
-      color: #7dd3fc;
-      font-size: 11px;
+      margin-bottom: 4px;
+      color: var(--cyan);
+      font-size: 14px;
     }
 
     .toast {
       position: fixed;
       z-index: 1100;
       left: 50%;
-      bottom: 22px;
+      bottom: 24px;
       max-width: calc(100% - 30px);
-      padding: 11px 16px;
-      border: 1px solid rgba(163, 230, 53, 0.45);
-      border-radius: 10px;
-      background: #0f172a;
-      color: #f8fafc;
-      box-shadow: 0 10px 26px rgba(0,0,0,.5);
-      font-size: 11px;
+      padding: 13px 20px;
+      border: 1px solid var(--green);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+      font-size: 14px;
       font-weight: 700;
       text-align: center;
       opacity: 0;
@@ -1528,9 +1586,9 @@
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     .footer-note {
-      margin-top: 20px;
-      color: #64748b;
-      font-size: 10px;
+      margin-top: 26px;
+      color: var(--muted);
+      font-size: 13px;
       line-height: 1.55;
       text-align: center;
     }
@@ -1538,16 +1596,16 @@
     .drag-ghost {
       position: fixed;
       z-index: 1000;
-      width: 112px;
-      height: 36px;
+      width: 124px;
+      height: 40px;
       display: grid;
       place-items: center;
-      border: 1px solid var(--green);
-      border-radius: 7px;
+      border: 1px solid #a3e635;
+      border-radius: 9px;
       background: linear-gradient(135deg, #4d7c0f, #365314);
-      box-shadow: 0 8px 18px rgba(0,0,0,.45);
+      box-shadow: 0 8px 18px rgba(0,0,0,.4);
       color: white;
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 900;
       pointer-events: none;
       transform: translate(-50%, -50%);
@@ -1605,11 +1663,11 @@
 
     body.stream-mode .hero { display: none; }
 
-    @media (max-width: 920px) {
+    @media (max-width: 1020px) {
       .hub-grid, .geo-grid { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 850px) {
+    @media (max-width: 880px) {
       .game-layout, .admin-grid { grid-template-columns: 1fr; }
       .side-column { grid-template-columns: 1fr 1fr; }
       .item-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1617,14 +1675,15 @@
     }
 
     @media (max-width: 580px) {
-      .site-header, .page { width: calc(100% - 22px); }
-      .site-header { min-height: 62px; }
-      .brand { font-size: 14px; }
-      .header-button { min-height: 33px; padding: 0 8px; font-size: 9px; }
+      html { font-size: 16px; }
+      .site-header, .page { width: calc(100% - 20px); }
+      .site-header { min-height: 66px; }
+      .brand { font-size: 16px; }
+      .header-button { min-height: 36px; padding: 0 11px; font-size: 12px; }
       .page { padding-top: 20px; }
       .player-bar { flex-direction: column; align-items: stretch; }
       .player-bar-input { width: 100%; }
-      .games-grid, .card-actions-two, .options-grid { grid-template-columns: 1fr; }
+      .games-grid, .options-grid { grid-template-columns: 1fr; }
       .picker-panel, .admin-panel { padding: 15px; }
       .picker-top { align-items: stretch; flex-direction: column; }
       .picker-tools { width: 100%; }
@@ -1634,17 +1693,17 @@
       .picker-bottom-actions { justify-content: flex-end; }
       .game-bar { align-items: flex-start; flex-direction: column; }
       .bar-actions { justify-content: flex-start; }
-      .game-card { padding: 12px; }
+      .game-card { padding: 14px; }
       .slots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .stage { height: 266px; }
-      .object-art { left: 32%; width: 82px; height: 68px; font-size: 62px; bottom: 18px; }
-      .crack-overlay { left: 32%; width: 92px; height: 76px; bottom: 15px; }
-      .shatter-shards { left: 32%; }
-      .platform { left: 32%; width: min(54%, 205px); }
-      .weight-stack { left: 32%; bottom: 84px; max-height: 112px; width: 128px; }
-      .stage.broken .weight-stack { bottom: 44px; }
-      .drop-target { left: 32%; bottom: 90px; width: 146px; height: 48px; }
-      .weight-rack { right: 1.5%; width: 104px; bottom: 14px; }
+      .stage { height: 300px; }
+      .object-art { left: 33%; width: 92px; height: 78px; font-size: 70px; bottom: 20px; }
+      .crack-overlay { left: 33%; width: 100px; height: 84px; bottom: 16px; }
+      .shatter-shards { left: 33%; }
+      .platform { left: 33%; width: min(54%, 225px); }
+      .weight-stack { left: 33%; bottom: 96px; max-height: 120px; width: 138px; }
+      .stage.broken .weight-stack { bottom: 48px; }
+      .drop-target { left: 33%; bottom: 102px; width: 155px; height: 50px; }
+      .weight-rack { right: 2%; width: 118px; bottom: 14px; }
       .side-column { grid-template-columns: 1fr; }
     }
 
@@ -1669,6 +1728,7 @@
     </a>
     <div class="header-actions">
       <button class="header-button admin-badge hidden" id="adminOpenButton" type="button">Admin Paneli</button>
+      <button class="header-button" id="themeButton" type="button">☀️ Açık Mod</button>
       <button class="header-button" id="streamButton" type="button">Yayın görünümü</button>
       <button class="header-button accent hidden" id="homeButton" type="button">← Oyunlara dön</button>
     </div>
@@ -1676,7 +1736,7 @@
 
   <main class="page">
     <section class="hero" id="hero">
-      <div class="eyebrow">🎮 3 Oyun · Canlı Sıralama</div>
+      <div class="eyebrow">🎮 4 Oyun · Canlı Sıralama</div>
       <h1>Modunu seç, <span class="gradient-text">puanları topla!</span></h1>
       <p>Tek başına rekor kır ya da arkadaşlarına oda kurup meydan oku. Tüm puanların günlük liderlik tablosuna işlenir.</p>
     </section>
@@ -1742,29 +1802,43 @@
           </article>
 
           <!-- OYUN 3 -->
-          <article class="panel game-select-card wide-card">
+          <article class="panel game-select-card">
             <div>
               <div class="card-banner banner-globe">
                 <div class="card-icon-big">🌍</div>
-                <span class="card-badge">10 Soru · 10 Sn Süre · 3D Küre</span>
+                <span class="card-badge">10 Soru · 10 Sn Süre</span>
               </div>
               <div class="card-body" style="padding-bottom:0">
                 <div>
                   <h2>Bayrak &amp; 3D Dünya Bulmaca</h2>
-                  <p>Dünya bayraklarını 10 saniye içinde bil; her sorunun sonunda 3D kıtalı dünya küresi dönüp ülkenin yerini işaretlesin.</p>
-                  <div class="diff-row" id="geoDiffRow">
-                    <button class="diff-chip active" type="button" data-diff="easy">Kolay</button>
-                    <button class="diff-chip" type="button" data-diff="medium">Orta</button>
-                    <button class="diff-chip" type="button" data-diff="hard">Zor</button>
-                    <button class="diff-chip" type="button" data-diff="random">Rastgele</button>
-                  </div>
+                  <p>Dünya bayraklarını 10 saniye içinde bil; her sorunun sonunda 3D kıtalı dünya küresi ülkeyi işaretlesin.</p>
                 </div>
               </div>
             </div>
             <div class="card-body" style="padding-top:12px">
-              <div class="card-actions-two">
-                <button class="primary-button" id="geoSoloButton" type="button">Tek kişilik (10 soru)</button>
-                <button class="secondary-button" id="geoRoomButton" type="button">Arkadaş odası kur (10 soru)</button>
+              <div class="card-actions">
+                <button class="primary-button" id="geoSoloButton" type="button">10 soruluk tura başla</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- OYUN 4 -->
+          <article class="panel game-select-card">
+            <div>
+              <div class="card-banner banner-odd">
+                <div class="card-icon-big">🔎</div>
+                <span class="card-badge">4×4 → 20×20 · Tek Kişilik</span>
+              </div>
+              <div class="card-body" style="padding-bottom:0">
+                <div>
+                  <h2>Farklı Sayıyı Bul</h2>
+                  <p>4×4'ten 20×20'ye kadar büyüyen tabloda tekrarlayan sayıların arasındaki tek farklı sayıyı hızla yakala!</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-body" style="padding-top:12px">
+              <div class="card-actions">
+                <button class="primary-button" id="oddGameButton" type="button">Oyuna başla (4×4 → 20×20)</button>
               </div>
             </div>
           </article>
@@ -1853,7 +1927,7 @@
         <div class="admin-card">
           <h3>
             <span>Eşya Kırılma Eşikleri (100 Eşya)</span>
-            <input class="search-input" id="adminItemSearch" type="search" placeholder="Eşya ara..." style="width:145px;height:30px;font-size:10px">
+            <input class="search-input" id="adminItemSearch" type="search" placeholder="Eşya ara..." style="width:165px;height:34px;font-size:12.5px">
           </h3>
           <div class="admin-list" id="adminItemsList"></div>
         </div>
@@ -1971,10 +2045,10 @@
           <!-- OYUN 3: BAYRAK & 3D DÜNYA BULMACA -->
           <div class="hidden" id="geoGameArea">
             <h2 class="game-item" id="geoQuestionTitle">Bu bayrak hangi ülkeye ait?</h2>
-            <div class="game-category" id="geoDiffCaption">Mod: Kolay · 10 soruluk tur</div>
+            <div class="game-category">10 soruluk tur · Her soru 10 saniye</div>
 
             <div class="geo-top-bar">
-              <span id="geoFeedbackText" style="font-size:11px;font-weight:850;color:#a3e635">Şıkkı seç veya süreyi izle</span>
+              <span id="geoFeedbackText" style="font-size:14px;font-weight:850;color:var(--green)">Şıkkı seç veya süreyi izle</span>
               <span class="timer-badge" id="geoTimerBadge">⏱ 10 sn</span>
             </div>
 
@@ -1995,6 +2069,29 @@
             <div class="game-bottom">
               <div><span class="load-value" id="geoScoreValue">0</span><span class="load-label">tur puanı</span></div>
               <div class="round-message" id="geoBottomMessage">Hızlı bilince daha fazla puan kazanırsın.</div>
+            </div>
+          </div>
+
+          <!-- OYUN 4: FARKLI SAYIYI BUL (4x4 -> 20x20) -->
+          <div class="hidden" id="oddGameArea">
+            <h2 class="game-item" id="oddTitle">Farklı Sayıyı Bul</h2>
+            <div class="game-category" id="oddSubtitle">4×4'ten 20×20'ye kadar ilerle · Tek farklı sayıyı bul</div>
+
+            <div class="odd-board">
+              <div class="odd-top-bar">
+                <span class="odd-target-pill" id="oddTargetInfo">Ortak: 47 · Farklı: 74</span>
+                <button class="small-button" id="restartOddTopBtn" type="button">↻ 4×4'ten Başla</button>
+              </div>
+              <div class="odd-grid-wrap" id="oddGridWrap"></div>
+            </div>
+
+            <div class="game-bottom">
+              <div><span class="load-value" id="oddScoreValue">0</span><span class="load-label">toplam puan</span></div>
+              <div class="round-message" id="oddBottomMessage">Tablo büyüdükçe her doğru bulmada puanın artar.</div>
+            </div>
+
+            <div class="mechanics-note">
+              <strong>🔎 Kural:</strong> Tur <strong>4×4</strong> kare ile başlar; her doğru bulmada boyut <strong>5×5, 6×6...</strong> diye artarak <strong>20×20</strong>'ye kadar çıkar. Yanlış sayıya tıklarsan tur biter.
             </div>
           </div>
         </section>
@@ -2166,84 +2263,57 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       });
 
     const countries = [
-      ["Türkiye", "tr", "easy", 39.9, 32.8],
-      ["Almanya", "de", "easy", 52.5, 13.4],
-      ["Fransa", "fr", "easy", 48.8, 2.3],
-      ["İtalya", "it", "easy", 41.9, 12.5],
-      ["İspanya", "es", "easy", 40.4, -3.7],
-      ["Birleşik Krallık", "gb", "easy", 51.5, -0.1],
-      ["ABD", "us", "easy", 38.9, -77.0],
-      ["Kanada", "ca", "easy", 45.4, -75.7],
-      ["Brezilya", "br", "easy", -15.8, -47.9],
-      ["Arjantin", "ar", "easy", -34.6, -58.4],
-      ["Japonya", "jp", "easy", 35.7, 139.7],
-      ["Güney Kore", "kr", "easy", 37.5, 127.0],
-      ["Çin", "cn", "easy", 39.9, 116.4],
-      ["Hindistan", "in", "easy", 28.6, 77.2],
-      ["Avustralya", "au", "easy", -35.3, 149.1],
-      ["Rusya", "ru", "easy", 55.7, 37.6],
-      ["Mısır", "eg", "easy", 30.0, 31.2],
-      ["Yunanistan", "gr", "easy", 37.9, 23.7],
-      ["Hollanda", "nl", "easy", 52.3, 4.9],
-      ["Portekiz", "pt", "easy", 38.7, -9.1],
-      ["İsveç", "se", "easy", 59.3, 18.0],
-      ["Norveç", "no", "easy", 59.9, 10.7],
-      ["İsviçre", "ch", "easy", 46.9, 7.4],
-      ["Meksika", "mx", "easy", 19.4, -99.1],
-
-      ["Peru", "pe", "medium", -12.0, -77.0],
-      ["Fas", "ma", "medium", 34.0, -6.8],
-      ["Tunus", "tn", "medium", 36.8, 10.2],
-      ["Tayland", "th", "medium", 13.7, 100.5],
-      ["Vietnam", "vn", "medium", 21.0, 105.8],
-      ["Endonezya", "id", "medium", -6.2, 106.8],
-      ["İzlanda", "is", "medium", 64.1, -21.9],
-      ["İrlanda", "ie", "medium", 53.3, -6.2],
-      ["Polonya", "pl", "medium", 52.2, 21.0],
-      ["Ukrayna", "ua", "medium", 50.4, 30.5],
-      ["Romanya", "ro", "medium", 44.4, 26.1],
-      ["Bulgaristan", "bg", "medium", 42.7, 23.3],
-      ["Hırvatistan", "hr", "medium", 45.8, 15.9],
-      ["Kazakistan", "kz", "medium", 51.1, 71.4],
-      ["Azerbaycan", "az", "medium", 40.4, 49.8],
-      ["Gürcistan", "ge", "medium", 41.7, 44.8],
-      ["Şili", "cl", "medium", -33.4, -70.6],
-      ["Kolombiya", "co", "medium", 4.7, -74.0],
-      ["Nijerya", "ng", "medium", 9.0, 7.5],
-      ["Kenya", "ke", "medium", -1.3, 36.8],
-      ["Güney Afrika", "za", "medium", -25.7, 28.2],
-      ["Yeni Zelanda", "nz", "medium", -41.3, 174.7],
-      ["Filipinler", "ph", "medium", 14.6, 121.0],
-      ["Malezya", "my", "medium", 3.1, 101.7],
-
-      ["Tuvalu", "tv", "hard", -8.5, 179.2],
-      ["Kiribati", "ki", "hard", 1.3, 173.0],
-      ["Nauru", "nr", "hard", -0.5, 166.9],
-      ["Palau", "pw", "hard", 7.5, 134.5],
-      ["Esvatini", "sz", "hard", -26.3, 31.1],
-      ["Lesotho", "ls", "hard", -29.3, 27.5],
-      ["Surinam", "sr", "hard", 5.8, -55.2],
-      ["Guyana", "gy", "hard", 6.8, -58.1],
-      ["Komorlar", "km", "hard", -11.7, 43.2],
-      ["Sao Tome ve Principe", "st", "hard", 0.3, 6.7],
-      ["Vanuatu", "vu", "hard", -17.7, 168.3],
-      ["Samoa", "ws", "hard", -13.8, -171.7],
-      ["Tonga", "to", "hard", -21.1, -175.2],
-      ["Brunei", "bn", "hard", 4.9, 114.9],
-      ["Bhutan", "bt", "hard", 27.4, 89.6],
-      ["Cibuti", "dj", "hard", 11.5, 43.1],
-      ["Malavi", "mw", "hard", -13.9, 33.7],
-      ["Benin", "bj", "hard", 6.5, 2.6],
-      ["Togo", "tg", "hard", 6.1, 1.2],
-      ["Burkina Faso", "bf", "hard", 12.3, -1.5],
-      ["Belize", "bz", "hard", 17.2, -88.7],
-      ["Saint Lucia", "lc", "hard", 14.0, -60.9],
-      ["Grenada", "gd", "hard", 12.0, -61.7],
-      ["Andorra", "ad", "hard", 42.5, 1.5]
-    ].map(([name, code, difficulty, lat, lon]) => ({
+      ["Türkiye", "tr", 39.9, 32.8],
+      ["Almanya", "de", 52.5, 13.4],
+      ["Fransa", "fr", 48.8, 2.3],
+      ["İtalya", "it", 41.9, 12.5],
+      ["İspanya", "es", 40.4, -3.7],
+      ["Birleşik Krallık", "gb", 51.5, -0.1],
+      ["ABD", "us", 38.9, -77.0],
+      ["Kanada", "ca", 45.4, -75.7],
+      ["Brezilya", "br", -15.8, -47.9],
+      ["Arjantin", "ar", -34.6, -58.4],
+      ["Japonya", "jp", 35.7, 139.7],
+      ["Güney Kore", "kr", 37.5, 127.0],
+      ["Çin", "cn", 39.9, 116.4],
+      ["Hindistan", "in", 28.6, 77.2],
+      ["Avustralya", "au", -35.3, 149.1],
+      ["Rusya", "ru", 55.7, 37.6],
+      ["Mısır", "eg", 30.0, 31.2],
+      ["Yunanistan", "gr", 37.9, 23.7],
+      ["Hollanda", "nl", 52.3, 4.9],
+      ["Portekiz", "pt", 38.7, -9.1],
+      ["İsveç", "se", 59.3, 18.0],
+      ["Norveç", "no", 59.9, 10.7],
+      ["İsviçre", "ch", 46.9, 7.4],
+      ["Meksika", "mx", 19.4, -99.1],
+      ["Peru", "pe", -12.0, -77.0],
+      ["Fas", "ma", 34.0, -6.8],
+      ["Tunus", "tn", 36.8, 10.2],
+      ["Tayland", "th", 13.7, 100.5],
+      ["Vietnam", "vn", 21.0, 105.8],
+      ["Endonezya", "id", -6.2, 106.8],
+      ["İzlanda", "is", 64.1, -21.9],
+      ["İrlanda", "ie", 53.3, -6.2],
+      ["Polonya", "pl", 52.2, 21.0],
+      ["Ukrayna", "ua", 50.4, 30.5],
+      ["Romanya", "ro", 44.4, 26.1],
+      ["Bulgaristan", "bg", 42.7, 23.3],
+      ["Hırvatistan", "hr", 45.8, 15.9],
+      ["Kazakistan", "kz", 51.1, 71.4],
+      ["Azerbaycan", "az", 40.4, 49.8],
+      ["Gürcistan", "ge", 41.7, 44.8],
+      ["Şili", "cl", -33.4, -70.6],
+      ["Kolombiya", "co", 4.7, -74.0],
+      ["Nijerya", "ng", 9.0, 7.5],
+      ["Kenya", "ke", -1.3, 36.8],
+      ["Güney Afrika", "za", -25.7, 28.2],
+      ["Yeni Zelanda", "nz", -41.3, 174.7],
+      ["Filipinler", "ph", 14.6, 121.0],
+      ["Malezya", "my", 3.1, 101.7]
+    ].map(([name, code, lat, lon]) => ({
       name,
       code,
-      difficulty,
       lat,
       lon,
       flagUrl: `https://flagcdn.com/w320/${code}.png`
@@ -2253,16 +2323,17 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
 
     let mode = "home";
     let selectedSoloItem = null;
-    let selectedGeoDiff = "easy";
     let soloGame = null;
     let slotsGame = null;
     let geoSoloGame = null;
+    let oddGame = null;
     let geoTimerInterval = null;
 
     let soloSessionPoints = 0;
     let soloSessionRounds = 0;
     let slotsSessionWins = 0;
     let slotsSessionBest = 0;
+    let oddSessionBestGrid = 4;
     let soloPlayerName = "";
 
     let app = null;
@@ -2279,7 +2350,6 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
     let logoClicks = 0;
     let logoClickTimer = null;
 
-    // 3D Küre Değişkenleri
     let globeScene = null;
     let globeCamera = null;
     let globeRenderer = null;
@@ -2318,6 +2388,16 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         '"': "&quot;",
         "'": "&#039;"
       })[character]);
+    }
+
+    function applyTheme(isLight) {
+      document.body.classList.toggle("light-mode", isLight);
+      try {
+        localStorage.setItem("nkt_theme", isLight ? "light" : "dark");
+      } catch {}
+      $("themeButton").textContent = isLight ? "🌙 Koyu Mod" : "☀️ Açık Mod";
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", isLight ? "#f1f5f9" : "#0b1120");
     }
 
     function isFirebaseConfigured() {
@@ -2368,12 +2448,14 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       $("hero").classList.toggle("hidden", view === "game" || view === "admin");
 
       const isSlots = view === "game" && mode === "slots";
-      const isGeo = view === "game" && (mode === "geo-solo" || mode === "geo-room");
-      const isLoad = view === "game" && !isSlots && !isGeo;
+      const isGeo = view === "game" && mode === "geo-solo";
+      const isOdd = view === "game" && mode === "odd";
+      const isLoad = view === "game" && !isSlots && !isGeo && !isOdd;
 
       $("loadGameArea").classList.toggle("hidden", !isLoad);
       $("slotsGameArea").classList.toggle("hidden", !isSlots);
       $("geoGameArea").classList.toggle("hidden", !isGeo);
+      $("oddGameArea").classList.toggle("hidden", !isOdd);
 
       if (isGeo) {
         setTimeout(() => initGlobe3D(), 50);
@@ -2474,6 +2556,221 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       if ($("hubLeaderboardList")) $("hubLeaderboardList").innerHTML = html;
       if ($("scoreList")) $("scoreList").innerHTML = html;
       $("scoresHeading").textContent = "🏆 Bugünün en iyileri";
+    }
+
+    /* ==========================================
+       OYUN 4: FARKLI SAYIYI BUL (4x4 -> 20x20)
+       ========================================== */
+    function generateOddLevel(size) {
+      const commonNum = Math.floor(Math.random() * 89) + 10;
+      const reversed = Number(String(commonNum).split("").reverse().join(""));
+      let oddNum;
+      if (reversed !== commonNum && reversed >= 10 && reversed <= 99 && Math.random() < 0.55) {
+        oddNum = reversed;
+      } else {
+        do {
+          oddNum = Math.floor(Math.random() * 89) + 10;
+        } while (oddNum === commonNum);
+      }
+
+      const totalCells = size * size;
+      const oddIndex = Math.floor(Math.random() * totalCells);
+      const cells = Array.from({ length: totalCells }, (_, idx) =>
+        idx === oddIndex ? oddNum : commonNum
+      );
+
+      return {
+        size,
+        commonNum,
+        oddNum,
+        oddIndex,
+        cells
+      };
+    }
+
+    function startOddGame() {
+      stopGeoTimer();
+      const name = cleanName($("nameInput").value);
+      $("nameInput").value = name;
+      playerName = name;
+      soloPlayerName = name;
+      mode = "odd";
+
+      const firstLevel = generateOddLevel(4);
+      oddGame = {
+        size: 4,
+        maxSize: 20,
+        commonNum: firstLevel.commonNum,
+        oddNum: firstLevel.oddNum,
+        oddIndex: firstLevel.oddIndex,
+        cells: firstLevel.cells,
+        wrongIndex: null,
+        status: "playing",
+        score: 0,
+        pointsSettled: false
+      };
+
+      $("modeTitle").textContent = `Farklı Sayıyı Bul · ${soloPlayerName}`;
+      $("modeSubtitle").textContent =
+        "4×4'ten 20×20'ye kadar her turdaki tek farklı sayıyı bul.";
+      $("copyLinkButton").classList.add("hidden");
+      $("chooseAnotherButton").classList.add("hidden");
+      $("playersHeading").textContent = "Tur durumu";
+
+      setVisibleView("game");
+      renderOddGame();
+    }
+
+    async function handleOddCellClick(index) {
+      if (!oddGame || oddGame.status !== "playing") return;
+
+      if (index === oddGame.oddIndex) {
+        const gained = oddGame.size * 5;
+        oddGame.score += gained;
+        if (oddGame.size > oddSessionBestGrid) {
+          oddSessionBestGrid = oddGame.size;
+        }
+
+        if (oddGame.size >= oddGame.maxSize) {
+          oddGame.status = "won_20x20";
+          oddGame.pointsSettled = true;
+          await recordDailyPoints(soloPlayerName, oddGame.score);
+          renderOddGame();
+          showToast(`20×20'yi de tamamladın! +${gained} puan`);
+          return;
+        }
+
+        const nextSize = oddGame.size + 1;
+        const nextLevel = generateOddLevel(nextSize);
+        oddGame.size = nextSize;
+        oddGame.commonNum = nextLevel.commonNum;
+        oddGame.oddNum = nextLevel.oddNum;
+        oddGame.oddIndex = nextLevel.oddIndex;
+        oddGame.cells = nextLevel.cells;
+        oddGame.wrongIndex = null;
+
+        renderOddGame();
+        showToast(`Doğru! Sıradaki ızgara: ${nextSize}×${nextSize} (+${gained}p)`);
+      } else {
+        oddGame.wrongIndex = index;
+        oddGame.status = "failed";
+        oddGame.pointsSettled = true;
+        if (oddGame.score > 0) {
+          await recordDailyPoints(soloPlayerName, oddGame.score);
+        }
+        renderOddGame();
+        showToast(`Yanlış sayı! Doğrusu ${oddGame.oddNum} idi.`);
+      }
+    }
+
+    function renderOddGame() {
+      if (!oddGame) return;
+      const og = oddGame;
+
+      $("roundLabel").textContent = `Izgara ${og.size}×${og.size}`;
+      $("gameStatus").className = "status-label " +
+        (og.status === "won_20x20" ? "done" : og.status === "failed" ? "fail" : "active");
+      $("gameStatus").textContent =
+        og.status === "won_20x20"
+          ? "20×20 Tamamlandı!"
+          : og.status === "failed"
+            ? "Tur Bitti"
+            : `${og.size}×${og.size} Aranıyor`;
+
+      $("finalBanner").classList.toggle("hidden", og.status !== "won_20x20");
+      if (og.status === "won_20x20") {
+        $("finalBanner").textContent =
+          `Tebrikler! 4×4'ten 20×20'ye kadar tüm tabloları bitirdin · Toplam ${og.score} puan`;
+      }
+
+      $("oddTargetInfo").textContent =
+        `Ortak: ${og.commonNum} · Farklı olanı bul (${og.size}×${og.size})`;
+
+      const gridEl = $("oddGridWrap");
+      gridEl.style.gridTemplateColumns = `repeat(${og.size}, minmax(0, 1fr))`;
+      gridEl.style.gridTemplateRows = `repeat(${og.size}, minmax(0, 1fr))`;
+
+      const fontSizePx = og.size <= 5
+        ? 23
+        : og.size <= 8
+          ? 17
+          : og.size <= 12
+            ? 13.5
+            : og.size <= 16
+              ? 11
+              : 9.5;
+
+      gridEl.innerHTML = og.cells.map((num, idx) => {
+        let extra = "";
+        if (og.status !== "playing") {
+          if (idx === og.oddIndex) extra = "found-odd";
+          else if (idx === og.wrongIndex) extra = "wrong-pick";
+        }
+        return `
+          <button class="odd-cell ${extra}" type="button"
+            data-idx="${idx}" style="font-size:${fontSizePx}px"
+            ${og.status !== "playing" ? "disabled" : ""}>
+            ${num}
+          </button>
+        `;
+      }).join("");
+
+      gridEl.querySelectorAll(".odd-cell:not(:disabled)").forEach(btn => {
+        btn.addEventListener("click", () => handleOddCellClick(Number(btn.dataset.idx)));
+      });
+
+      $("oddScoreValue").textContent = String(og.score);
+      $("oddBottomMessage").textContent =
+        og.status === "failed"
+          ? `Farklı sayı ${og.oddNum} idi (${og.size}×${og.size} seviyesinde takıldın).`
+          : og.status === "won_20x20"
+            ? "Tüm seviyeler tamamlandı!"
+            : `Şu an ${og.size}×${og.size} (${og.size * og.size} kare) · Hedef: 20×20`;
+
+      $("playersList").innerHTML = `
+        <div class="player-row">
+          <span class="player-icon">●</span>
+          <span class="player-name">${escapeHTML(soloPlayerName)}</span>
+          <span class="player-state">oyuncu</span>
+        </div>
+        <div class="result-box">
+          Mevcut boyut: <strong>${og.size}×${og.size}</strong><br>
+          En iyi boyut: <strong>${oddSessionBestGrid}×${oddSessionBestGrid}</strong>
+        </div>
+      `;
+
+      const action = $("actionArea");
+      if (og.status === "failed") {
+        action.innerHTML = `
+          <div class="result-box fail-box">
+            <strong>Tur Sona Erdi (${og.size}×${og.size})</strong><br>
+            Farklı sayı: <strong>${og.oddNum}</strong><br>
+            Kazanılan puan: <strong>${og.score} puan</strong>
+          </div>
+          <button class="primary-button" id="oddRestartBtn" type="button">↻ 4×4'ten Yeniden Başla</button>
+        `;
+        $("oddRestartBtn").addEventListener("click", startOddGame);
+      } else if (og.status === "won_20x20") {
+        action.innerHTML = `
+          <div class="result-box">
+            <strong>20×20 Şampiyonu!</strong><br>
+            Toplam puan: <strong>${og.score} puan</strong>
+          </div>
+          <button class="primary-button" id="oddRestartBtn" type="button">↻ Yeni Tur Başlat</button>
+        `;
+        $("oddRestartBtn").addEventListener("click", startOddGame);
+      } else {
+        action.innerHTML = `
+          <div class="drag-help">
+            <strong>${og.size}×${og.size} Tablo</strong>
+            Çoğunluk <strong>${og.commonNum}</strong> sayılarından oluşuyor. Aradaki tek farklı sayıyı bul!
+          </div>
+          <button class="plain-button" id="oddRestartBtn" type="button">↻ 4×4'ten Başla</button>
+        `;
+        $("oddRestartBtn").addEventListener("click", startOddGame);
+      }
+
+      refreshDailyLeaderboardUI();
     }
 
     /* ==========================================
@@ -2725,23 +3022,8 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
     /* ==========================================
        OYUN 3: BAYRAK & KITALI/KARLI 3D DÜNYA BULMACA
        ========================================== */
-    function diffLabelTR(diff) {
-      return {
-        easy: "Kolay",
-        medium: "Orta",
-        hard: "Zor",
-        random: "Rastgele"
-      }[diff] || "Kolay";
-    }
-
-    function buildGeoQuestions(diff, count = GEO_TOTAL_QUESTIONS) {
-      let pool = countries;
-      if (diff !== "random") {
-        const filtered = countries.filter(c => c.difficulty === diff);
-        if (filtered.length >= 4) pool = filtered;
-      }
-
-      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+    function buildGeoQuestions(count = GEO_TOTAL_QUESTIONS) {
+      const shuffled = [...countries].sort(() => Math.random() - 0.5);
       const selected = shuffled.slice(0, Math.min(count, shuffled.length));
 
       return selected.map(target => {
@@ -2766,14 +3048,12 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       return new THREE.Vector3(x, y, z);
     }
 
-    // Yüksek detaylı kıta, kara parçası ve kutup buzulları dokusu oluşturucu
     function createEarthTexture() {
       const canvas = document.createElement("canvas");
       canvas.width = 1024;
       canvas.height = 512;
       const ctx = canvas.getContext("2d");
 
-      // Derin okyanus gradyanı
       const oceanGrad = ctx.createLinearGradient(0, 0, 0, 512);
       oceanGrad.addColorStop(0, "#0b3b66");
       oceanGrad.addColorStop(0.25, "#0e5a8a");
@@ -2783,7 +3063,6 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       ctx.fillStyle = oceanGrad;
       ctx.fillRect(0, 0, 1024, 512);
 
-      // Enlem/boylam ince ızgarası
       ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
       ctx.lineWidth = 1;
       for (let x = 0; x <= 1024; x += 64) {
@@ -2818,54 +3097,43 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         ctx.stroke();
       }
 
-      // KUZEY AMERİKA
       drawLandPolygon([
         [-168, 66], [-140, 70], [-95, 72], [-75, 68], [-55, 52], [-65, 44],
         [-75, 35], [-81, 25], [-90, 21], [-97, 26], [-105, 20], [-92, 15],
         [-80, 9], [-85, 12], [-106, 23], [-118, 33], [-125, 48], [-138, 59], [-162, 60]
       ], "#3f7d20");
 
-      // GRÖNLAND (Karlı / Buzul)
       drawLandPolygon([
         [-58, 76], [-22, 82], [-18, 70], [-42, 60], [-52, 66]
       ], "#e2e8f0", "#cbd5e1");
 
-      // GÜNEY AMERİKA
       drawLandPolygon([
         [-78, 10], [-62, 10], [-50, 1], [-35, -6], [-39, -15], [-44, -23],
         [-54, -33], [-65, -44], [-68, -55], [-74, -52], [-72, -36], [-71, -18],
         [-81, -5], [-78, 5]
       ], "#4d8b31");
 
-      // AVRUPA
       drawLandPolygon([
         [-9, 37], [-9, 43], [-2, 48], [4, 53], [10, 55], [8, 61], [18, 69],
         [30, 70], [42, 66], [52, 62], [58, 52], [44, 45], [30, 46], [26, 41],
         [23, 37], [16, 38], [13, 44], [5, 43], [-4, 36]
       ], "#528c38");
 
-      // İSKANDİNAVYA / KUZEY KAR KUŞAĞI
       drawLandPolygon([
         [6, 61], [16, 69], [30, 70], [32, 64], [22, 60], [12, 59]
       ], "#cbd5e1", "#94a3b8");
 
-      // AFRİKA
       drawLandPolygon([
         [-17, 15], [-13, 28], [-6, 35], [10, 37], [25, 32], [33, 31],
         [43, 12], [51, 11], [41, -2], [40, -15], [35, -26], [28, -33],
         [18, -34], [14, -22], [12, -6], [9, 4], [-5, 5], [-16, 11]
       ], "#658d34");
-      // Sahra Çölü Dokusu
       drawLandPolygon([
         [-14, 18], [-8, 30], [8, 32], [28, 29], [32, 18], [16, 15], [-4, 15]
       ], "#c2a86b", "rgba(194,168,107,0.5)");
 
-      // MADAGASKAR
-      drawLandPolygon([
-        [44, -13], [50, -15], [47, -25], [43, -24]
-      ], "#4d8b31");
+      drawLandPolygon([[44, -13], [50, -15], [47, -25], [43, -24]], "#4d8b31");
 
-      // ASYA
       drawLandPolygon([
         [27, 41], [42, 42], [52, 38], [60, 52], [75, 68], [110, 74], [145, 70],
         [172, 65], [160, 54], [142, 46], [132, 42], [122, 39], [122, 30],
@@ -2873,35 +3141,28 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         [62, 25], [56, 26], [48, 30], [36, 36]
       ], "#4c8532");
 
-      // SİBİRYA KAR KUŞAĞI
       drawLandPolygon([
         [62, 62], [85, 72], [125, 73], [165, 67], [155, 58], [110, 58], [70, 58]
       ], "#dbeafe", "#bfdbfe");
 
-      // ARAP YARIMADASI
       drawLandPolygon([
         [36, 31], [48, 30], [56, 25], [54, 16], [44, 13], [38, 22]
       ], "#cbb279", "rgba(203,178,121,0.5)");
 
-      // JAPONYA & ENDONEZYA & FİLİPİNLER
       drawLandPolygon([[131, 32], [141, 38], [145, 44], [139, 35]], "#4c8532");
       drawLandPolygon([[96, 4], [106, -6], [118, -8], [115, 2]], "#4c8532");
       drawLandPolygon([[120, 18], [126, 12], [122, 6], [119, 13]], "#4c8532");
 
-      // AVUSTRALYA & YENİ ZELANDA
       drawLandPolygon([
         [114, -22], [129, -14], [142, -12], [153, -27], [148, -38],
         [136, -35], [124, -33], [115, -34]
       ], "#b5894c");
       drawLandPolygon([[168, -46], [176, -37], [178, -41], [171, -46]], "#4c8532");
 
-      // ANTARKTİKA (Tamamen Kar / Buzul)
       ctx.fillStyle = "#f1f5f9";
       ctx.fillRect(0, 456, 1024, 56);
       ctx.fillStyle = "#cbd5e1";
       ctx.fillRect(0, 452, 1024, 6);
-
-      // Kuzey Kutbu Buzulu
       ctx.fillStyle = "#e2e8f0";
       ctx.fillRect(0, 0, 1024, 22);
 
@@ -2910,7 +3171,6 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       return tex;
     }
 
-    // Hafif bulut katmanı dokusu
     function createCloudTexture() {
       const canvas = document.createElement("canvas");
       canvas.width = 512;
@@ -2964,8 +3224,8 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       const host = $("globeCanvasHost");
       if (!host || typeof THREE === "undefined") return;
 
-      const w = Math.max(200, host.clientWidth || 270);
-      const h = 244;
+      const w = Math.max(240, host.clientWidth || 380);
+      const h = 360;
 
       if (!globeRenderer) {
         globeScene = new THREE.Scene();
@@ -2987,17 +3247,14 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
 
         globeGroup = new THREE.Group();
 
-        // Kıtalı ve Karlı Dünya Küresi
         const earthTex = createEarthTexture();
         const sphereGeo = new THREE.SphereGeometry(1, 48, 48);
         const sphereMat = new THREE.MeshPhongMaterial({
           map: earthTex,
           shininess: 16
         });
-        const earthMesh = new THREE.Mesh(sphereGeo, sphereMat);
-        globeGroup.add(earthMesh);
+        globeGroup.add(new THREE.Mesh(sphereGeo, sphereMat));
 
-        // Hareketli İnce Bulut Katmanı
         const cloudTex = createCloudTexture();
         const cloudGeo = new THREE.SphereGeometry(1.018, 40, 40);
         const cloudMat = new THREE.MeshLambertMaterial({
@@ -3009,7 +3266,6 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         cloudsMesh = new THREE.Mesh(cloudGeo, cloudMat);
         globeGroup.add(cloudsMesh);
 
-        // Atmosfer Parlaması (Dış Hale)
         const atmoGeo = new THREE.SphereGeometry(1.06, 36, 36);
         const atmoMat = new THREE.MeshBasicMaterial({
           color: 0x38bdf8,
@@ -3019,33 +3275,27 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         });
         globeGroup.add(new THREE.Mesh(atmoGeo, atmoMat));
 
-        // 3D Konum Pini (Çubuk + Parlayan Kırmızı Küre)
         pinGroup = new THREE.Group();
         const stemGeo = new THREE.CylinderGeometry(0.012, 0.004, 0.16, 10);
         stemGeo.rotateX(Math.PI / 2);
         stemGeo.translate(0, 0, 0.08);
-        const stemMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
-        pinGroup.add(new THREE.Mesh(stemGeo, stemMat));
+        pinGroup.add(new THREE.Mesh(stemGeo, new THREE.MeshBasicMaterial({ color: 0xf8fafc })));
 
         const headGeo = new THREE.SphereGeometry(0.055, 16, 16);
         headGeo.translate(0, 0, 0.16);
-        const headMat = new THREE.MeshBasicMaterial({ color: 0xf43f5e });
-        pinGroup.add(new THREE.Mesh(headGeo, headMat));
+        pinGroup.add(new THREE.Mesh(headGeo, new THREE.MeshBasicMaterial({ color: 0xf43f5e })));
 
         const ringGeo = new THREE.RingGeometry(0.06, 0.095, 24);
         ringGeo.translate(0, 0, 0.015);
-        const ringMat = new THREE.MeshBasicMaterial({
+        pinGroup.add(new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({
           color: 0xa3e635,
           side: THREE.DoubleSide
-        });
-        pinGroup.add(new THREE.Mesh(ringGeo, ringMat));
+        })));
 
         pinGroup.visible = false;
         globeGroup.add(pinGroup);
-
         globeScene.add(globeGroup);
 
-        // Fare / Dokunmatik ile küreyi döndürme
         host.addEventListener("pointerdown", e => {
           isDraggingGlobe = true;
           lastGlobePointerX = e.clientX;
@@ -3070,9 +3320,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
 
         const animateGlobe = () => {
           requestAnimationFrame(animateGlobe);
-          if (cloudsMesh) {
-            cloudsMesh.rotation.y += 0.0014;
-          }
+          if (cloudsMesh) cloudsMesh.rotation.y += 0.0014;
           if (globeGroup && !isDraggingGlobe) {
             if (pinGroup && pinGroup.visible) {
               globeGroup.rotation.y += (targetGlobeRotY - globeGroup.rotation.y) * 0.08;
@@ -3100,9 +3348,8 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       soloPlayerName = name;
       mode = "geo-solo";
 
-      const questions = buildGeoQuestions(selectedGeoDiff, GEO_TOTAL_QUESTIONS);
+      const questions = buildGeoQuestions(GEO_TOTAL_QUESTIONS);
       geoSoloGame = {
-        diff: selectedGeoDiff,
         questions,
         index: 0,
         timeLeft: GEO_SECONDS_PER_QUESTION,
@@ -3116,7 +3363,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
 
       $("modeTitle").textContent = `Bayrak & 3D Dünya · ${soloPlayerName}`;
       $("modeSubtitle").textContent =
-        `Mod: ${diffLabelTR(selectedGeoDiff)} · 10 soru, soru başına 10 saniye.`;
+        "10 soruluk bayrak bulmacası · Her soru 10 saniye.";
       $("copyLinkButton").classList.add("hidden");
       $("chooseAnotherButton").classList.add("hidden");
       $("playersHeading").textContent = "Bu tur durumu";
@@ -3167,9 +3414,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       const isCorrect = chosenCode === currentQ.target.code;
 
       if (isCorrect) {
-        const diffMultiplier = { easy: 1, medium: 1.25, hard: 1.6, random: 1.3 }[geoSoloGame.diff] || 1;
-        const speedBonus = geoSoloGame.timeLeft * 2;
-        const pts = Math.round((10 + speedBonus) * diffMultiplier);
+        const pts = 10 + geoSoloGame.timeLeft * 2;
         geoSoloGame.lastEarned = pts;
         geoSoloGame.totalScore += pts;
         geoSoloGame.correctCount += 1;
@@ -3224,8 +3469,6 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
           `Tur Tamamlandı! ${gg.correctCount}/${gg.questions.length} doğru · Toplam ${gg.totalScore} puan`;
       }
 
-      $("geoDiffCaption").textContent =
-        `Mod: ${diffLabelTR(gg.diff)} · Zorluk: ${{ easy: "Kolay", medium: "Orta", hard: "Zor" }[q.target.difficulty] || "Genel"}`;
       $("geoFlagImg").src = q.target.flagUrl;
       $("geoFlagImg").alt = `${q.target.name} bayrağı`;
       renderGeoTimerBadge();
@@ -3321,7 +3564,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
 
       if (!filtered.length) {
         $("itemGrid").innerHTML =
-          `<div style="grid-column:1/-1;padding:20px;text-align:center;color:#94a3b8;font-size:12px">Bu aramayla eşleşen eşya bulunamadı.</div>`;
+          `<div style="grid-column:1/-1;padding:20px;text-align:center;color:var(--muted);font-size:14px">Bu aramayla eşleşen eşya bulunamadı.</div>`;
         return;
       }
 
@@ -3436,7 +3679,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       stack.innerHTML = "";
 
       const isMobile = window.innerWidth <= 580;
-      const baseBottom = isBroken ? (isMobile ? 44 : 52) : (isMobile ? 84 : 96);
+      const baseBottom = isBroken ? (isMobile ? 48 : 64) : (isMobile ? 96 : 132);
       stack.style.bottom = `${baseBottom}px`;
 
       const MAX_VISIBLE = 10;
@@ -3449,9 +3692,9 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         stack.appendChild(badge);
       }
 
-      const maxStackPx = isMobile ? 84 : 96;
+      const maxStackPx = isMobile ? 96 : 136;
       const plateHeight = visibleValues.length
-        ? Math.max(7, Math.min(15, Math.floor(maxStackPx / visibleValues.length)))
+        ? Math.max(9, Math.min(18, Math.floor(maxStackPx / visibleValues.length)))
         : 0;
 
       visibleValues.forEach((amount, index) => {
@@ -3494,8 +3737,8 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
 
       const dpr = window.devicePixelRatio || 1;
       const rect = canvas.getBoundingClientRect();
-      const width = Math.max(260, Math.floor(rect.width || 520));
-      const height = 82;
+      const width = Math.max(260, Math.floor(rect.width || 620));
+      const height = 94;
 
       if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
         canvas.width = width * dpr;
@@ -3506,14 +3749,19 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
-      const padL = 38;
+      const isLight = document.body.classList.contains("light-mode");
+      const gridColor = isLight ? "rgba(15, 23, 42, 0.12)" : "rgba(148, 163, 184, 0.16)";
+      const labelColor = isLight ? "#475569" : "#94a3b8";
+      const lineColor = broken ? "#e11d48" : (isLight ? "#65a30d" : "#a3e635");
+
+      const padL = 46;
       const padR = 14;
       const padT = 12;
-      const padB = 18;
+      const padB = 20;
       const plotW = width - padL - padR;
       const plotH = height - padT - padB;
 
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
+      ctx.strokeStyle = gridColor;
       ctx.lineWidth = 1;
       [0, 0.5, 1].forEach(step => {
         const y = padT + plotH * (1 - step);
@@ -3523,19 +3771,8 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         ctx.stroke();
       });
 
-      if (broken) {
-        ctx.save();
-        ctx.setLineDash([4, 4]);
-        ctx.strokeStyle = "#f43f5e";
-        ctx.beginPath();
-        ctx.moveTo(padL, padT);
-        ctx.lineTo(padL + plotW, padT);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "800 9px Inter, sans-serif";
+      ctx.fillStyle = labelColor;
+      ctx.font = "700 11px Inter, sans-serif";
       ctx.textAlign = "right";
       const maxAxis = broken
         ? Math.max(safeLimit, currentLoad)
@@ -3566,7 +3803,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         points.forEach(p => ctx.lineTo(p.x, p.y));
         ctx.lineTo(points[points.length - 1].x, padT + plotH);
         ctx.closePath();
-        ctx.fillStyle = broken ? "rgba(244, 63, 94, 0.2)" : "rgba(163, 230, 53, 0.2)";
+        ctx.fillStyle = broken ? "rgba(225, 29, 72, 0.16)" : "rgba(132, 204, 22, 0.18)";
         ctx.fill();
 
         ctx.beginPath();
@@ -3574,17 +3811,9 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
           if (i === 0) ctx.moveTo(p.x, p.y);
           else ctx.lineTo(p.x, p.y);
         });
-        ctx.strokeStyle = broken ? "#f43f5e" : "#a3e635";
-        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = lineColor;
+        ctx.lineWidth = 2.5;
         ctx.stroke();
-
-        points.forEach((p, i) => {
-          if (i === 0) return;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, i === points.length - 1 ? 3.5 : 2.3, 0, Math.PI * 2);
-          ctx.fillStyle = broken && i === points.length - 1 ? "#f43f5e" : "#ecfccb";
-          ctx.fill();
-        });
       }
     }
 
@@ -3639,7 +3868,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         <div class="result-box">
           Bu deneme: <strong>${soloGame.scoreApplied ? soloGame.score : 0} puan</strong><br>
           Toplam: <strong>${soloSessionPoints} puan</strong>
-          <span style="color:#94a3b8"> · ${soloSessionRounds} deneme</span>
+          <span style="color:var(--muted)"> · ${soloSessionRounds} deneme</span>
         </div>
       `;
 
@@ -4347,6 +4576,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       soloGame = null;
       slotsGame = null;
       geoSoloGame = null;
+      oddGame = null;
       mode = "home";
 
       const url = new URL(location.href);
@@ -4483,20 +4713,20 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
     $("joinRoomButton").addEventListener("click", joinRoom);
     $("slotsGameButton").addEventListener("click", () => startSlotsGame(100));
     $("slotsGame50Button").addEventListener("click", () => startSlotsGame(50));
-
-    document.querySelectorAll("#geoDiffRow .diff-chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        selectedGeoDiff = btn.dataset.diff;
-        document.querySelectorAll("#geoDiffRow .diff-chip").forEach(b =>
-          b.classList.toggle("active", b.dataset.diff === selectedGeoDiff)
-        );
-      });
-    });
-
     $("geoSoloButton").addEventListener("click", startGeoSoloGame);
-    $("geoRoomButton").addEventListener("click", () => {
-      showToast("10 soruluk bayrak turu başlatıldı! Skorun canlı liderlik tablosuna işlenir.");
-      startGeoSoloGame();
+    $("oddGameButton").addEventListener("click", startOddGame);
+    $("restartOddTopBtn").addEventListener("click", startOddGame);
+
+    $("themeButton").addEventListener("click", () => {
+      const nextIsLight = !document.body.classList.contains("light-mode");
+      applyTheme(nextIsLight);
+      if (mode === "solo" && soloGame) {
+        renderForceChart(soloGame.plates, soloGame.load, soloGame.item.limit, soloGame.broken);
+      } else if (mode === "room" && roomData) {
+        const g = roomData.game || {};
+        const it = roomItem();
+        renderForceChart(g.plates || {}, g.load || 0, it ? it.limit : 100, !!g.broken);
+      }
     });
 
     document.querySelectorAll("#poolToggle .pool-btn").forEach(btn => {
@@ -4648,6 +4878,11 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         refreshDailyLeaderboardUI();
       }
     }
+
+    const savedTheme = (() => {
+      try { return localStorage.getItem("nkt_theme"); } catch { return null; }
+    })();
+    applyTheme(savedTheme === "light");
 
     if (isAdminUnlocked) {
       $("adminOpenButton").classList.remove("hidden");
