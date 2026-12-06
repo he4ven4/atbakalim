@@ -4,7 +4,6 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>At Bakalım</title>
-<!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XMZQ8PED1Q"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -39,11 +38,7 @@
     line-height: 1.45;
   }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 16px 48px; }
-
-  .topbar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 12px; margin-bottom: 16px;
-  }
+  .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
   .brand { display: flex; align-items: center; gap: 10px; }
   .logo {
     width: 38px; height: 38px; border-radius: 12px;
@@ -53,49 +48,27 @@
   }
   .title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
   .subtitle { font-size: 12px; color: var(--muted); }
-
   .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
-  .modes {
-    display: grid; grid-template-columns: repeat(4, 1fr);
-    gap: 8px; margin-bottom: 16px;
-  }
+  .modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
   @media (max-width: 720px) { .modes { grid-template-columns: repeat(2, 1fr); } }
-
   .mode-btn {
     border: 1px solid var(--line); background: var(--card); color: var(--text);
     padding: 12px 14px; border-radius: 14px; cursor: pointer; text-align: left;
     transition: all .15s ease; box-shadow: 0 2px 8px rgba(15,23,42,.03);
   }
   .mode-btn:hover { border-color: #cbd5e1; transform: translateY(-1px); }
-  .mode-btn.active {
-    background: var(--accent-soft); border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgba(37,99,235,.12);
-  }
+  .mode-btn.active { background: var(--accent-soft); border-color: var(--accent); box-shadow: 0 0 0 2px rgba(37,99,235,.12); }
   .mode-btn .m-title { font-weight: 700; font-size: 14px; display: block; }
   .mode-btn .m-desc { font-size: 12px; color: var(--muted); display: block; margin-top: 2px; }
-
-  .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px;
-  }
-  .card-head {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-    gap: 10px; margin-bottom: 14px;
-  }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px; }
+  .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
   .card-title { font-size: 16px; font-weight: 800; margin: 0; }
   .muted { color: var(--muted); font-size: 13px; }
-
-  .stats {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px;
-  }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
   @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-  .stat {
-    background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
-  }
+  .stat { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
   .stat .k { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 700; }
   .stat .v { font-size: 18px; font-weight: 800; margin-top: 2px; }
-
   .btn {
     border: 1px solid var(--line); background: #fff; color: var(--text);
     padding: 9px 14px; border-radius: 11px; font-weight: 700; font-size: 13px;
@@ -110,30 +83,22 @@
   .btn.danger { background: var(--bad); color: #fff; border-color: var(--bad); }
   .btn.soft { background: var(--accent-soft); color: var(--accent); border-color: #bfdbfe; }
   .btn.sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
-
   .input, .select {
     border: 1px solid #cbd5e1; border-radius: 11px; padding: 9px 12px;
     font-size: 13px; background: #fff; color: var(--text); outline: none;
   }
   .input:focus, .select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
-
-  .prompt-box {
-    background: #f8fafc; border: 1px solid var(--line); border-radius: 14px;
-    padding: 16px; margin-bottom: 14px;
-  }
+  .prompt-box { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
   .prompt-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
   .prompt-main { font-size: 22px; font-weight: 800; margin-top: 4px; }
   .prompt-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
-
   .flag-img {
     width: 120px; height: 80px; object-fit: cover; border-radius: 10px;
     border: 1px solid var(--line); box-shadow: 0 4px 12px rgba(15,23,42,.08);
     display: block; margin-top: 10px; background: #f1f5f9;
   }
-
   .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; align-items: start; }
   @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
-
   .map-stage {
     position: relative; width: 100%; height: 400px; border-radius: 14px;
     overflow: hidden; border: 1px solid #cbd5e1; background: #dbeafe;
@@ -141,29 +106,21 @@
   }
   @media (max-width: 640px) { .map-stage { height: 320px; } }
   .map-stage svg { width: 100%; height: 100%; display: block; }
-  .country-path {
-    fill: #ffffff; stroke: #64748b; stroke-width: 0.9;
-    cursor: pointer; transition: fill .12s ease;
-  }
+  .country-path { fill: #ffffff; stroke: #64748b; stroke-width: 0.9; cursor: pointer; transition: fill .12s ease; }
   .country-path:hover { fill: #bfdbfe; }
   .country-path.picked { fill: #93c5fd; stroke: #1d4ed8; stroke-width: 1.6; }
   .country-path.correct { fill: #86efac !important; stroke: #15803d !important; stroke-width: 1.8; }
   .country-path.wrong { fill: #fca5a5 !important; stroke: #b91c1c !important; stroke-width: 1.8; }
-
-  .map-zoom {
-    position: absolute; right: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 6px; z-index: 5;
-  }
+  .map-zoom { position: absolute; right: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 6px; z-index: 5; }
   .map-zoom button {
     width: 32px; height: 32px; border-radius: 9px; border: 1px solid #cbd5e1;
     background: rgba(255,255,255,.94); font-weight: 800; cursor: pointer; color: var(--text);
   }
-  .map-zoom button:hover { background: #fff; }
   .map-tip {
     position: absolute; left: 10px; top: 10px; z-index: 5;
     background: rgba(15,23,42,.86); color: #fff; font-size: 12px; font-weight: 700;
     padding: 5px 10px; border-radius: 8px; pointer-events: none;
   }
-
   .globe-wrap {
     position: relative; width: 100%; height: 390px; border-radius: 14px;
     overflow: hidden; border: 1px solid #1e293b;
@@ -181,10 +138,7 @@
     background: rgba(15, 23, 42, .78); color: #f8fafc; border: 1px solid rgba(255,255,255,.14);
     font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 8px;
   }
-  .globe-actions {
-    position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; z-index: 4;
-  }
-
+  .globe-actions { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; z-index: 4; }
   .options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   @media (max-width: 520px) { .options { grid-template-columns: 1fr; } }
   .opt-btn {
@@ -195,21 +149,15 @@
   .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
   .opt-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: #14532d; }
   .opt-btn.wrong { background: var(--bad-soft); border-color: var(--bad); color: #7f1d1d; }
-
-  .feedback {
-    margin-top: 12px; padding: 11px 13px; border-radius: 12px;
-    font-size: 13px; font-weight: 600; display: none;
-  }
+  .feedback { margin-top: 12px; padding: 11px 13px; border-radius: 12px; font-size: 13px; font-weight: 600; display: none; }
   .feedback.show { display: block; }
   .feedback.ok { background: var(--ok-soft); color: #14532d; border: 1px solid #86efac; }
   .feedback.bad { background: var(--bad-soft); color: #7f1d1d; border: 1px solid #fca5a5; }
   .feedback.info { background: var(--accent-soft); color: #1e3a8a; border: 1px solid #bfdbfe; }
-
   .ranking { display: flex; flex-direction: column; gap: 7px; }
   .rank-row {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); background: #f8fafc;
-    font-size: 13px;
+    padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); background: #f8fafc; font-size: 13px;
   }
   .rank-row.me { background: var(--accent-soft); border-color: #93c5fd; }
   .rank-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
@@ -223,16 +171,13 @@
   .r-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .r-sub { font-size: 11px; color: var(--muted); }
   .r-score { font-weight: 800; font-size: 14px; color: var(--accent); flex-shrink: 0; }
-
   .pill {
     display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
-    border-radius: 999px; font-size: 12px; font-weight: 700;
-    background: #f1f5f9; color: #334155;
+    border-radius: 999px; font-size: 12px; font-weight: 700; background: #f1f5f9; color: #334155;
   }
   .pill.live { background: #dcfce7; color: #166534; }
   .pill.warn { background: #fef3c7; color: #92400e; }
   .pill.bad { background: #fee2e2; color: #991b1b; }
-
   .modal-backdrop {
     position: fixed; inset: 0; background: rgba(15, 23, 42, .48);
     display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
@@ -361,13 +306,11 @@
               <path id="c-GR" class="country-path" data-code="GR" d="M542,194 L556,194 L554,214 L540,212 Z" />
               <path id="c-NL" class="country-path" data-code="NL" d="M494,140 L505,140 L505,152 L494,152 Z" />
               <path id="c-CH" class="country-path" data-code="CH" d="M502,166 L516,166 L516,175 L502,175 Z" />
-
               <path id="c-EG" class="country-path" data-code="EG" d="M556,222 L582,222 L582,250 L556,250 Z" />
               <path id="c-MA" class="country-path" data-code="MA" d="M450,212 L474,210 L472,230 L448,228 Z" />
               <path id="c-NG" class="country-path" data-code="NG" d="M494,256 L520,256 L520,280 L494,280 Z" />
               <path id="c-KE" class="country-path" data-code="KE" d="M566,278 L586,278 L586,304 L566,304 Z" />
               <path id="c-ZA" class="country-path" data-code="ZA" d="M536,346 L568,346 L562,378 L534,374 Z" />
-
               <path id="c-JP" class="country-path" data-code="JP" d="M796,184 L814,178 L810,206 L792,206 Z" />
               <path id="c-CN" class="country-path" data-code="CN" d="M680,174 L764,172 L758,226 L684,224 Z" />
               <path id="c-IN" class="country-path" data-code="IN" d="M666,228 L704,228 L686,282 L672,282 Z" />
@@ -375,7 +318,6 @@
               <path id="c-SA" class="country-path" data-code="SA" d="M594,224 L628,226 L622,258 L590,250 Z" />
               <path id="c-ID" class="country-path" data-code="ID" d="M736,298 L786,302 L782,318 L732,314 Z" />
               <path id="c-TH" class="country-path" data-code="TH" d="M726,254 L744,254 L740,284 L724,282 Z" />
-
               <path id="c-US" class="country-path" data-code="US" d="M148,156 L268,156 L262,208 L156,204 Z" />
               <path id="c-CA" class="country-path" data-code="CA" d="M138,88 L284,88 L272,150 L146,150 Z" />
               <path id="c-MX" class="country-path" data-code="MX" d="M164,210 L206,212 L214,244 L184,242 Z" />
@@ -383,7 +325,6 @@
               <path id="c-AR" class="country-path" data-code="AR" d="M256,334 L282,334 L268,412 L248,408 Z" />
               <path id="c-CL" class="country-path" data-code="CL" d="M240,334 L252,334 L244,412 L236,410 Z" />
               <path id="c-CO" class="country-path" data-code="CO" d="M236,262 L262,264 L254,292 L232,286 Z" />
-
               <path id="c-AU" class="country-path" data-code="AU" d="M748,338 L814,338 L808,386 L744,382 Z" />
               <path id="c-NZ" class="country-path" data-code="NZ" d="M846,382 L862,378 L854,406 L842,404 Z" />
             </g>
@@ -436,7 +377,6 @@
       <h3 style="margin:0; font-size:18px;">Çok Oyunculu Odalar</h3>
       <button id="closeRoomsBtn" class="btn sm">Kapat</button>
     </div>
-
     <div class="row">
       <input id="newRoomName" class="input" style="flex:1; min-width:160px;" maxlength="28" placeholder="Oda adı (ör. Dünya Turu)" />
       <select id="newRoomMode" class="select">
@@ -447,15 +387,12 @@
       </select>
       <button id="createRoomBtn" class="btn primary">Oda Kur</button>
     </div>
-
     <div class="divider"></div>
     <div class="row" style="justify-content:space-between;">
       <strong>Aktif Odalar</strong>
       <button id="refreshRoomsBtn" class="btn sm">Yenile</button>
     </div>
-    <div id="roomsList" class="room-list">
-      <div class="muted">Odalar yükleniyor...</div>
-    </div>
+    <div id="roomsList" class="room-list"><div class="muted">Odalar yükleniyor...</div></div>
   </div>
 </div>
 
@@ -465,7 +402,6 @@
       <h3 style="margin:0; font-size:18px;">Admin Paneli</h3>
       <button id="closeAdminBtn" class="btn sm">Kapat</button>
     </div>
-
     <div id="adminLoginBox">
       <p class="muted">Yönetici işlemleri için şifre girin.</p>
       <div class="row">
@@ -474,7 +410,6 @@
       </div>
       <div id="adminLoginErr" class="muted" style="color:var(--bad); margin-top:8px;"></div>
     </div>
-
     <div id="adminPanelBox" class="hidden">
       <div class="row" style="justify-content:space-between; margin-bottom:12px;">
         <span class="pill live">Yönetici Oturumu Aktif</span>
@@ -483,32 +418,26 @@
           <button id="adminLogoutBtn" class="btn sm">Çıkış</button>
         </div>
       </div>
-
       <div class="stats" style="grid-template-columns: repeat(4, 1fr);">
         <div class="stat"><div class="k">Ülke Sayısı</div><div id="admCountryCount" class="v">0</div></div>
         <div class="stat"><div class="k">Aktif Oda</div><div id="admRoomCount" class="v">0</div></div>
         <div class="stat"><div class="k">Günlük Skor</div><div id="admScoreCount" class="v">0</div></div>
         <div class="stat"><div class="k">Banlı İsim</div><div id="admBanCount" class="v">0</div></div>
       </div>
-
       <div class="divider"></div>
       <strong>Oyuncu Adı Banlama / Engelleme</strong>
-      <p class="muted" style="margin:4px 0 8px;">Uygunsuz veya sorun çıkaran oyuncu adını banla; banlandığında sıralamadan ve odalardan engellenir.</p>
-      <div class="row">
+      <div class="row" style="margin-top:8px;">
         <input id="banNameInput" class="input" style="flex:1; min-width:180px;" maxlength="24" placeholder="Banlanacak oyuncu adı" />
         <input id="banReasonInput" class="input" style="flex:1; min-width:160px;" maxlength="50" placeholder="Sebep (opsiyonel)" />
         <button id="banPlayerBtn" class="btn danger sm">İsmi Banla</button>
       </div>
       <div id="adminBanList" class="room-list"></div>
-
       <div class="divider"></div>
       <strong>Tüm Odalar &amp; Detaylar</strong>
       <div id="adminRoomsList" class="room-list"></div>
-
       <div class="divider"></div>
       <strong>Günlük Sıralama Oyuncu Yönetimi</strong>
       <div id="adminScoresList" class="room-list"></div>
-
       <div class="divider"></div>
       <strong>Veri ve Skor İşlemleri</strong>
       <div class="row" style="margin-top:8px;">
@@ -550,25 +479,17 @@ const COUNTRIES = [
   { code: "KR", name: "Güney Kore", capital: "Seul", continent: "Asya", hint: "Kore Yarımadası'nın güneyinde yer alan teknoloji odaklı ülkedir.", lat: 35.9, lon: 127.8 },
   { code: "SA", name: "Suudi Arabistan", capital: "Riyad", continent: "Asya", hint: "Arap Yarımadası'nın büyük bölümünü kaplayan Orta Doğu ülkesidir.", lat: 23.9, lon: 45.1 },
   { code: "ID", name: "Endonezya", capital: "Cakarta", continent: "Asya", hint: "Binlerce adadan oluşan dünyanın en büyük takımada ülkelerindendir.", lat: -0.8, lon: 113.9 },
-  { code: "TH", name: "Tayland", capital: "Tayland (Bangkok)", continent: "Asya", hint: "Güneydoğu Asya'da Çinhindi Yarımadası'nda yer alır.", lat: 15.9, lon: 100.9 },
+  { code: "TH", name: "Tayland", capital: "Bangkok", continent: "Asya", hint: "Güneydoğu Asya'da Çinhindi Yarımadası'nda yer alır.", lat: 15.9, lon: 100.9 },
   { code: "US", name: "Amerika Birleşik Devletleri", capital: "Washington, D.C.", continent: "Kuzey Amerika", hint: "Kuzey Amerika'da Atlas ve Büyük Okyanus arasında uzanan federal ülkedir.", lat: 37.1, lon: -95.7 },
   { code: "CA", name: "Kanada", capital: "Ottawa", continent: "Kuzey Amerika", hint: "Kuzey Amerika'nın kuzeyinde yer alan, yüzölçümü çok büyük ülkedir.", lat: 56.1, lon: -106.3 },
   { code: "MX", name: "Meksika", capital: "Meksiko", continent: "Kuzey Amerika", hint: "ABD'nin güneyinde yer alan, antik Maya ve Aztek mirasına sahip ülkedir.", lat: 23.6, lon: -102.5 },
   { code: "BR", name: "Brezilya", capital: "Brasília", continent: "Güney Amerika", hint: "Güney Amerika'nın en büyük ülkesidir; Amazon Havzası buradadır.", lat: -14.2, lon: -51.9 },
   { code: "AR", name: "Arjantin", capital: "Buenos Aires", continent: "Güney Amerika", hint: "Güney Amerika'nın güneyinde And Dağları ile Atlas Okyanusu arasındadır.", lat: -38.4, lon: -63.6 },
   { code: "CL", name: "Şili", capital: "Santiago", continent: "Güney Amerika", hint: "Güney Amerika'nın batısında, And Dağları boyunca uzanan ince uzun ülkedir.", lat: -35.7, lon: -71.5 },
-  { code: "CO", name: "Kolombiya", capital: "Kolombiya (Bogotá)", continent: "Güney Amerika", hint: "Güney Amerika'nın kuzeybatısında hem Pasifik hem Karayip kıyısı vardır.", lat: 4.6, lon: -74.1 },
+  { code: "CO", name: "Kolombiya", capital: "Bogotá", continent: "Güney Amerika", hint: "Güney Amerika'nın kuzeybatısında hem Pasifik hem Karayip kıyısı vardır.", lat: 4.6, lon: -74.1 },
   { code: "AU", name: "Avustralya", capital: "Kanberra", continent: "Okyanusya", hint: "Hem kıta hem ülke olan güney yarımküre ülkesidir.", lat: -25.3, lon: 133.8 },
   { code: "NZ", name: "Yeni Zelanda", capital: "Wellington", continent: "Okyanusya", hint: "Güneybatı Pasifik'te Kuzey ve Güney adalarından oluşan ülkedir.", lat: -40.9, lon: 174.9 }
 ];
-
-const CLEAN_CAPITALS = {
-  "TH": "Bangkok",
-  "CO": "Bogotá"
-};
-function getCapital(c) {
-  return CLEAN_CAPITALS[c.code] || c.capital;
-}
 
 const firebaseConfig = {
   apiKey: "AIzaSyBceq_nsc_FSC-ozUC8YypA9Qdpi6-g8ho",
@@ -594,7 +515,9 @@ try {
     fbStatusEl.className = "pill live";
 
     if (firebase.auth) {
-      firebase.auth().signInAnonymously().catch(() => {});
+      firebase.auth().signInAnonymously().catch((err) => {
+        console.error("Anonim giriş hatası:", err);
+      });
     }
 
     db.ref(".info/connected").on("value", (snap) => {
@@ -620,35 +543,23 @@ function todayKey() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
-
 function normalizeName(str) {
   return String(str || "").trim().toLocaleLowerCase("tr");
 }
-
 function getLocalBannedNames() {
-  try {
-    return JSON.parse(localStorage.getItem("atbakalim_banned_names") || "{}");
-  } catch (_) {
-    return {};
-  }
+  try { return JSON.parse(localStorage.getItem("atbakalim_banned_names") || "{}"); } catch (_) { return {}; }
 }
-
 function saveLocalBannedNames(obj) {
-  try {
-    localStorage.setItem("atbakalim_banned_names", JSON.stringify(obj || {}));
-  } catch (_) {}
+  try { localStorage.setItem("atbakalim_banned_names", JSON.stringify(obj || {})); } catch (_) {}
 }
-
 let remoteBannedNames = {};
 function getAllBannedNames() {
   return { ...getLocalBannedNames(), ...(remoteBannedNames || {}) };
 }
-
 function isNameBanned(name) {
   const norm = normalizeName(name);
   if (!norm) return false;
-  const bans = getAllBannedNames();
-  return Object.values(bans).some(b => b && normalizeName(b.name) === norm);
+  return Object.values(getAllBannedNames()).some(b => b && normalizeName(b.name) === norm);
 }
 
 const playerNameInput = document.getElementById("playerNameInput");
@@ -657,12 +568,9 @@ playerNameInput.value = localStorage.getItem("atbakalim_name") || "Oyuncu";
 function syncBanUIForCurrentPlayer() {
   const current = (playerNameInput.value || "").trim() || "Oyuncu";
   const banned = isNameBanned(current);
-  const banner = document.getElementById("banNotice");
   document.getElementById("bannedNameText").textContent = current;
-  banner.classList.toggle("hidden", !banned);
-  if (banned && state.roomId) {
-    leaveRoom();
-  }
+  document.getElementById("banNotice").classList.toggle("hidden", !banned);
+  if (banned && state.roomId) leaveRoom();
 }
 
 playerNameInput.addEventListener("change", () => {
@@ -672,41 +580,23 @@ playerNameInput.addEventListener("change", () => {
   syncBanUIForCurrentPlayer();
   renderLeaderboard(latestLeaderboardList);
 });
-playerNameInput.addEventListener("input", () => {
-  syncBanUIForCurrentPlayer();
-});
+playerNameInput.addEventListener("input", syncBanUIForCurrentPlayer);
 
 function getPlayerName() {
   return (playerNameInput.value || "").trim() || "Oyuncu";
 }
 
 const state = {
-  mode: "country",
-  score: 0,
-  correct: 0,
-  streak: 0,
-  round: 1,
-  timeLeft: 20,
-  timerId: null,
-  answered: false,
-  currentTarget: null,
-  options: [],
-  pickedMapCode: null,
-  pickedGlobeCode: null,
-  roomId: null,
-  roomData: null,
-  roomRef: null,
-  isRoomHost: false
+  mode: "country", score: 0, correct: 0, streak: 0, round: 1,
+  timeLeft: 20, timerId: null, answered: false, currentTarget: null,
+  options: [], pickedMapCode: null, pickedGlobeCode: null,
+  roomId: null, roomData: null, roomRef: null, isRoomHost: false
 };
-
 let latestLeaderboardList = [];
 
 function trackEvent(name, params = {}) {
-  try {
-    if (typeof gtag === "function") gtag("event", name, params);
-  } catch (_) {}
+  try { if (typeof gtag === "function") gtag("event", name, params); } catch (_) {}
 }
-
 function shuffle(arr) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -715,12 +605,10 @@ function shuffle(arr) {
   }
   return a;
 }
-
 function pickRandomCountry(excludeCode = null) {
   const pool = excludeCode ? COUNTRIES.filter(c => c.code !== excludeCode) : COUNTRIES;
   return pool[Math.floor(Math.random() * pool.length)];
 }
-
 function startTimer() {
   clearInterval(state.timerId);
   state.timeLeft = 20;
@@ -735,80 +623,51 @@ function startTimer() {
     }
   }, 1000);
 }
-
 function handleTimeout() {
   if (state.answered) return;
   state.answered = true;
   state.streak = 0;
   updateStatsUI();
-  showFeedback(`Süre doldu! Doğru cevap: ${state.currentTarget.name} (${getCapital(state.currentTarget)}).`, "bad");
+  showFeedback(`Süre doldu! Doğru cevap: ${state.currentTarget.name} (${state.currentTarget.capital}).`, "bad");
   highlightAnswers(null);
-  if (state.roomId && state.roomData) {
-    submitRoomScore(0, false);
-  }
+  if (state.roomId && state.roomData) submitRoomScore(0, false);
 }
-
 function updateStatsUI() {
   document.getElementById("scoreVal").textContent = state.score;
   document.getElementById("correctVal").textContent = state.correct;
   document.getElementById("streakVal").textContent = state.streak;
   document.getElementById("roundPill").textContent = `Soru ${state.round}`;
 }
-
 function showFeedback(msg, type = "info") {
   const box = document.getElementById("feedbackBox");
   box.textContent = msg;
   box.className = `feedback show ${type}`;
 }
-
 function clearFeedback() {
   const box = document.getElementById("feedbackBox");
   box.textContent = "";
   box.className = "feedback";
 }
-
 function setMode(newMode, fromRoom = false) {
   state.mode = newMode;
-  document.querySelectorAll(".mode-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.mode === newMode);
-  });
-
-  const headings = {
-    country: "Ülke Bulma",
-    capital: "Başkent Bulma",
-    flag: "Bayrak Bulma",
-    globe3d: "3D Küre Modu"
-  };
+  document.querySelectorAll(".mode-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.mode === newMode));
+  const headings = { country: "Ülke Bulma", capital: "Başkent Bulma", flag: "Bayrak Bulma", globe3d: "3D Küre Modu" };
   document.getElementById("gameHeading").textContent = headings[newMode] || "At Bakalım";
-
   document.getElementById("mapContainer").classList.toggle("hidden", newMode !== "country");
   document.getElementById("globeContainer").classList.toggle("hidden", newMode !== "globe3d");
   document.getElementById("optionsContainer").classList.toggle("hidden", newMode === "country" || newMode === "globe3d");
-
-  if (newMode === "globe3d") {
-    initGlobeOnce();
-    resizeGlobe();
-  }
-
-  if (!fromRoom) {
-    nextQuestion();
-  }
+  if (newMode === "globe3d") { initGlobeOnce(); resizeGlobe(); }
+  if (!fromRoom) nextQuestion();
   trackEvent("select_game_mode", { mode: newMode });
 }
-
-document.querySelectorAll(".mode-btn").forEach(btn => {
-  btn.addEventListener("click", () => setMode(btn.dataset.mode));
-});
+document.querySelectorAll(".mode-btn").forEach(btn => btn.addEventListener("click", () => setMode(btn.dataset.mode)));
 
 function nextQuestion(forcedCountryCode = null) {
   clearFeedback();
   state.answered = false;
   state.pickedMapCode = null;
   state.pickedGlobeCode = null;
-
-  document.querySelectorAll(".country-path").forEach(p => {
-    p.classList.remove("picked", "correct", "wrong");
-  });
+  document.querySelectorAll(".country-path").forEach(p => p.classList.remove("picked", "correct", "wrong"));
   document.getElementById("pickedCountryLabel").textContent = "Seçilen ülke: Yok";
   document.getElementById("confirmMapBtn").disabled = true;
   document.getElementById("pickedGlobeLabel").textContent = "3D Küre Seçimi: Yok";
@@ -817,11 +676,8 @@ function nextQuestion(forcedCountryCode = null) {
   const target = forcedCountryCode
     ? (COUNTRIES.find(c => c.code === forcedCountryCode) || pickRandomCountry(state.currentTarget?.code))
     : pickRandomCountry(state.currentTarget?.code);
-
   state.currentTarget = target;
-
-  const distractors = shuffle(COUNTRIES.filter(c => c.code !== target.code)).slice(0, 3);
-  state.options = shuffle([target, ...distractors]);
+  state.options = shuffle([target, ...shuffle(COUNTRIES.filter(c => c.code !== target.code)).slice(0, 3)]);
 
   const flagImg = document.getElementById("flagPreview");
   const promptTag = document.getElementById("promptTag");
@@ -845,10 +701,7 @@ function nextQuestion(forcedCountryCode = null) {
     promptMain.textContent = "Bu bayrak hangi ülkeye aittir?";
     promptSub.textContent = `İpucu: ${target.continent}`;
     flagImg.onload = () => { flagImg.classList.remove("hidden"); };
-    flagImg.onerror = () => {
-      flagImg.classList.add("hidden");
-      promptSub.textContent = `Kıta: ${target.continent} • İpucu: ${target.hint}`;
-    };
+    flagImg.onerror = () => { flagImg.classList.add("hidden"); };
     flagImg.src = `https://flagcdn.com/w320/${target.code.toLowerCase()}.png`;
     renderMultipleChoice("country");
   } else if (state.mode === "globe3d") {
@@ -859,7 +712,6 @@ function nextQuestion(forcedCountryCode = null) {
     focusGlobeOnCountry(target);
     renderGlobeQuickChoices();
   }
-
   updateStatsUI();
   startTimer();
 }
@@ -871,11 +723,10 @@ function renderMultipleChoice(kind) {
     const btn = document.createElement("button");
     btn.className = "opt-btn";
     btn.dataset.code = item.code;
-    btn.textContent = kind === "capital" ? getCapital(item) : item.name;
+    btn.textContent = kind === "capital" ? item.capital : item.name;
     btn.addEventListener("click", () => {
       if (state.answered) return;
-      const isCorrect = item.code === state.currentTarget.code;
-      evaluateAnswer(isCorrect, item.code, btn);
+      evaluateAnswer(item.code === state.currentTarget.code, item.code, btn);
     });
     container.appendChild(btn);
   });
@@ -893,8 +744,7 @@ function renderGlobeQuickChoices() {
     btn.addEventListener("click", () => {
       if (state.answered) return;
       selectGlobeCountry(item.code);
-      const isCorrect = item.code === state.currentTarget.code;
-      evaluateAnswer(isCorrect, item.code, btn);
+      evaluateAnswer(item.code === state.currentTarget.code, item.code, btn);
     });
     container.appendChild(btn);
   });
@@ -904,7 +754,6 @@ function evaluateAnswer(isCorrect, chosenCode, clickedBtn = null) {
   if (state.answered) return;
   state.answered = true;
   clearInterval(state.timerId);
-
   let earned = 0;
   if (isCorrect) {
     earned = 100 + Math.max(0, state.timeLeft) * 5 + Math.min(state.streak, 5) * 15;
@@ -912,22 +761,18 @@ function evaluateAnswer(isCorrect, chosenCode, clickedBtn = null) {
     state.correct += 1;
     state.streak += 1;
     if (clickedBtn) clickedBtn.classList.add("correct");
-    showFeedback(`Doğru! +${earned} puan kazandın (${state.currentTarget.name} — ${getCapital(state.currentTarget)}).`, "ok");
+    showFeedback(`Doğru! +${earned} puan kazandın (${state.currentTarget.name} — ${state.currentTarget.capital}).`, "ok");
     trackEvent("answer_correct", { mode: state.mode, points: earned });
   } else {
     state.streak = 0;
     if (clickedBtn) clickedBtn.classList.add("wrong");
-    showFeedback(`Yanlış seçim. Doğru cevap: ${state.currentTarget.name} (Başkent: ${getCapital(state.currentTarget)}).`, "bad");
+    showFeedback(`Yanlış seçim. Doğru cevap: ${state.currentTarget.name} (Başkent: ${state.currentTarget.capital}).`, "bad");
     trackEvent("answer_wrong", { mode: state.mode, target: state.currentTarget.code });
   }
-
   highlightAnswers(chosenCode);
   updateStatsUI();
   saveScoreToLeaderboard();
-
-  if (state.roomId && state.roomData) {
-    submitRoomScore(earned, isCorrect);
-  }
+  if (state.roomId && state.roomData) submitRoomScore(earned, isCorrect);
 }
 
 function highlightAnswers(chosenCode) {
@@ -936,7 +781,6 @@ function highlightAnswers(chosenCode) {
     btn.disabled = true;
     if (btn.dataset.code === targetCode) btn.classList.add("correct");
   });
-
   document.querySelectorAll(".country-path").forEach(path => {
     const c = path.dataset.code;
     path.classList.remove("picked");
@@ -945,59 +789,27 @@ function highlightAnswers(chosenCode) {
   });
 }
 
-document.getElementById("nextBtn").addEventListener("click", () => {
-  state.round += 1;
-  nextQuestion();
-});
+document.getElementById("nextBtn").addEventListener("click", () => { state.round += 1; nextQuestion(); });
 
-let zoomLevel = 1;
-let panX = 0;
-let panY = 0;
-let isPanning = false;
-let panStart = { x: 0, y: 0 };
-let mapMovedDuringDrag = false;
-
+let zoomLevel = 1, panX = 0, panY = 0, isPanning = false, panStart = { x: 0, y: 0 }, mapMovedDuringDrag = false;
 const mapViewport = document.getElementById("mapViewport");
 const mapStage = document.getElementById("mapStage");
-
-function applyMapTransform() {
-  mapViewport.setAttribute("transform", `translate(${panX}, ${panY}) scale(${zoomLevel})`);
-}
-
-document.getElementById("zoomInBtn").addEventListener("click", () => {
-  zoomLevel = Math.min(2.6, +(zoomLevel + 0.25).toFixed(2));
-  applyMapTransform();
-});
-document.getElementById("zoomOutBtn").addEventListener("click", () => {
-  zoomLevel = Math.max(1, +(zoomLevel - 0.25).toFixed(2));
-  if (zoomLevel === 1) { panX = 0; panY = 0; }
-  applyMapTransform();
-});
-document.getElementById("zoomResetBtn").addEventListener("click", () => {
-  zoomLevel = 1; panX = 0; panY = 0;
-  applyMapTransform();
-});
+function applyMapTransform() { mapViewport.setAttribute("transform", `translate(${panX}, ${panY}) scale(${zoomLevel})`); }
+document.getElementById("zoomInBtn").addEventListener("click", () => { zoomLevel = Math.min(2.6, +(zoomLevel + 0.25).toFixed(2)); applyMapTransform(); });
+document.getElementById("zoomOutBtn").addEventListener("click", () => { zoomLevel = Math.max(1, +(zoomLevel - 0.25).toFixed(2)); if (zoomLevel === 1) { panX = 0; panY = 0; } applyMapTransform(); });
+document.getElementById("zoomResetBtn").addEventListener("click", () => { zoomLevel = 1; panX = 0; panY = 0; applyMapTransform(); });
 
 mapStage.addEventListener("pointerdown", (e) => {
   if (e.target.closest(".map-zoom")) return;
-  isPanning = true;
-  mapMovedDuringDrag = false;
-  panStart = { x: e.clientX - panX, y: e.clientY - panY };
+  isPanning = true; mapMovedDuringDrag = false; panStart = { x: e.clientX - panX, y: e.clientY - panY };
 });
 window.addEventListener("pointermove", (e) => {
   if (!isPanning) return;
-  const nextX = e.clientX - panStart.x;
-  const nextY = e.clientY - panStart.y;
-  if (Math.abs(nextX - panX) > 3 || Math.abs(nextY - panY) > 3) {
-    mapMovedDuringDrag = true;
-  }
-  panX = nextX;
-  panY = nextY;
-  applyMapTransform();
+  const nextX = e.clientX - panStart.x, nextY = e.clientY - panStart.y;
+  if (Math.abs(nextX - panX) > 3 || Math.abs(nextY - panY) > 3) mapMovedDuringDrag = true;
+  panX = nextX; panY = nextY; applyMapTransform();
 }, { passive: true });
-function endMapPan() {
-  isPanning = false;
-}
+function endMapPan() { isPanning = false; }
 window.addEventListener("pointerup", endMapPan);
 window.addEventListener("pointercancel", endMapPan);
 window.addEventListener("blur", endMapPan);
@@ -1006,111 +818,54 @@ document.querySelectorAll(".country-path").forEach(path => {
   path.addEventListener("click", (e) => {
     e.stopPropagation();
     if (mapMovedDuringDrag || state.answered || state.mode !== "country") return;
-    const code = path.dataset.code;
-    const found = COUNTRIES.find(c => c.code === code);
+    const found = COUNTRIES.find(c => c.code === path.dataset.code);
     if (!found) return;
-
-    state.pickedMapCode = code;
+    state.pickedMapCode = found.code;
     document.querySelectorAll(".country-path").forEach(p => p.classList.remove("picked"));
     path.classList.add("picked");
     document.getElementById("pickedCountryLabel").textContent = `Seçilen ülke: ${found.name}`;
     document.getElementById("confirmMapBtn").disabled = false;
   });
 });
-
 document.getElementById("confirmMapBtn").addEventListener("click", () => {
   if (!state.pickedMapCode || state.answered) return;
   evaluateAnswer(state.pickedMapCode === state.currentTarget.code, state.pickedMapCode);
 });
 
-let globeInitialized = false;
-let globeScene, globeCamera, globeRenderer, globeGroup, globeMesh;
-let globeMarkers = [];
-let globeAutoSpin = true;
-let isGlobeDragging = false;
-let prevPointer = { x: 0, y: 0 };
-const globeRaycaster = new THREE.Raycaster();
-const globePointerNDC = new THREE.Vector2();
+let globeInitialized = false, globeScene, globeCamera, globeRenderer, globeGroup, globeMesh;
+let globeMarkers = [], globeAutoSpin = true, isGlobeDragging = false, prevPointer = { x: 0, y: 0 };
+const globeRaycaster = new THREE.Raycaster(), globePointerNDC = new THREE.Vector2();
 
 function latLonToVector3(lat, lon, radius) {
-  const phi = (90 - lat) * (Math.PI / 180);
-  const theta = (lon + 180) * (Math.PI / 180);
-  const x = -radius * Math.sin(phi) * Math.cos(theta);
-  const z = radius * Math.sin(phi) * Math.sin(theta);
-  const y = radius * Math.cos(phi);
-  return new THREE.Vector3(x, y, z);
+  const phi = (90 - lat) * (Math.PI / 180), theta = (lon + 180) * (Math.PI / 180);
+  return new THREE.Vector3(-radius * Math.sin(phi) * Math.cos(theta), radius * Math.cos(phi), radius * Math.sin(phi) * Math.sin(theta));
 }
-
 function initGlobeOnce() {
   if (globeInitialized) return;
   const canvas = document.getElementById("globeCanvas");
-  if (!canvas || typeof THREE === "undefined") {
-    document.getElementById("globeHint").textContent = "3D küre kütüphanesi yüklenemedi; alttaki seçeneklerden ülkeyi seçebilirsin.";
-    return;
-  }
+  if (!canvas || typeof THREE === "undefined") return;
   globeInitialized = true;
-
   globeScene = new THREE.Scene();
   globeCamera = new THREE.PerspectiveCamera(45, canvas.clientWidth / Math.max(1, canvas.clientHeight), 0.1, 100);
   globeCamera.position.set(0, 0, 3.2);
-
-  try {
-    globeRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  } catch (err) {
-    document.getElementById("globeHint").textContent = "WebGL başlatılamadı; alttaki seçeneklerden ülkeyi seçebilirsin.";
-    globeInitialized = false;
-    return;
-  }
+  try { globeRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (_) { globeInitialized = false; return; }
   globeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   resizeGlobe();
-
   globeGroup = new THREE.Group();
   globeScene.add(globeGroup);
-
-  const ambient = new THREE.AmbientLight(0xffffff, 1.15);
-  globeScene.add(ambient);
-  const dirLight = new THREE.DirectionalLight(0xffffff, 1.1);
-  dirLight.position.set(4, 3, 5);
-  globeScene.add(dirLight);
-
-  const sphereGeo = new THREE.SphereGeometry(1.15, 48, 48);
-  const sphereMat = new THREE.MeshPhongMaterial({
-    color: 0x1d4ed8,
-    emissive: 0x0b1938,
-    specular: 0x60a5fa,
-    shininess: 18,
-    wireframe: false
-  });
-  globeMesh = new THREE.Mesh(sphereGeo, sphereMat);
+  globeScene.add(new THREE.AmbientLight(0xffffff, 1.15));
+  const dirLight = new THREE.DirectionalLight(0xffffff, 1.1); dirLight.position.set(4, 3, 5); globeScene.add(dirLight);
+  globeMesh = new THREE.Mesh(new THREE.SphereGeometry(1.15, 48, 48), new THREE.MeshPhongMaterial({ color: 0x1d4ed8, emissive: 0x0b1938, specular: 0x60a5fa, shininess: 18 }));
   globeGroup.add(globeMesh);
-
-  const wireGeo = new THREE.SphereGeometry(1.154, 24, 18);
-  const wireMat = new THREE.MeshBasicMaterial({
-    color: 0x93c5fd,
-    wireframe: true,
-    transparent: true,
-    opacity: 0.16
-  });
-  globeGroup.add(new THREE.Mesh(wireGeo, wireMat));
-
+  globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(1.154, 24, 18), new THREE.MeshBasicMaterial({ color: 0x93c5fd, wireframe: true, transparent: true, opacity: 0.16 })));
   const pinGeo = new THREE.SphereGeometry(0.032, 12, 12);
   COUNTRIES.forEach(c => {
-    const pinMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
-    const pin = new THREE.Mesh(pinGeo, pinMat);
-    const pos = latLonToVector3(c.lat, c.lon, 1.16);
-    pin.position.copy(pos);
+    const pin = new THREE.Mesh(pinGeo, new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+    pin.position.copy(latLonToVector3(c.lat, c.lon, 1.16));
     pin.userData = { code: c.code, name: c.name };
-    globeGroup.add(pin);
-    globeMarkers.push(pin);
+    globeGroup.add(pin); globeMarkers.push(pin);
   });
-
-  canvas.addEventListener("pointerdown", (e) => {
-    isGlobeDragging = true;
-    globeAutoSpin = false;
-    updateGlobeSpinBtn();
-    prevPointer = { x: e.clientX, y: e.clientY };
-  });
-
+  canvas.addEventListener("pointerdown", (e) => { isGlobeDragging = true; globeAutoSpin = false; updateGlobeSpinBtn(); prevPointer = { x: e.clientX, y: e.clientY }; });
   window.addEventListener("pointermove", (e) => {
     const rect = canvas.getBoundingClientRect();
     if (rect.width > 0 && rect.height > 0) {
@@ -1118,26 +873,15 @@ function initGlobeOnce() {
       globePointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       globeRaycaster.setFromCamera(globePointerNDC, globeCamera);
       const hits = globeRaycaster.intersectObjects(globeMarkers, false);
-      if (hits.length > 0) {
-        document.getElementById("globeHoverLabel").textContent = `Odak: ${hits[0].object.userData.name}`;
-      }
+      if (hits.length > 0) document.getElementById("globeHoverLabel").textContent = `Odak: ${hits[0].object.userData.name}`;
     }
-
     if (!isGlobeDragging) return;
-    const dx = e.clientX - prevPointer.x;
-    const dy = e.clientY - prevPointer.y;
+    globeGroup.rotation.y += (e.clientX - prevPointer.x) * 0.0065;
+    globeGroup.rotation.x = Math.max(-1.2, Math.min(1.2, globeGroup.rotation.x + (e.clientY - prevPointer.y) * 0.0065));
     prevPointer = { x: e.clientX, y: e.clientY };
-    globeGroup.rotation.y += dx * 0.0065;
-    globeGroup.rotation.x = Math.max(-1.2, Math.min(1.2, globeGroup.rotation.x + dy * 0.0065));
   }, { passive: true });
-
-  function stopGlobeDrag() {
-    isGlobeDragging = false;
-  }
-  window.addEventListener("pointerup", stopGlobeDrag);
-  window.addEventListener("pointercancel", stopGlobeDrag);
-  window.addEventListener("blur", stopGlobeDrag);
-
+  function stopGlobeDrag() { isGlobeDragging = false; }
+  window.addEventListener("pointerup", stopGlobeDrag); window.addEventListener("pointercancel", stopGlobeDrag); window.addEventListener("blur", stopGlobeDrag);
   canvas.addEventListener("click", (e) => {
     if (state.answered || state.mode !== "globe3d") return;
     const rect = canvas.getBoundingClientRect();
@@ -1145,41 +889,28 @@ function initGlobeOnce() {
     globePointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     globeRaycaster.setFromCamera(globePointerNDC, globeCamera);
     const hits = globeRaycaster.intersectObjects(globeMarkers, false);
-    if (hits.length > 0) {
-      selectGlobeCountry(hits[0].object.userData.code);
-    }
+    if (hits.length > 0) selectGlobeCountry(hits[0].object.userData.code);
   });
-
-  function animateGlobe() {
+  (function animateGlobe() {
     requestAnimationFrame(animateGlobe);
-    if (globeAutoSpin && !isGlobeDragging && state.mode === "globe3d") {
-      globeGroup.rotation.y += 0.0025;
-    }
+    if (globeAutoSpin && !isGlobeDragging && state.mode === "globe3d") globeGroup.rotation.y += 0.0025;
     globeRenderer.render(globeScene, globeCamera);
-  }
-  animateGlobe();
+  })();
 }
-
 function resizeGlobe() {
   if (!globeRenderer || !globeCamera) return;
   const canvas = document.getElementById("globeCanvas");
-  const w = canvas.clientWidth || 400;
-  const h = canvas.clientHeight || 360;
-  globeCamera.aspect = w / Math.max(1, h);
+  globeCamera.aspect = (canvas.clientWidth || 400) / Math.max(1, canvas.clientHeight || 360);
   globeCamera.updateProjectionMatrix();
-  globeRenderer.setSize(w, h, false);
+  globeRenderer.setSize(canvas.clientWidth || 400, canvas.clientHeight || 360, false);
 }
 window.addEventListener("resize", resizeGlobe);
-
 function focusGlobeOnCountry(c) {
   if (!globeInitialized || !globeGroup || !c) return;
   globeGroup.rotation.y = -((c.lon + 90) * Math.PI) / 180;
   globeGroup.rotation.x = (c.lat * Math.PI) / 180 * 0.45;
-  globeMarkers.forEach(m => {
-    m.material.color.setHex(m.userData.code === c.code ? 0x22c55e : 0xfacc15);
-  });
+  globeMarkers.forEach(m => m.material.color.setHex(m.userData.code === c.code ? 0x22c55e : 0xfacc15));
 }
-
 function selectGlobeCountry(code) {
   const found = COUNTRIES.find(c => c.code === code);
   if (!found) return;
@@ -1187,129 +918,56 @@ function selectGlobeCountry(code) {
   document.getElementById("pickedGlobeLabel").textContent = `3D Küre Seçimi: ${found.name}`;
   document.getElementById("globeHoverLabel").textContent = `Seçilen: ${found.name}`;
   document.getElementById("confirmGlobeBtn").disabled = false;
-  globeMarkers.forEach(m => {
-    if (m.userData.code === code) m.material.color.setHex(0x38bdf8);
-    else if (state.currentTarget && m.userData.code === state.currentTarget.code) m.material.color.setHex(0x22c55e);
-    else m.material.color.setHex(0xfacc15);
-  });
+  globeMarkers.forEach(m => m.material.color.setHex(m.userData.code === code ? 0x38bdf8 : (state.currentTarget?.code === m.userData.code ? 0x22c55e : 0xfacc15)));
 }
+document.getElementById("confirmGlobeBtn").addEventListener("click", () => { if (state.pickedGlobeCode && !state.answered) evaluateAnswer(state.pickedGlobeCode === state.currentTarget.code, state.pickedGlobeCode); });
+function updateGlobeSpinBtn() { document.getElementById("globeSpinBtn").textContent = `Oto-Dönüş: ${globeAutoSpin ? "Açık" : "Kapalı"}`; }
+document.getElementById("globeSpinBtn").addEventListener("click", () => { globeAutoSpin = !globeAutoSpin; updateGlobeSpinBtn(); });
+document.getElementById("globeResetBtn").addEventListener("click", () => { if (state.currentTarget) focusGlobeOnCountry(state.currentTarget); });
 
-document.getElementById("confirmGlobeBtn").addEventListener("click", () => {
-  if (!state.pickedGlobeCode || state.answered) return;
-  evaluateAnswer(state.pickedGlobeCode === state.currentTarget.code, state.pickedGlobeCode);
-});
-
-function updateGlobeSpinBtn() {
-  document.getElementById("globeSpinBtn").textContent = `Oto-Dönüş: ${globeAutoSpin ? "Açık" : "Kapalı"}`;
-}
-document.getElementById("globeSpinBtn").addEventListener("click", () => {
-  globeAutoSpin = !globeAutoSpin;
-  updateGlobeSpinBtn();
-});
-document.getElementById("globeResetBtn").addEventListener("click", () => {
-  if (state.currentTarget) focusGlobeOnCountry(state.currentTarget);
-});
-
-function getLocalLeaderboard() {
-  try {
-    const raw = JSON.parse(localStorage.getItem("atbakalim_daily_board") || "{}");
-    return raw[todayKey()] || [];
-  } catch (_) {
-    return [];
-  }
-}
-
+function getLocalLeaderboard() { try { return JSON.parse(localStorage.getItem("atbakalim_daily_board") || "{}")[todayKey()] || []; } catch (_) { return []; } }
 function saveLocalLeaderboard(entries) {
-  try {
-    const raw = JSON.parse(localStorage.getItem("atbakalim_daily_board") || "{}");
-    raw[todayKey()] = entries;
-    localStorage.setItem("atbakalim_daily_board", JSON.stringify(raw));
-  } catch (_) {}
+  try { const raw = JSON.parse(localStorage.getItem("atbakalim_daily_board") || "{}"); raw[todayKey()] = entries; localStorage.setItem("atbakalim_daily_board", JSON.stringify(raw)); } catch (_) {}
 }
-
 function saveScoreToLeaderboard() {
   const name = getPlayerName();
-  if (isNameBanned(name)) {
-    syncBanUIForCurrentPlayer();
-    return;
-  }
-
-  const entry = {
-    name,
-    score: state.score,
-    correct: state.correct,
-    mode: state.mode,
-    updatedAt: Date.now()
-  };
-
+  if (isNameBanned(name)) { syncBanUIForCurrentPlayer(); return; }
+  const entry = { name, score: state.score, correct: state.correct, mode: state.mode, updatedAt: Date.now() };
   const localList = getLocalLeaderboard();
-  const existingIdx = localList.findIndex(x => x.name === name);
-  if (existingIdx >= 0) {
-    if (entry.score >= localList[existingIdx].score) localList[existingIdx] = entry;
-  } else {
-    localList.push(entry);
-  }
+  const idx = localList.findIndex(x => x.name === name);
+  if (idx >= 0) { if (entry.score >= localList[idx].score) localList[idx] = entry; } else localList.push(entry);
   localList.sort((a, b) => b.score - a.score || b.correct - a.correct);
   saveLocalLeaderboard(localList.slice(0, 20));
   renderLeaderboard(localList.slice(0, 10));
-
   if (firebaseReady && db) {
-    const safeId = safeKey(name);
-    const ref = db.ref(`dailyLeaderboard/${todayKey()}/${safeId}`);
-    ref.once("value").then(snap => {
-      const prev = snap.val();
-      if (!prev || state.score >= (prev.score || 0)) {
-        return ref.set(entry);
-      }
-    }).catch(() => {});
+    const ref = db.ref(`dailyLeaderboard/${todayKey()}/${safeKey(name)}`);
+    ref.once("value").then(snap => { if (!snap.val() || state.score >= (snap.val().score || 0)) return ref.set(entry); }).catch(() => {});
   }
 }
-
 function renderLeaderboard(list) {
   latestLeaderboardList = Array.isArray(list) ? list : [];
   const container = document.getElementById("leaderboardList");
   const me = getPlayerName();
   const filtered = latestLeaderboardList.filter(item => item && !isNameBanned(item.name));
-
-  if (filtered.length === 0) {
-    container.innerHTML = `<div class="muted">Bugün henüz skor kaydı yok. İlk puanı sen al!</div>`;
-    return;
-  }
+  if (filtered.length === 0) { container.innerHTML = `<div class="muted">Bugün henüz skor kaydı yok. İlk puanı sen al!</div>`; return; }
   container.innerHTML = "";
   filtered.slice(0, 10).forEach((item, idx) => {
     const row = document.createElement("div");
     row.className = `rank-row ${item.name === me ? "me" : ""}`;
-    row.innerHTML = `
-      <div class="rank-left">
-        <div class="pos">${idx + 1}</div>
-        <div>
-          <div class="r-name">${escapeHtml(item.name)}</div>
-          <div class="r-sub">${item.correct || 0} doğru • ${item.mode || "country"}</div>
-        </div>
-      </div>
-      <div class="r-score">${item.score || 0}</div>
-    `;
+    row.innerHTML = `<div class="rank-left"><div class="pos">${idx + 1}</div><div><div class="r-name">${escapeHtml(item.name)}</div><div class="r-sub">${item.correct || 0} doğru • ${item.mode || "country"}</div></div></div><div class="r-score">${item.score || 0}</div>`;
     container.appendChild(row);
   });
 }
-
 function subscribeLeaderboard() {
-  const localList = getLocalLeaderboard();
-  renderLeaderboard(localList);
-
+  renderLeaderboard(getLocalLeaderboard());
   if (firebaseReady && db) {
     db.ref(`dailyLeaderboard/${todayKey()}`).on("value", snap => {
       const val = snap.val();
-      if (!val) {
-        renderLeaderboard(getLocalLeaderboard());
-        return;
-      }
-      const arr = Object.entries(val).map(([key, v]) => ({ ...v, _key: key }));
-      arr.sort((a, b) => (b.score || 0) - (a.score || 0));
+      if (!val) { renderLeaderboard(getLocalLeaderboard()); return; }
+      const arr = Object.entries(val).map(([key, v]) => ({ ...v, _key: key })).sort((a, b) => (b.score || 0) - (a.score || 0));
       renderLeaderboard(arr);
       if (isAdminLoggedIn) refreshAdminStats();
     });
-
     db.ref("bannedNames").on("value", snap => {
       remoteBannedNames = snap.val() || {};
       syncBanUIForCurrentPlayer();
@@ -1320,565 +978,202 @@ function subscribeLeaderboard() {
 }
 
 const roomsModal = document.getElementById("roomsModal");
-document.getElementById("openRoomsBtn").addEventListener("click", () => {
-  roomsModal.classList.add("open");
-  loadRoomsList();
-});
-document.getElementById("closeRoomsBtn").addEventListener("click", () => {
-  roomsModal.classList.remove("open");
-});
+document.getElementById("openRoomsBtn").addEventListener("click", () => { roomsModal.classList.add("open"); loadRoomsList(); });
+document.getElementById("closeRoomsBtn").addEventListener("click", () => roomsModal.classList.remove("open"));
 document.getElementById("refreshRoomsBtn").addEventListener("click", loadRoomsList);
-
-function getLocalRooms() {
-  try {
-    return JSON.parse(localStorage.getItem("atbakalim_rooms") || "{}");
-  } catch (_) {
-    return {};
-  }
-}
-function saveLocalRooms(rooms) {
-  try {
-    localStorage.setItem("atbakalim_rooms", JSON.stringify(rooms));
-  } catch (_) {}
-}
-
+function getLocalRooms() { try { return JSON.parse(localStorage.getItem("atbakalim_rooms") || "{}"); } catch (_) { return {}; } }
+function saveLocalRooms(rooms) { try { localStorage.setItem("atbakalim_rooms", JSON.stringify(rooms)); } catch (_) {} }
 function loadRoomsList() {
-  if (firebaseReady && db) {
-    db.ref("rooms").limitToLast(20).once("value").then(snap => {
-      renderRoomsList(snap.val() || {});
-    }).catch(() => {
-      renderRoomsList(getLocalRooms());
-    });
-  } else {
-    renderRoomsList(getLocalRooms());
-  }
+  if (firebaseReady && db) db.ref("rooms").limitToLast(20).once("value").then(snap => renderRoomsList(snap.val() || {})).catch(() => renderRoomsList(getLocalRooms()));
+  else renderRoomsList(getLocalRooms());
 }
-
 function renderRoomsList(roomsObj) {
   const listEl = document.getElementById("roomsList");
   const entries = Object.entries(roomsObj || {});
-  if (entries.length === 0) {
-    listEl.innerHTML = `<div class="muted">Henüz açık oda yok. Yukarıdan yeni oda kurabilirsin.</div>`;
-    return;
-  }
+  if (entries.length === 0) { listEl.innerHTML = `<div class="muted">Henüz açık oda yok. Yukarıdan yeni oda kurabilirsin.</div>`; return; }
   listEl.innerHTML = "";
   entries.reverse().forEach(([id, room]) => {
-    const playersObj = room.players || {};
-    const playerNames = Object.values(playersObj)
-      .map(p => p && p.name)
-      .filter(n => n && !isNameBanned(n));
-    const playerCount = playerNames.length || 1;
+    const pNames = Object.values(room.players || {}).map(p => p && p.name).filter(n => n && !isNameBanned(n));
     const div = document.createElement("div");
     div.className = "room-item";
-    div.innerHTML = `
-      <div>
-        <strong>${escapeHtml(room.name || id)}</strong>
-        <div class="muted">Mod: ${escapeHtml(room.mode || "country")} • Tur: ${room.round || 1}/${room.maxRounds || 5} • Oyuncu: ${playerCount}</div>
-      </div>
-      <button class="btn primary sm join-room-btn" data-room-id="${escapeHtml(id)}">Katıl</button>
-    `;
+    div.innerHTML = `<div><strong>${escapeHtml(room.name || id)}</strong><div class="muted">Mod: ${escapeHtml(room.mode || "country")} • Tur: ${room.round || 1}/${room.maxRounds || 5} • Oyuncu: ${pNames.length || 1}</div></div><button class="btn primary sm join-room-btn" data-room-id="${escapeHtml(id)}">Katıl</button>`;
     listEl.appendChild(div);
   });
-
-  listEl.querySelectorAll(".join-room-btn").forEach(btn => {
-    btn.addEventListener("click", () => joinRoom(btn.dataset.roomId));
-  });
+  listEl.querySelectorAll(".join-room-btn").forEach(btn => btn.addEventListener("click", () => joinRoom(btn.dataset.roomId)));
 }
-
 document.getElementById("createRoomBtn").addEventListener("click", () => {
   const me = getPlayerName();
-  if (isNameBanned(me)) {
-    syncBanUIForCurrentPlayer();
-    alert("Bu oyuncu adı banlanmış. Yeni oda kurmak için adını değiştir.");
-    return;
-  }
-
+  if (isNameBanned(me)) { syncBanUIForCurrentPlayer(); alert("Bu oyuncu adı banlanmış."); return; }
   const name = (document.getElementById("newRoomName").value || "").trim() || `${me} Odası`;
   const mode = document.getElementById("newRoomMode").value;
   const roomId = "room_" + Math.random().toString(36).slice(2, 8);
-  const firstCountry = pickRandomCountry();
-
-  const roomPayload = {
-    id: roomId,
-    name,
-    mode,
-    host: me,
-    round: 1,
-    maxRounds: 5,
-    targetCode: firstCountry.code,
-    createdAt: Date.now(),
-    players: {
-      [safeKey(me)]: { name: me, score: 0, answeredRound: 0 }
-    }
-  };
-
-  if (firebaseReady && db) {
-    db.ref(`rooms/${roomId}`).set(roomPayload).then(() => {
-      roomsModal.classList.remove("open");
-      joinRoom(roomId, true);
-    });
-  } else {
-    const rooms = getLocalRooms();
-    rooms[roomId] = roomPayload;
-    saveLocalRooms(rooms);
-    roomsModal.classList.remove("open");
-    joinRoom(roomId, true);
-  }
+  const roomPayload = { id: roomId, name, mode, host: me, round: 1, maxRounds: 5, targetCode: pickRandomCountry().code, createdAt: Date.now(), players: { [safeKey(me)]: { name: me, score: 0, answeredRound: 0 } } };
+  if (firebaseReady && db) db.ref(`rooms/${roomId}`).set(roomPayload).then(() => { roomsModal.classList.remove("open"); joinRoom(roomId, true); });
+  else { const rooms = getLocalRooms(); rooms[roomId] = roomPayload; saveLocalRooms(rooms); roomsModal.classList.remove("open"); joinRoom(roomId, true); }
 });
-
 function joinRoom(roomId, asHost = false) {
   const me = getPlayerName();
-  if (isNameBanned(me)) {
-    syncBanUIForCurrentPlayer();
-    alert("Bu oyuncu adı banlanmış. Odaya katılmak için adını değiştir.");
-    return;
-  }
-
-  state.roomId = roomId;
-  state.isRoomHost = asHost;
-
+  if (isNameBanned(me)) { syncBanUIForCurrentPlayer(); alert("Bu oyuncu adı banlanmış."); return; }
+  state.roomId = roomId; state.isRoomHost = asHost;
   document.getElementById("roomBanner").classList.remove("hidden");
   document.getElementById("roomNextBtn").classList.toggle("hidden", !asHost);
-
   if (firebaseReady && db) {
     if (state.roomRef) state.roomRef.off();
     state.roomRef = db.ref(`rooms/${roomId}`);
     state.roomRef.child(`players/${safeKey(me)}`).set({ name: me, score: state.score, answeredRound: 0 });
-    state.roomRef.on("value", snap => {
-      const data = snap.val();
-      if (!data) {
-        leaveRoom();
-        return;
-      }
-      syncRoomState(data);
-    });
+    state.roomRef.on("value", snap => { if (!snap.val()) leaveRoom(); else syncRoomState(snap.val()); });
   } else {
-    const rooms = getLocalRooms();
-    const data = rooms[roomId];
-    if (!data) return;
-    data.players = data.players || {};
-    data.players[safeKey(me)] = { name: me, score: state.score, answeredRound: 0 };
-    saveLocalRooms(rooms);
-    syncRoomState(data);
+    const rooms = getLocalRooms(), data = rooms[roomId]; if (!data) return;
+    data.players = data.players || {}; data.players[safeKey(me)] = { name: me, score: state.score, answeredRound: 0 };
+    saveLocalRooms(rooms); syncRoomState(data);
   }
 }
-
 function syncRoomState(data) {
-  const me = getPlayerName();
-  if (isNameBanned(me)) {
-    leaveRoom();
-    syncBanUIForCurrentPlayer();
-    return;
-  }
-
-  const prevRound = state.roomData ? state.roomData.round : null;
-  const prevMode = state.roomData ? state.roomData.mode : null;
+  if (isNameBanned(getPlayerName())) { leaveRoom(); syncBanUIForCurrentPlayer(); return; }
+  const prevRound = state.roomData?.round, prevMode = state.roomData?.mode;
   state.roomData = data;
-
   document.getElementById("roomCodeLabel").textContent = `${data.name || state.roomId} (${state.roomId})`;
   document.getElementById("roomModeLabel").textContent = `• Mod: ${data.mode}`;
   document.getElementById("roomRoundLabel").textContent = `Tur ${data.round || 1}/${data.maxRounds || 5}`;
-
-  if (data.mode && data.mode !== prevMode) {
-    setMode(data.mode, true);
-  }
-  if (data.round && data.round !== prevRound) {
-    state.round = data.round;
-    nextQuestion(data.targetCode);
-  } else if (!prevRound && data.targetCode) {
-    state.round = data.round || 1;
-    nextQuestion(data.targetCode);
-  }
+  if (data.mode && data.mode !== prevMode) setMode(data.mode, true);
+  if (data.round && data.round !== prevRound) { state.round = data.round; nextQuestion(data.targetCode); }
+  else if (!prevRound && data.targetCode) { state.round = data.round || 1; nextQuestion(data.targetCode); }
 }
-
 document.getElementById("roomNextBtn").addEventListener("click", () => {
   if (!state.roomId || !state.roomData) return;
-  const nextR = (state.roomData.round || 1) + 1;
-  const maxR = state.roomData.maxRounds || 5;
-  if (nextR > maxR) {
-    showFeedback("Odadaki tüm turlar tamamlandı! Yeni tur için odadan ayrılıp tekrar kurabilirsin.", "info");
-    return;
-  }
+  const nextR = (state.roomData.round || 1) + 1, maxR = state.roomData.maxRounds || 5;
+  if (nextR > maxR) { showFeedback("Odadaki tüm turlar tamamlandı!", "info"); return; }
   const nextCountry = pickRandomCountry(state.roomData.targetCode);
-  if (firebaseReady && db) {
-    db.ref(`rooms/${state.roomId}`).update({ round: nextR, targetCode: nextCountry.code });
-  } else {
-    const rooms = getLocalRooms();
-    if (rooms[state.roomId]) {
-      rooms[state.roomId].round = nextR;
-      rooms[state.roomId].targetCode = nextCountry.code;
-      saveLocalRooms(rooms);
-      syncRoomState(rooms[state.roomId]);
-    }
-  }
+  if (firebaseReady && db) db.ref(`rooms/${state.roomId}`).update({ round: nextR, targetCode: nextCountry.code });
+  else { const rooms = getLocalRooms(); if (rooms[state.roomId]) { rooms[state.roomId].round = nextR; rooms[state.roomId].targetCode = nextCountry.code; saveLocalRooms(rooms); syncRoomState(rooms[state.roomId]); } }
 });
-
 function submitRoomScore(earned, isCorrect) {
-  if (!state.roomId) return;
-  const me = getPlayerName();
-  if (isNameBanned(me)) return;
-  const roundNum = state.roomData?.round || state.round;
-  if (firebaseReady && db) {
-    db.ref(`rooms/${state.roomId}/players/${safeKey(me)}`).set({
-      name: me,
-      score: state.score,
-      lastEarned: earned,
-      lastCorrect: isCorrect,
-      answeredRound: roundNum
-    }).catch(() => {});
-  } else {
-    const rooms = getLocalRooms();
-    if (rooms[state.roomId]) {
-      rooms[state.roomId].players = rooms[state.roomId].players || {};
-      rooms[state.roomId].players[safeKey(me)] = {
-        name: me,
-        score: state.score,
-        lastEarned: earned,
-        lastCorrect: isCorrect,
-        answeredRound: roundNum
-      };
-      saveLocalRooms(rooms);
-    }
-  }
+  if (!state.roomId || isNameBanned(getPlayerName())) return;
+  const me = getPlayerName(), payload = { name: me, score: state.score, lastEarned: earned, lastCorrect: isCorrect, answeredRound: state.roomData?.round || state.round };
+  if (firebaseReady && db) db.ref(`rooms/${state.roomId}/players/${safeKey(me)}`).set(payload).catch(() => {});
+  else { const rooms = getLocalRooms(); if (rooms[state.roomId]) { rooms[state.roomId].players = rooms[state.roomId].players || {}; rooms[state.roomId].players[safeKey(me)] = payload; saveLocalRooms(rooms); } }
 }
-
 document.getElementById("leaveRoomBtn").addEventListener("click", leaveRoom);
 function leaveRoom() {
-  if (state.roomRef) {
-    state.roomRef.off();
-    state.roomRef = null;
-  }
-  state.roomId = null;
-  state.roomData = null;
-  state.isRoomHost = false;
+  if (state.roomRef) { state.roomRef.off(); state.roomRef = null; }
+  state.roomId = null; state.roomData = null; state.isRoomHost = false;
   document.getElementById("roomBanner").classList.add("hidden");
   document.getElementById("roomNextBtn").classList.add("hidden");
 }
 
-const adminModal = document.getElementById("adminModal");
-const ADMIN_PASS = "sandalye4664";
+const adminModal = document.getElementById("adminModal"), ADMIN_PASS = "sandalye4664";
 let isAdminLoggedIn = false;
-
-document.getElementById("openAdminBtn").addEventListener("click", () => {
-  adminModal.classList.add("open");
-  document.getElementById("adminLoginErr").textContent = "";
-  if (isAdminLoggedIn) {
-    refreshAdminStats();
-  }
-});
-document.getElementById("closeAdminBtn").addEventListener("click", () => {
-  adminModal.classList.remove("open");
-});
-
+document.getElementById("openAdminBtn").addEventListener("click", () => { adminModal.classList.add("open"); document.getElementById("adminLoginErr").textContent = ""; if (isAdminLoggedIn) refreshAdminStats(); });
+document.getElementById("closeAdminBtn").addEventListener("click", () => adminModal.classList.remove("open"));
 document.getElementById("adminLoginBtn").addEventListener("click", () => {
-  const pass = document.getElementById("adminPassInput").value;
-  if (pass === ADMIN_PASS) {
-    isAdminLoggedIn = true;
-    document.getElementById("adminLoginBox").classList.add("hidden");
-    document.getElementById("adminPanelBox").classList.remove("hidden");
-    refreshAdminStats();
-  } else {
-    document.getElementById("adminLoginErr").textContent = "Hatalı şifre.";
-  }
+  if (document.getElementById("adminPassInput").value === ADMIN_PASS) {
+    isAdminLoggedIn = true; document.getElementById("adminLoginBox").classList.add("hidden"); document.getElementById("adminPanelBox").classList.remove("hidden"); refreshAdminStats();
+  } else document.getElementById("adminLoginErr").textContent = "Hatalı şifre.";
 });
-
 document.getElementById("adminLogoutBtn").addEventListener("click", () => {
-  isAdminLoggedIn = false;
-  document.getElementById("adminPassInput").value = "";
-  document.getElementById("adminPanelBox").classList.add("hidden");
-  document.getElementById("adminLoginBox").classList.remove("hidden");
+  isAdminLoggedIn = false; document.getElementById("adminPassInput").value = ""; document.getElementById("adminPanelBox").classList.add("hidden"); document.getElementById("adminLoginBox").classList.remove("hidden");
 });
-
 document.getElementById("admRefreshAllBtn").addEventListener("click", refreshAdminStats);
 
 function applyBanToExistingData(targetName) {
-  const norm = normalizeName(targetName);
-  if (!norm) return;
-
-  const localBoard = getLocalLeaderboard().filter(item => normalizeName(item.name) !== norm);
-  saveLocalLeaderboard(localBoard);
-
+  const norm = normalizeName(targetName); if (!norm) return;
+  saveLocalLeaderboard(getLocalLeaderboard().filter(item => normalizeName(item.name) !== norm));
   const localRooms = getLocalRooms();
   Object.keys(localRooms).forEach(rId => {
-    const r = localRooms[rId];
-    if (r && r.players) {
-      Object.keys(r.players).forEach(pKey => {
-        if (normalizeName(r.players[pKey]?.name) === norm) {
-          delete r.players[pKey];
-        }
-      });
-    }
+    if (localRooms[rId]?.players) Object.keys(localRooms[rId].players).forEach(pKey => { if (normalizeName(localRooms[rId].players[pKey]?.name) === norm) delete localRooms[rId].players[pKey]; });
   });
   saveLocalRooms(localRooms);
-
   if (firebaseReady && db) {
-    db.ref(`dailyLeaderboard/${todayKey()}`).once("value").then(snap => {
-      const val = snap.val() || {};
-      Object.entries(val).forEach(([k, item]) => {
-        if (item && normalizeName(item.name) === norm) {
-          db.ref(`dailyLeaderboard/${todayKey()}/${k}`).remove().catch(() => {});
-        }
-      });
-    }).catch(() => {});
-
-    db.ref("rooms").once("value").then(snap => {
-      const val = snap.val() || {};
-      Object.entries(val).forEach(([rId, room]) => {
-        if (room && room.players) {
-          Object.entries(room.players).forEach(([pKey, pData]) => {
-            if (pData && normalizeName(pData.name) === norm) {
-              db.ref(`rooms/${rId}/players/${pKey}`).remove().catch(() => {});
-            }
-          });
-        }
-      });
-    }).catch(() => {});
+    db.ref(`dailyLeaderboard/${todayKey()}`).once("value").then(snap => Object.entries(snap.val() || {}).forEach(([k, item]) => { if (item && normalizeName(item.name) === norm) db.ref(`dailyLeaderboard/${todayKey()}/${k}`).remove().catch(() => {}); })).catch(() => {});
+    db.ref("rooms").once("value").then(snap => Object.entries(snap.val() || {}).forEach(([rId, room]) => { if (room?.players) Object.entries(room.players).forEach(([pKey, pData]) => { if (pData && normalizeName(pData.name) === norm) db.ref(`rooms/${rId}/players/${pKey}`).remove().catch(() => {}); }); })).catch(() => {});
   }
 }
-
 function banPlayerName(rawName, reason = "") {
-  const cleanName = String(rawName || "").trim();
-  if (!cleanName) return;
-  const key = safeKey(cleanName);
-  const banEntry = {
-    name: cleanName,
-    reason: String(reason || "").trim() || "Admin tarafından engellendi",
-    bannedAt: Date.now()
-  };
-
-  const localBans = getLocalBannedNames();
-  localBans[key] = banEntry;
-  saveLocalBannedNames(localBans);
-  remoteBannedNames[key] = banEntry;
-
-  applyBanToExistingData(cleanName);
-  syncBanUIForCurrentPlayer();
-  renderLeaderboard(latestLeaderboardList);
-
-  if (firebaseReady && db) {
-    db.ref(`bannedNames/${key}`).set(banEntry).then(refreshAdminStats).catch(refreshAdminStats);
-  } else {
-    refreshAdminStats();
-  }
+  const cleanName = String(rawName || "").trim(); if (!cleanName) return;
+  const key = safeKey(cleanName), banEntry = { name: cleanName, reason: String(reason || "").trim() || "Admin tarafından engellendi", bannedAt: Date.now() };
+  const localBans = getLocalBannedNames(); localBans[key] = banEntry; saveLocalBannedNames(localBans); remoteBannedNames[key] = banEntry;
+  applyBanToExistingData(cleanName); syncBanUIForCurrentPlayer(); renderLeaderboard(latestLeaderboardList);
+  if (firebaseReady && db) db.ref(`bannedNames/${key}`).set(banEntry).then(refreshAdminStats).catch(refreshAdminStats); else refreshAdminStats();
 }
-
 function unbanPlayerKey(key) {
-  const localBans = getLocalBannedNames();
-  delete localBans[key];
-  saveLocalBannedNames(localBans);
-  delete remoteBannedNames[key];
-
-  syncBanUIForCurrentPlayer();
-  renderLeaderboard(latestLeaderboardList);
-
-  if (firebaseReady && db) {
-    db.ref(`bannedNames/${key}`).remove().then(refreshAdminStats).catch(refreshAdminStats);
-  } else {
-    refreshAdminStats();
-  }
+  const localBans = getLocalBannedNames(); delete localBans[key]; saveLocalBannedNames(localBans); delete remoteBannedNames[key];
+  syncBanUIForCurrentPlayer(); renderLeaderboard(latestLeaderboardList);
+  if (firebaseReady && db) db.ref(`bannedNames/${key}`).remove().then(refreshAdminStats).catch(refreshAdminStats); else refreshAdminStats();
 }
-
 document.getElementById("banPlayerBtn").addEventListener("click", () => {
-  const nameEl = document.getElementById("banNameInput");
-  const reasonEl = document.getElementById("banReasonInput");
-  const name = nameEl.value.trim();
-  if (!name) return;
-  banPlayerName(name, reasonEl.value.trim());
-  nameEl.value = "";
-  reasonEl.value = "";
+  const nameEl = document.getElementById("banNameInput"), reasonEl = document.getElementById("banReasonInput");
+  if (!nameEl.value.trim()) return;
+  banPlayerName(nameEl.value.trim(), reasonEl.value.trim()); nameEl.value = ""; reasonEl.value = "";
 });
-
 function refreshAdminStats() {
   document.getElementById("admCountryCount").textContent = COUNTRIES.length;
-  const localRooms = getLocalRooms();
-  const localScores = getLocalLeaderboard();
-  const bans = getAllBannedNames();
-
+  const localRooms = getLocalRooms(), localScores = getLocalLeaderboard(), bans = getAllBannedNames();
   document.getElementById("admRoomCount").textContent = Object.keys(localRooms).length;
   document.getElementById("admScoreCount").textContent = localScores.length;
   document.getElementById("admBanCount").textContent = Object.keys(bans).length;
-
-  renderAdminBans(bans);
-  renderAdminRooms(localRooms);
-  renderAdminScores(localScores);
-
+  renderAdminBans(bans); renderAdminRooms(localRooms); renderAdminScores(localScores);
   if (firebaseReady && db) {
-    db.ref("bannedNames").once("value").then(snap => {
-      remoteBannedNames = snap.val() || {};
-      const mergedBans = getAllBannedNames();
-      document.getElementById("admBanCount").textContent = Object.keys(mergedBans).length;
-      renderAdminBans(mergedBans);
-      syncBanUIForCurrentPlayer();
-    }).catch(() => {});
-
-    db.ref("rooms").once("value").then(snap => {
-      const rObj = snap.val() || {};
-      document.getElementById("admRoomCount").textContent = Object.keys(rObj).length;
-      renderAdminRooms(rObj);
-    }).catch(() => {});
-
+    db.ref("bannedNames").once("value").then(snap => { remoteBannedNames = snap.val() || {}; const m = getAllBannedNames(); document.getElementById("admBanCount").textContent = Object.keys(m).length; renderAdminBans(m); syncBanUIForCurrentPlayer(); }).catch(() => {});
+    db.ref("rooms").once("value").then(snap => { const r = snap.val() || {}; document.getElementById("admRoomCount").textContent = Object.keys(r).length; renderAdminRooms(r); }).catch(() => {});
     db.ref(`dailyLeaderboard/${todayKey()}`).once("value").then(snap => {
-      const sObj = snap.val() || {};
-      const arr = Object.entries(sObj).map(([k, v]) => ({ ...v, _key: k }));
-      arr.sort((a, b) => (b.score || 0) - (a.score || 0));
-      document.getElementById("admScoreCount").textContent = arr.length;
-      renderAdminScores(arr);
+      const arr = Object.entries(snap.val() || {}).map(([k, v]) => ({ ...v, _key: k })).sort((a, b) => (b.score || 0) - (a.score || 0));
+      document.getElementById("admScoreCount").textContent = arr.length; renderAdminScores(arr);
     }).catch(() => {});
   }
 }
-
 function renderAdminBans(bansObj) {
-  const box = document.getElementById("adminBanList");
-  const entries = Object.entries(bansObj || {});
-  if (entries.length === 0) {
-    box.innerHTML = `<div class="muted">Banlı oyuncu adı bulunmuyor.</div>`;
-    return;
-  }
+  const box = document.getElementById("adminBanList"), entries = Object.entries(bansObj || {});
+  if (entries.length === 0) { box.innerHTML = `<div class="muted">Banlı oyuncu adı bulunmuyor.</div>`; return; }
   box.innerHTML = "";
   entries.forEach(([key, info]) => {
-    const row = document.createElement("div");
-    row.className = "room-item";
-    row.innerHTML = `
-      <div>
-        <strong>${escapeHtml(info.name || key)}</strong>
-        <span class="pill bad">BANLI</span>
-        <div class="muted">Sebep: ${escapeHtml(info.reason || "-")}</div>
-      </div>
-      <button class="btn ok sm unban-btn" data-key="${escapeHtml(key)}">Banı Kaldır</button>
-    `;
+    const row = document.createElement("div"); row.className = "room-item";
+    row.innerHTML = `<div><strong>${escapeHtml(info.name || key)}</strong> <span class="pill bad">BANLI</span><div class="muted">Sebep: ${escapeHtml(info.reason || "-")}</div></div><button class="btn ok sm unban-btn" data-key="${escapeHtml(key)}">Banı Kaldır</button>`;
     box.appendChild(row);
   });
-
-  box.querySelectorAll(".unban-btn").forEach(btn => {
-    btn.addEventListener("click", () => unbanPlayerKey(btn.dataset.key));
-  });
+  box.querySelectorAll(".unban-btn").forEach(btn => btn.addEventListener("click", () => unbanPlayerKey(btn.dataset.key)));
 }
-
 function renderAdminRooms(roomsObj) {
-  const box = document.getElementById("adminRoomsList");
-  const entries = Object.entries(roomsObj || {});
-  if (entries.length === 0) {
-    box.innerHTML = `<div class="muted">Açık oda bulunmuyor.</div>`;
-    return;
-  }
+  const box = document.getElementById("adminRoomsList"), entries = Object.entries(roomsObj || {});
+  if (entries.length === 0) { box.innerHTML = `<div class="muted">Açık oda bulunmuyor.</div>`; return; }
   box.innerHTML = "";
   entries.forEach(([id, room]) => {
-    const players = Object.values(room.players || {}).filter(Boolean);
-    const pNames = players.length > 0
-      ? players.map(p => `${p.name || "Oyuncu"} (${p.score || 0}p)`).join(", ")
-      : "Oyuncu yok";
-
-    const row = document.createElement("div");
-    row.className = "room-item";
-    row.innerHTML = `
-      <div style="flex:1; min-width:220px;">
-        <strong>${escapeHtml(room.name || id)}</strong> <span class="muted">(${escapeHtml(id)})</span>
-        <div class="muted">Mod: ${escapeHtml(room.mode || "country")} • Tur: ${room.round || 1}/${room.maxRounds || 5} • Kurucu: ${escapeHtml(room.host || "-")}</div>
-        <div class="muted">Oyuncular: ${escapeHtml(pNames)}</div>
-      </div>
-      <div class="row">
-        <button class="btn danger sm del-room-btn" data-id="${escapeHtml(id)}">Odayı Sil</button>
-      </div>
-    `;
+    const pNames = Object.values(room.players || {}).filter(Boolean).map(p => `${p.name || "Oyuncu"} (${p.score || 0}p)`).join(", ") || "Oyuncu yok";
+    const row = document.createElement("div"); row.className = "room-item";
+    row.innerHTML = `<div style="flex:1; min-width:220px;"><strong>${escapeHtml(room.name || id)}</strong> <span class="muted">(${escapeHtml(id)})</span><div class="muted">Mod: ${escapeHtml(room.mode || "country")} • Tur: ${room.round || 1}/${room.maxRounds || 5} • Kurucu: ${escapeHtml(room.host || "-")}</div><div class="muted">Oyuncular: ${escapeHtml(pNames)}</div></div><button class="btn danger sm del-room-btn" data-id="${escapeHtml(id)}">Odayı Sil</button>`;
     box.appendChild(row);
   });
-
-  box.querySelectorAll(".del-room-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const targetId = btn.dataset.id;
-      const lr = getLocalRooms();
-      delete lr[targetId];
-      saveLocalRooms(lr);
-      if (firebaseReady && db) {
-        db.ref(`rooms/${targetId}`).remove().then(refreshAdminStats);
-      } else {
-        refreshAdminStats();
-      }
-    });
-  });
+  box.querySelectorAll(".del-room-btn").forEach(btn => btn.addEventListener("click", () => {
+    const lr = getLocalRooms(); delete lr[btn.dataset.id]; saveLocalRooms(lr);
+    if (firebaseReady && db) db.ref(`rooms/${btn.dataset.id}`).remove().then(refreshAdminStats); else refreshAdminStats();
+  }));
 }
-
 function renderAdminScores(scoresArr) {
   const box = document.getElementById("adminScoresList");
-  if (!scoresArr || scoresArr.length === 0) {
-    box.innerHTML = `<div class="muted">Bugünkü sıralamada oyuncu kaydı yok.</div>`;
-    return;
-  }
+  if (!scoresArr || scoresArr.length === 0) { box.innerHTML = `<div class="muted">Bugünkü sıralamada oyuncu kaydı yok.</div>`; return; }
   box.innerHTML = "";
-  scoresArr.forEach((item) => {
-    const pName = item.name || "Oyuncu";
-    const pKey = item._key || safeKey(pName);
-    const row = document.createElement("div");
-    row.className = "room-item";
-    row.innerHTML = `
-      <div>
-        <strong>${escapeHtml(pName)}</strong>
-        <span class="muted">• ${item.score || 0} puan • ${item.correct || 0} doğru</span>
-      </div>
-      <div class="row">
-        <button class="btn warn sm ban-score-user-btn" data-name="${escapeHtml(pName)}">İsmi Banla</button>
-        <button class="btn danger sm del-score-user-btn" data-key="${escapeHtml(pKey)}" data-name="${escapeHtml(pName)}">Skoru Sil</button>
-      </div>
-    `;
+  scoresArr.forEach(item => {
+    const pName = item.name || "Oyuncu", pKey = item._key || safeKey(pName);
+    const row = document.createElement("div"); row.className = "room-item";
+    row.innerHTML = `<div><strong>${escapeHtml(pName)}</strong><span class="muted">• ${item.score || 0} puan • ${item.correct || 0} doğru</span></div><div class="row"><button class="btn warn sm ban-score-user-btn" data-name="${escapeHtml(pName)}">İsmi Banla</button><button class="btn danger sm del-score-user-btn" data-key="${escapeHtml(pKey)}" data-name="${escapeHtml(pName)}">Skoru Sil</button></div>`;
     box.appendChild(row);
   });
-
-  box.querySelectorAll(".ban-score-user-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      banPlayerName(btn.dataset.name, "Sıralamadan engellendi");
-    });
-  });
-
-  box.querySelectorAll(".del-score-user-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const targetKey = btn.dataset.key;
-      const targetName = btn.dataset.name;
-      const updatedLocal = getLocalLeaderboard().filter(
-        x => normalizeName(x.name) !== normalizeName(targetName)
-      );
-      saveLocalLeaderboard(updatedLocal);
-      renderLeaderboard(updatedLocal);
-      if (firebaseReady && db) {
-        db.ref(`dailyLeaderboard/${todayKey()}/${targetKey}`).remove().then(refreshAdminStats);
-      } else {
-        refreshAdminStats();
-      }
-    });
-  });
+  box.querySelectorAll(".ban-score-user-btn").forEach(btn => btn.addEventListener("click", () => banPlayerName(btn.dataset.name, "Sıralamadan engellendi")));
+  box.querySelectorAll(".del-score-user-btn").forEach(btn => btn.addEventListener("click", () => {
+    const updated = getLocalLeaderboard().filter(x => normalizeName(x.name) !== normalizeName(btn.dataset.name));
+    saveLocalLeaderboard(updated); renderLeaderboard(updated);
+    if (firebaseReady && db) db.ref(`dailyLeaderboard/${todayKey()}/${btn.dataset.key}`).remove().then(refreshAdminStats); else refreshAdminStats();
+  }));
 }
-
 document.getElementById("admClearTodayBtn").addEventListener("click", () => {
-  saveLocalLeaderboard([]);
-  renderLeaderboard([]);
-  if (firebaseReady && db) {
-    db.ref(`dailyLeaderboard/${todayKey()}`).remove().then(refreshAdminStats);
-  } else {
-    refreshAdminStats();
-  }
+  saveLocalLeaderboard([]); renderLeaderboard([]);
+  if (firebaseReady && db) db.ref(`dailyLeaderboard/${todayKey()}`).remove().then(refreshAdminStats); else refreshAdminStats();
 });
-
 document.getElementById("admResetLocalBtn").addEventListener("click", () => {
-  state.score = 0;
-  state.correct = 0;
-  state.streak = 0;
-  state.round = 1;
-  updateStatsUI();
-  saveLocalLeaderboard([]);
-  renderLeaderboard([]);
-  refreshAdminStats();
+  state.score = 0; state.correct = 0; state.streak = 0; state.round = 1;
+  updateStatsUI(); saveLocalLeaderboard([]); renderLeaderboard([]); refreshAdminStats();
 });
-
-function safeKey(str) {
-  return String(str || "oyuncu").toLowerCase().replace(/[^a-z0-9_-]/g, "_").slice(0, 32) || "oyuncu";
-}
-
-function escapeHtml(str) {
-  return String(str || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
+function safeKey(str) { return String(str || "oyuncu").toLowerCase().replace(/[^a-z0-9_-]/g, "_").slice(0, 32) || "oyuncu"; }
+function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
 syncBanUIForCurrentPlayer();
 subscribeLeaderboard();
