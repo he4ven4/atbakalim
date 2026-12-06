@@ -231,6 +231,7 @@
   }
   .pill.live { background: #dcfce7; color: #166534; }
   .pill.warn { background: #fef3c7; color: #92400e; }
+  .pill.bad { background: #fee2e2; color: #991b1b; }
 
   .modal-backdrop {
     position: fixed; inset: 0; background: rgba(15, 23, 42, .48);
@@ -238,7 +239,7 @@
   }
   .modal-backdrop.open { display: flex; }
   .modal {
-    width: 100%; max-width: 680px; max-height: 86vh; overflow: auto;
+    width: 100%; max-width: 760px; max-height: 88vh; overflow: auto;
     background: #fff; border-radius: 18px; padding: 20px; box-shadow: 0 24px 60px rgba(15,23,42,.25);
   }
   .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
@@ -246,6 +247,10 @@
   .room-item {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
     padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #f8fafc;
+  }
+  .ban-banner {
+    background: var(--bad-soft); border: 1px solid #fca5a5; color: #7f1d1d;
+    border-radius: 14px; padding: 12px 16px; margin-bottom: 14px; font-size: 13px; font-weight: 600;
   }
   .divider { height: 1px; background: var(--line); margin: 14px 0; }
   .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -269,6 +274,10 @@
       <button id="openRoomsBtn" class="btn soft">Odalar</button>
       <button id="openAdminBtn" class="btn">Admin</button>
     </div>
+  </div>
+
+  <div id="banNotice" class="ban-banner hidden">
+    Bu oyuncu adı (<strong id="bannedNameText">-</strong>) admin tarafından engellenmiş. Sıralama ve oda işlemleri kısıtlandı; farklı bir oyuncu adı girerek devam edebilirsin.
   </div>
 
   <div class="modes">
@@ -469,18 +478,36 @@
     <div id="adminPanelBox" class="hidden">
       <div class="row" style="justify-content:space-between; margin-bottom:12px;">
         <span class="pill live">Yönetici Oturumu Aktif</span>
-        <button id="adminLogoutBtn" class="btn sm">Çıkış</button>
+        <div class="row">
+          <button id="admRefreshAllBtn" class="btn sm">Paneli Yenile</button>
+          <button id="adminLogoutBtn" class="btn sm">Çıkış</button>
+        </div>
       </div>
 
-      <div class="stats" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="stats" style="grid-template-columns: repeat(4, 1fr);">
         <div class="stat"><div class="k">Ülke Sayısı</div><div id="admCountryCount" class="v">0</div></div>
         <div class="stat"><div class="k">Aktif Oda</div><div id="admRoomCount" class="v">0</div></div>
-        <div class="stat"><div class="k">Günlük Skor Kaydı</div><div id="admScoreCount" class="v">0</div></div>
+        <div class="stat"><div class="k">Günlük Skor</div><div id="admScoreCount" class="v">0</div></div>
+        <div class="stat"><div class="k">Banlı İsim</div><div id="admBanCount" class="v">0</div></div>
       </div>
 
       <div class="divider"></div>
-      <strong>Oda Yönetimi</strong>
-      <div id="adminRoomsList" class="room-list" style="margin-bottom:12px;"></div>
+      <strong>Oyuncu Adı Banlama / Engelleme</strong>
+      <p class="muted" style="margin:4px 0 8px;">Uygunsuz veya sorun çıkaran oyuncu adını banla; banlandığında sıralamadan ve odalardan engellenir.</p>
+      <div class="row">
+        <input id="banNameInput" class="input" style="flex:1; min-width:180px;" maxlength="24" placeholder="Banlanacak oyuncu adı" />
+        <input id="banReasonInput" class="input" style="flex:1; min-width:160px;" maxlength="50" placeholder="Sebep (opsiyonel)" />
+        <button id="banPlayerBtn" class="btn danger sm">İsmi Banla</button>
+      </div>
+      <div id="adminBanList" class="room-list"></div>
+
+      <div class="divider"></div>
+      <strong>Tüm Odalar &amp; Detaylar</strong>
+      <div id="adminRoomsList" class="room-list"></div>
+
+      <div class="divider"></div>
+      <strong>Günlük Sıralama Oyuncu Yönetimi</strong>
+      <div id="adminScoresList" class="room-list"></div>
 
       <div class="divider"></div>
       <strong>Veri ve Skor İşlemleri</strong>
@@ -594,13 +621,61 @@ function todayKey() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
+function normalizeName(str) {
+  return String(str || "").trim().toLocaleLowerCase("tr");
+}
+
+function getLocalBannedNames() {
+  try {
+    return JSON.parse(localStorage.getItem("atbakalim_banned_names") || "{}");
+  } catch (_) {
+    return {};
+  }
+}
+
+function saveLocalBannedNames(obj) {
+  try {
+    localStorage.setItem("atbakalim_banned_names", JSON.stringify(obj || {}));
+  } catch (_) {}
+}
+
+let remoteBannedNames = {};
+function getAllBannedNames() {
+  return { ...getLocalBannedNames(), ...(remoteBannedNames || {}) };
+}
+
+function isNameBanned(name) {
+  const norm = normalizeName(name);
+  if (!norm) return false;
+  const bans = getAllBannedNames();
+  return Object.values(bans).some(b => b && normalizeName(b.name) === norm);
+}
+
 const playerNameInput = document.getElementById("playerNameInput");
 playerNameInput.value = localStorage.getItem("atbakalim_name") || "Oyuncu";
+
+function syncBanUIForCurrentPlayer() {
+  const current = (playerNameInput.value || "").trim() || "Oyuncu";
+  const banned = isNameBanned(current);
+  const banner = document.getElementById("banNotice");
+  document.getElementById("bannedNameText").textContent = current;
+  banner.classList.toggle("hidden", !banned);
+  if (banned && state.roomId) {
+    leaveRoom();
+  }
+}
+
 playerNameInput.addEventListener("change", () => {
   const val = playerNameInput.value.trim() || "Oyuncu";
   playerNameInput.value = val;
   localStorage.setItem("atbakalim_name", val);
+  syncBanUIForCurrentPlayer();
+  renderLeaderboard(latestLeaderboardList);
 });
+playerNameInput.addEventListener("input", () => {
+  syncBanUIForCurrentPlayer();
+});
+
 function getPlayerName() {
   return (playerNameInput.value || "").trim() || "Oyuncu";
 }
@@ -623,6 +698,8 @@ const state = {
   roomRef: null,
   isRoomHost: false
 };
+
+let latestLeaderboardList = [];
 
 function trackEvent(name, params = {}) {
   try {
@@ -1152,6 +1229,11 @@ function saveLocalLeaderboard(entries) {
 
 function saveScoreToLeaderboard() {
   const name = getPlayerName();
+  if (isNameBanned(name)) {
+    syncBanUIForCurrentPlayer();
+    return;
+  }
+
   const entry = {
     name,
     score: state.score,
@@ -1172,7 +1254,7 @@ function saveScoreToLeaderboard() {
   renderLeaderboard(localList.slice(0, 10));
 
   if (firebaseReady && db) {
-    const safeId = encodeURIComponent(name.toLowerCase().replace(/[^a-z0-9ğüşıöç_-]/gi, "_")).slice(0, 40) || "oyuncu";
+    const safeId = safeKey(name);
     const ref = db.ref(`dailyLeaderboard/${todayKey()}/${safeId}`);
     ref.once("value").then(snap => {
       const prev = snap.val();
@@ -1184,14 +1266,17 @@ function saveScoreToLeaderboard() {
 }
 
 function renderLeaderboard(list) {
+  latestLeaderboardList = Array.isArray(list) ? list : [];
   const container = document.getElementById("leaderboardList");
   const me = getPlayerName();
-  if (!list || list.length === 0) {
+  const filtered = latestLeaderboardList.filter(item => item && !isNameBanned(item.name));
+
+  if (filtered.length === 0) {
     container.innerHTML = `<div class="muted">Bugün henüz skor kaydı yok. İlk puanı sen al!</div>`;
     return;
   }
   container.innerHTML = "";
-  list.slice(0, 10).forEach((item, idx) => {
+  filtered.slice(0, 10).forEach((item, idx) => {
     const row = document.createElement("div");
     row.className = `rank-row ${item.name === me ? "me" : ""}`;
     row.innerHTML = `
@@ -1219,8 +1304,17 @@ function subscribeLeaderboard() {
         renderLeaderboard(getLocalLeaderboard());
         return;
       }
-      const arr = Object.values(val).sort((a, b) => (b.score || 0) - (a.score || 0));
+      const arr = Object.entries(val).map(([key, v]) => ({ ...v, _key: key }));
+      arr.sort((a, b) => (b.score || 0) - (a.score || 0));
       renderLeaderboard(arr);
+      if (isAdminLoggedIn) refreshAdminStats();
+    });
+
+    db.ref("bannedNames").on("value", snap => {
+      remoteBannedNames = snap.val() || {};
+      syncBanUIForCurrentPlayer();
+      renderLeaderboard(latestLeaderboardList);
+      if (isAdminLoggedIn) refreshAdminStats();
     });
   }
 }
@@ -1249,7 +1343,6 @@ function saveLocalRooms(rooms) {
 }
 
 function loadRoomsList() {
-  const listEl = document.getElementById("roomsList");
   if (firebaseReady && db) {
     db.ref("rooms").limitToLast(20).once("value").then(snap => {
       renderRoomsList(snap.val() || {});
@@ -1270,7 +1363,11 @@ function renderRoomsList(roomsObj) {
   }
   listEl.innerHTML = "";
   entries.reverse().forEach(([id, room]) => {
-    const playerCount = room.players ? Object.keys(room.players).length : 1;
+    const playersObj = room.players || {};
+    const playerNames = Object.values(playersObj)
+      .map(p => p && p.name)
+      .filter(n => n && !isNameBanned(n));
+    const playerCount = playerNames.length || 1;
     const div = document.createElement("div");
     div.className = "room-item";
     div.innerHTML = `
@@ -1289,11 +1386,17 @@ function renderRoomsList(roomsObj) {
 }
 
 document.getElementById("createRoomBtn").addEventListener("click", () => {
-  const name = (document.getElementById("newRoomName").value || "").trim() || `${getPlayerName()} Odası`;
+  const me = getPlayerName();
+  if (isNameBanned(me)) {
+    syncBanUIForCurrentPlayer();
+    alert("Bu oyuncu adı banlanmış. Yeni oda kurmak için adını değiştir.");
+    return;
+  }
+
+  const name = (document.getElementById("newRoomName").value || "").trim() || `${me} Odası`;
   const mode = document.getElementById("newRoomMode").value;
   const roomId = "room_" + Math.random().toString(36).slice(2, 8);
   const firstCountry = pickRandomCountry();
-  const me = getPlayerName();
 
   const roomPayload = {
     id: roomId,
@@ -1324,9 +1427,15 @@ document.getElementById("createRoomBtn").addEventListener("click", () => {
 });
 
 function joinRoom(roomId, asHost = false) {
+  const me = getPlayerName();
+  if (isNameBanned(me)) {
+    syncBanUIForCurrentPlayer();
+    alert("Bu oyuncu adı banlanmış. Odaya katılmak için adını değiştir.");
+    return;
+  }
+
   state.roomId = roomId;
   state.isRoomHost = asHost;
-  const me = getPlayerName();
 
   document.getElementById("roomBanner").classList.remove("hidden");
   document.getElementById("roomNextBtn").classList.toggle("hidden", !asHost);
@@ -1355,6 +1464,13 @@ function joinRoom(roomId, asHost = false) {
 }
 
 function syncRoomState(data) {
+  const me = getPlayerName();
+  if (isNameBanned(me)) {
+    leaveRoom();
+    syncBanUIForCurrentPlayer();
+    return;
+  }
+
   const prevRound = state.roomData ? state.roomData.round : null;
   const prevMode = state.roomData ? state.roomData.mode : null;
   state.roomData = data;
@@ -1400,6 +1516,7 @@ document.getElementById("roomNextBtn").addEventListener("click", () => {
 function submitRoomScore(earned, isCorrect) {
   if (!state.roomId) return;
   const me = getPlayerName();
+  if (isNameBanned(me)) return;
   const roundNum = state.roomData?.round || state.round;
   if (firebaseReady && db) {
     db.ref(`rooms/${state.roomId}/players/${safeKey(me)}`).set({
@@ -1440,10 +1557,14 @@ function leaveRoom() {
 
 const adminModal = document.getElementById("adminModal");
 const ADMIN_PASS = "sandalye4664";
+let isAdminLoggedIn = false;
 
 document.getElementById("openAdminBtn").addEventListener("click", () => {
   adminModal.classList.add("open");
   document.getElementById("adminLoginErr").textContent = "";
+  if (isAdminLoggedIn) {
+    refreshAdminStats();
+  }
 });
 document.getElementById("closeAdminBtn").addEventListener("click", () => {
   adminModal.classList.remove("open");
@@ -1452,6 +1573,7 @@ document.getElementById("closeAdminBtn").addEventListener("click", () => {
 document.getElementById("adminLoginBtn").addEventListener("click", () => {
   const pass = document.getElementById("adminPassInput").value;
   if (pass === ADMIN_PASS) {
+    isAdminLoggedIn = true;
     document.getElementById("adminLoginBox").classList.add("hidden");
     document.getElementById("adminPanelBox").classList.remove("hidden");
     refreshAdminStats();
@@ -1461,46 +1583,202 @@ document.getElementById("adminLoginBtn").addEventListener("click", () => {
 });
 
 document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+  isAdminLoggedIn = false;
   document.getElementById("adminPassInput").value = "";
   document.getElementById("adminPanelBox").classList.add("hidden");
   document.getElementById("adminLoginBox").classList.remove("hidden");
+});
+
+document.getElementById("admRefreshAllBtn").addEventListener("click", refreshAdminStats);
+
+function applyBanToExistingData(targetName) {
+  const norm = normalizeName(targetName);
+  if (!norm) return;
+
+  const localBoard = getLocalLeaderboard().filter(item => normalizeName(item.name) !== norm);
+  saveLocalLeaderboard(localBoard);
+
+  const localRooms = getLocalRooms();
+  Object.keys(localRooms).forEach(rId => {
+    const r = localRooms[rId];
+    if (r && r.players) {
+      Object.keys(r.players).forEach(pKey => {
+        if (normalizeName(r.players[pKey]?.name) === norm) {
+          delete r.players[pKey];
+        }
+      });
+    }
+  });
+  saveLocalRooms(localRooms);
+
+  if (firebaseReady && db) {
+    db.ref(`dailyLeaderboard/${todayKey()}`).once("value").then(snap => {
+      const val = snap.val() || {};
+      Object.entries(val).forEach(([k, item]) => {
+        if (item && normalizeName(item.name) === norm) {
+          db.ref(`dailyLeaderboard/${todayKey()}/${k}`).remove().catch(() => {});
+        }
+      });
+    }).catch(() => {});
+
+    db.ref("rooms").once("value").then(snap => {
+      const val = snap.val() || {};
+      Object.entries(val).forEach(([rId, room]) => {
+        if (room && room.players) {
+          Object.entries(room.players).forEach(([pKey, pData]) => {
+            if (pData && normalizeName(pData.name) === norm) {
+              db.ref(`rooms/${rId}/players/${pKey}`).remove().catch(() => {});
+            }
+          });
+        }
+      });
+    }).catch(() => {});
+  }
+}
+
+function banPlayerName(rawName, reason = "") {
+  const cleanName = String(rawName || "").trim();
+  if (!cleanName) return;
+  const key = safeKey(cleanName);
+  const banEntry = {
+    name: cleanName,
+    reason: String(reason || "").trim() || "Admin tarafından engellendi",
+    bannedAt: Date.now()
+  };
+
+  const localBans = getLocalBannedNames();
+  localBans[key] = banEntry;
+  saveLocalBannedNames(localBans);
+  remoteBannedNames[key] = banEntry;
+
+  applyBanToExistingData(cleanName);
+  syncBanUIForCurrentPlayer();
+  renderLeaderboard(latestLeaderboardList);
+
+  if (firebaseReady && db) {
+    db.ref(`bannedNames/${key}`).set(banEntry).then(refreshAdminStats).catch(refreshAdminStats);
+  } else {
+    refreshAdminStats();
+  }
+}
+
+function unbanPlayerKey(key) {
+  const localBans = getLocalBannedNames();
+  delete localBans[key];
+  saveLocalBannedNames(localBans);
+  delete remoteBannedNames[key];
+
+  syncBanUIForCurrentPlayer();
+  renderLeaderboard(latestLeaderboardList);
+
+  if (firebaseReady && db) {
+    db.ref(`bannedNames/${key}`).remove().then(refreshAdminStats).catch(refreshAdminStats);
+  } else {
+    refreshAdminStats();
+  }
+}
+
+document.getElementById("banPlayerBtn").addEventListener("click", () => {
+  const nameEl = document.getElementById("banNameInput");
+  const reasonEl = document.getElementById("banReasonInput");
+  const name = nameEl.value.trim();
+  if (!name) return;
+  banPlayerName(name, reasonEl.value.trim());
+  nameEl.value = "";
+  reasonEl.value = "";
 });
 
 function refreshAdminStats() {
   document.getElementById("admCountryCount").textContent = COUNTRIES.length;
   const localRooms = getLocalRooms();
   const localScores = getLocalLeaderboard();
+  const bans = getAllBannedNames();
+
   document.getElementById("admRoomCount").textContent = Object.keys(localRooms).length;
   document.getElementById("admScoreCount").textContent = localScores.length;
+  document.getElementById("admBanCount").textContent = Object.keys(bans).length;
+
+  renderAdminBans(bans);
   renderAdminRooms(localRooms);
+  renderAdminScores(localScores);
 
   if (firebaseReady && db) {
+    db.ref("bannedNames").once("value").then(snap => {
+      remoteBannedNames = snap.val() || {};
+      const mergedBans = getAllBannedNames();
+      document.getElementById("admBanCount").textContent = Object.keys(mergedBans).length;
+      renderAdminBans(mergedBans);
+      syncBanUIForCurrentPlayer();
+    }).catch(() => {});
+
     db.ref("rooms").once("value").then(snap => {
       const rObj = snap.val() || {};
       document.getElementById("admRoomCount").textContent = Object.keys(rObj).length;
       renderAdminRooms(rObj);
-    });
+    }).catch(() => {});
+
     db.ref(`dailyLeaderboard/${todayKey()}`).once("value").then(snap => {
       const sObj = snap.val() || {};
-      document.getElementById("admScoreCount").textContent = Object.keys(sObj).length;
-    });
+      const arr = Object.entries(sObj).map(([k, v]) => ({ ...v, _key: k }));
+      arr.sort((a, b) => (b.score || 0) - (a.score || 0));
+      document.getElementById("admScoreCount").textContent = arr.length;
+      renderAdminScores(arr);
+    }).catch(() => {});
   }
+}
+
+function renderAdminBans(bansObj) {
+  const box = document.getElementById("adminBanList");
+  const entries = Object.entries(bansObj || {});
+  if (entries.length === 0) {
+    box.innerHTML = `<div class="muted">Banlı oyuncu adı bulunmuyor.</div>`;
+    return;
+  }
+  box.innerHTML = "";
+  entries.forEach(([key, info]) => {
+    const row = document.createElement("div");
+    row.className = "room-item";
+    row.innerHTML = `
+      <div>
+        <strong>${escapeHtml(info.name || key)}</strong>
+        <span class="pill bad">BANLI</span>
+        <div class="muted">Sebep: ${escapeHtml(info.reason || "-")}</div>
+      </div>
+      <button class="btn ok sm unban-btn" data-key="${escapeHtml(key)}">Banı Kaldır</button>
+    `;
+    box.appendChild(row);
+  });
+
+  box.querySelectorAll(".unban-btn").forEach(btn => {
+    btn.addEventListener("click", () => unbanPlayerKey(btn.dataset.key));
+  });
 }
 
 function renderAdminRooms(roomsObj) {
   const box = document.getElementById("adminRoomsList");
   const entries = Object.entries(roomsObj || {});
   if (entries.length === 0) {
-    box.innerHTML = `<div class="muted">Silinecek aktif oda yok.</div>`;
+    box.innerHTML = `<div class="muted">Açık oda bulunmuyor.</div>`;
     return;
   }
   box.innerHTML = "";
   entries.forEach(([id, room]) => {
+    const players = Object.values(room.players || {}).filter(Boolean);
+    const pNames = players.length > 0
+      ? players.map(p => `${p.name || "Oyuncu"} (${p.score || 0}p)`).join(", ")
+      : "Oyuncu yok";
+
     const row = document.createElement("div");
     row.className = "room-item";
     row.innerHTML = `
-      <div><strong>${escapeHtml(room.name || id)}</strong> <span class="muted">(${escapeHtml(id)})</span></div>
-      <button class="btn danger sm del-room-btn" data-id="${escapeHtml(id)}">Sil</button>
+      <div style="flex:1; min-width:220px;">
+        <strong>${escapeHtml(room.name || id)}</strong> <span class="muted">(${escapeHtml(id)})</span>
+        <div class="muted">Mod: ${escapeHtml(room.mode || "country")} • Tur: ${room.round || 1}/${room.maxRounds || 5} • Kurucu: ${escapeHtml(room.host || "-")}</div>
+        <div class="muted">Oyuncular: ${escapeHtml(pNames)}</div>
+      </div>
+      <div class="row">
+        <button class="btn danger sm del-room-btn" data-id="${escapeHtml(id)}">Odayı Sil</button>
+      </div>
     `;
     box.appendChild(row);
   });
@@ -1513,6 +1791,55 @@ function renderAdminRooms(roomsObj) {
       saveLocalRooms(lr);
       if (firebaseReady && db) {
         db.ref(`rooms/${targetId}`).remove().then(refreshAdminStats);
+      } else {
+        refreshAdminStats();
+      }
+    });
+  });
+}
+
+function renderAdminScores(scoresArr) {
+  const box = document.getElementById("adminScoresList");
+  if (!scoresArr || scoresArr.length === 0) {
+    box.innerHTML = `<div class="muted">Bugünkü sıralamada oyuncu kaydı yok.</div>`;
+    return;
+  }
+  box.innerHTML = "";
+  scoresArr.forEach((item) => {
+    const pName = item.name || "Oyuncu";
+    const pKey = item._key || safeKey(pName);
+    const row = document.createElement("div");
+    row.className = "room-item";
+    row.innerHTML = `
+      <div>
+        <strong>${escapeHtml(pName)}</strong>
+        <span class="muted">• ${item.score || 0} puan • ${item.correct || 0} doğru</span>
+      </div>
+      <div class="row">
+        <button class="btn warn sm ban-score-user-btn" data-name="${escapeHtml(pName)}">İsmi Banla</button>
+        <button class="btn danger sm del-score-user-btn" data-key="${escapeHtml(pKey)}" data-name="${escapeHtml(pName)}">Skoru Sil</button>
+      </div>
+    `;
+    box.appendChild(row);
+  });
+
+  box.querySelectorAll(".ban-score-user-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      banPlayerName(btn.dataset.name, "Sıralamadan engellendi");
+    });
+  });
+
+  box.querySelectorAll(".del-score-user-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const targetKey = btn.dataset.key;
+      const targetName = btn.dataset.name;
+      const updatedLocal = getLocalLeaderboard().filter(
+        x => normalizeName(x.name) !== normalizeName(targetName)
+      );
+      saveLocalLeaderboard(updatedLocal);
+      renderLeaderboard(updatedLocal);
+      if (firebaseReady && db) {
+        db.ref(`dailyLeaderboard/${todayKey()}/${targetKey}`).remove().then(refreshAdminStats);
       } else {
         refreshAdminStats();
       }
@@ -1553,6 +1880,7 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+syncBanUIForCurrentPlayer();
 subscribeLeaderboard();
 setMode("country");
 </script>
