@@ -576,7 +576,6 @@
       transition: transform .18s ease-out, filter .2s;
     }
 
-    /* Gerçekçi çatlak katmanı */
     .crack-overlay {
       position: absolute;
       z-index: 5;
@@ -590,13 +589,8 @@
       transition: opacity .15s;
     }
 
-    .stage.critical-stress .crack-overlay {
-      opacity: .55;
-    }
-
-    .stage.broken .crack-overlay {
-      opacity: 1;
-    }
+    .stage.critical-stress .crack-overlay { opacity: .55; }
+    .stage.broken .crack-overlay { opacity: 1; }
 
     .shatter-shards {
       position: absolute;
@@ -1015,7 +1009,6 @@
       transform: translate(-50%, -50%);
     }
 
-    /* Gerçekçi Animasyonlar */
     .broken .object-art {
       animation: realisticCollapse .52s cubic-bezier(.22,.61,.36,1) forwards;
     }
@@ -1132,7 +1125,7 @@
     <section class="hero" id="hero">
       <div class="eyebrow">Küçük bir dayanım tahmin oyunu</div>
       <h1>Ne kadar <span style="text-decoration:underline;text-decoration-color:#9fbe5a;text-decoration-thickness:5px;text-underline-offset:5px">taşır?</span></h1>
-      <p>Tek başına istediğin eşyayı seç veya arkadaşlarınla beş turluk oda kur.</p>
+      <p>Tek başına 100 gerçekçi malzeme ve nesneyi test et veya arkadaşlarınla 5 turluk oda kur.</p>
     </section>
 
     <section class="panel home-panel" id="homePanel">
@@ -1152,8 +1145,8 @@
       </button>
 
       <div class="home-note">
-        Tek kişilikte 100 gerçekçi malzeme arasından seçim yaparsın. Deneme bitince rastgele eşya seçebilir
-        veya listeye dönüp başka bir eşya seçebilirsin. Arkadaş odasında eşyalar rastgele gelir.
+        Listede malzeme dayanımı, et kalınlığı ve kesit mantığı tutarlı 100 gerçekçi eşya yer alır.
+        Tek kişilikte istediğini seçebilirsin; arkadaş odasında eşyalar rastgele gelir.
       </div>
 
       <div class="setup-note ready" id="setupNote">
@@ -1165,7 +1158,7 @@
       <div class="picker-top">
         <div>
           <h2>Bir eşya seç</h2>
-          <p>Adını aratabilir veya listeden seçebilirsin.</p>
+          <p>Adını veya kategorisini aratabilir ya da listeden seçebilirsin.</p>
         </div>
         <div class="picker-tools">
           <input class="search-input" id="itemSearch" type="search" placeholder="Eşya ara..." aria-label="Eşya ara">
@@ -1324,7 +1317,7 @@
     </section>
 
     <p class="footer-note">
-      Değerler standart oda sıcaklığında dikey düz basma testlerine dayalı ortalama mühendislik referanslarıdır.
+      Değerler malzeme dayanımı, kesit alanı ve dikey düz basma referanslarına göre hazırlanmıştır.
       Gerçek nesneleri ağırlık altında denemeyin.
     </p>
   </main>
@@ -1345,137 +1338,131 @@
     };
 
     const GA_MEASUREMENT_ID = "G-9SHNB2NGX5";
-    const ADMIN_HASH = "e5f1e6b3f07978f3376926c40b24833037c0da63bc5787729098f1ea3a6d5672";
-
-    async function sha256Hex(text) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-    }
-
     const TOTAL_ROUNDS = 5;
 
+    // 100 gerçekçi malzeme ve günlük nesne (Ad | Kategori | İkon | Kırılma kg | Mekanik gerekçe)
     const itemGroups = [
-      `Temperli cam su bardağı|Cam eşyalar|🥛|75
-Standart cam kavanoz (660 cc)|Cam eşyalar|🫙|165
-Kalın cam soda şişesi (200 ml)|Cam eşyalar|🍾|260
-Kalın tabanlı cam parfüm şişesi|Cam eşyalar|🧴|110
-Silindir cam vazo (4 mm et kalınlığı)|Cam eşyalar|🏺|85
-Temperli cam çorba kasesi|Cam eşyalar|🥣|68
-Klasik cam ampul (E27)|Cam eşyalar|💡|12
-Kalın cam küllük|Cam eşyalar|🛸|145
-Cam çay bardağı (İnce belli)|Cam eşyalar|🍵|42
-Lamine cam numune plakası (6 mm)|Cam eşyalar|🪟|320`,
+      `Klasik E27 cam ampul (Dikey)|Cam eşyalar|💡|14|İnce sodalı-kireçli cam kabuk, dikey yükte mikro kusurlar ve eğilme momentiyle ~14 kg civarında çatlar.
+Cam çay bardağı (İnce belli, düz basma)|Cam eşyalar|🍵|45|İnce cam cidar düz plaka arasında kenar gerilme yığılmasıyla ~45 kg bandında kırılır.
+Temperli cam çorba kasesi|Cam eşyalar|🥣|70|Kavisli gövde ve temperli yüzey gerilmesi sayesinde ~70 kg civarında kırılır.
+Temperli cam su bardağı (Dikey)|Cam eşyalar|🥛|85|Temperleme ile güçlendirilmiş yüzey katmanı, standart tavlanmış cama göre yaklaşık 2 kat fazla yük taşır.
+Silindir cam vazo (4 mm cidar)|Cam eşyalar|🏺|95|4 mm et kalınlığına sahip düz silindirik cam gövde, eksenel basmada ~95 kg taşır.
+Kalın tabanlı cam parfüm şişesi|Cam eşyalar|🧴|130|Kalın duvarlı kompakt cam gövde, geniş omuz kesitiyle ~130 kg yüke dayanır.
+Kalın cam küllük (Dolu taban)|Cam eşyalar|🛸|165|Kalın döküm cam kesiti sayesinde yerel gerilmeleri dağıtarak ~165 kg taşır.
+Standart cam kavanoz (660 cc, dikey)|Cam eşyalar|🫙|180|Dairesel kesit ve kalınlaştırılmış ağız/taban halkası ~180 kg eksenel yük taşır.
+Kalın cam soda şişesi (200 ml, dikey)|Cam eşyalar|🍾|260|Küçük çaplı ve kalın cidarlı şişe geometrisi, eksenel basmada ~260 kg sınırına ulaşır.
+Lamine cam numune plakası (6 mm, düz)|Cam eşyalar|🪟|340|PVB ara katmanlı lamine cam, düz yüzey basmasında ~340 kg civarında çatlar.`,
 
-      `Porselen kahve kupası|Seramik ve porselen|☕|115
-Porselen yemek tabağı (Düz basma)|Seramik ve porselen|🍽️|78
-Pişmiş toprak çiçek saksısı|Seramik ve porselen|🪴|135
-Sırlı seramik yer karosu (30x30 cm)|Seramik ve porselen|⬜|360
-Granit porselen karo (60x60 cm)|Seramik ve porselen|⬜|540
-Oluklu kil çatı kiremidi|Seramik ve porselen|🧱|215
-Seramik banyo sabunluğu|Seramik ve porselen|🧼|84
-Porselen demlik gövdesi|Seramik ve porselen|🫖|96
-Parlak duvar fayansı (20x20 cm)|Seramik ve porselen|⬜|245
-Sırlı toprak güveç kabı|Seramik ve porselen|🍲|140`,
+      `Porselen yemek tabağı (Düz basma)|Seramik ve porselen|🍽️|80|Sırlı gevrek porselende geniş taban eğilme momentleri ~80 kg civarında kırılma başlatır.
+Seramik banyo sabunluğu|Seramik ve porselen|🧼|90|İnce et kalınlıklı sırlı seramik gövde ~90 kg civarında çatlar.
+Porselen demlik gövdesi (Dikey)|Seramik ve porselen|🫖|105|Kavisli porselen kabuk, kapak ağzı çevresindeki gerilme ile ~105 kg sınırında kırılır.
+Porselen kahve kupası (Dikey)|Seramik ve porselen|☕|120|Silindirik gövde ve kulp birleşimi dikey basmada ~120 kg taşır.
+Pişmiş toprak çiçek saksısı (Dikey)|Seramik ve porselen|🪴|140|Gözenekli pişmiş kil (terakota), kalın cidar sayesinde ~140 kg yük taşır.
+Sırlı toprak güveç kabı|Seramik ve porselen|🍲|155|Geniş tabanlı kalın pişmiş toprak gövde ~155 kg civarında çatlar.
+Oluklu kil çatı kiremidi (Düz basma)|Seramik ve porselen|🧱|220|Kavisli profil eğilme gerilmesi yarattığı için düz karolara göre daha erken (~220 kg) kırılır.
+Parlak duvar fayansı (20x20 cm)|Seramik ve porselen|⬜|250|İnce gövdeli duvar karosu, düz basma testinde ~250 kg civarında çatlar.
+Sırlı seramik yer karosu (30x30 cm)|Seramik ve porselen|⬜|380|Daha kalın ve yoğun preslenmiş yer karosu ~380 kg civarında kırılır.
+Granit porselen karo (60x60 cm, 10 mm)|Seramik ve porselen|⬜|620|Yüksek basınçta sinterlenmiş düşük gözenekli porselen gövde ~620 kg taşır.`,
 
-      `Standart dolu kırmızı tuğla|Yapı malzemeleri|🧱|1650
-Yatay delikli inşaat tuğlası|Yapı malzemeleri|🧱|720
-Boşluklu beton briket bloğu|Yapı malzemeleri|🧱|2450
-Kilitli beton parke taşı (8 cm)|Yapı malzemeleri|🪨|3400
-Gazbeton (Ytong) duvar bloğu|Yapı malzemeleri|⬜|460
-Alçı duvar bloğu (7 cm)|Yapı malzemeleri|⬜|185
-Alçıpan levha parçası (12.5 mm)|Yapı malzemeleri|⬜|55
-C25 standart beton test küpü (15x15)|Yapı malzemeleri|🧊|5600
-Beton kaldırım bordürü|Yapı malzemeleri|🧱|4300
-Refrakter ateş tuğlası|Yapı malzemeleri|🧱|2800`,
+      `Okul tebeşiri (Kalsiyum sülfat, dik)|Yapı ve alçı ürünleri|🖍️|6|İnce silindirik alçı kesiti gevrek kırılma nedeniyle ~6 kg civarında ufalanır.
+Alçıpan levha numunesi (12.5 mm)|Yapı ve alçı ürünleri|⬜|65|Kağıt kaplı alçı çekirdek düz plakada ~65 kg civarında ezilir.
+Kartonpiyer alçı profili|Yapı ve alçı ürünleri|⬜|75|Boşluklu kalıp alçı kesiti ~75 kg yük altında kırılır.
+Alçı duvar bloğu (7 cm kalınlık)|Yapı ve alçı ürünleri|⬜|210|Dolu alçı blok kesiti, gözenekli yapısına rağmen ~210 kg yük taşır.
+Gazbeton (Ytong) duvar bloğu|Yapı ve alçı ürünleri|⬜|480|G2/G3 sınıfı gazbeton (~3 MPa basma dayanımı), geniş blok kesitiyle ~480 kg taşır.
+Bims ponza hafif yapı bloğu|Yapı ve alçı ürünleri|🧱|560|Volkanik ponza agregalı hafif beton blok ~560 kg eksenel yük taşır.
+Yatay delikli inşaat tuğlası|Yapı ve alçı ürünleri|🧱|750|Boşluklu kesit alanı dolu tuğlaya göre daha az olduğu için ~750 kg civarında kırılır.
+Standart dolu kırmızı tuğla (Dikey)|Yapı ve alçı ürünleri|🧱|1650|Boşluksuz pişmiş kil tuğla (~18 MPa basma dayanımı), kesit alanıyla ~1.650 kg taşır.
+Boşluklu beton briket bloğu|Yapı ve alçı ürünleri|🧱|2450|Kalın beton cidar kesitleri yüksek eksenel basma yüküne (~2.450 kg) dayanır.
+Refrakter ateş tuğlası (Yüksek alümina)|Yapı ve alçı ürünleri|🧱|3200|Yüksek sıcaklıkta sinterlenmiş yoğun ateş tuğlası ~3.200 kg basma dayanımına ulaşır.`,
 
-      `Doğal granit parke bloğu|Doğal taş ve beton|🪨|4900
-Doğal kireç taşı (Kalker) bloğu|Doğal taş ve beton|🪨|2950
-Kayrak (Arduvaz) taş karo|Doğal taş ve beton|⬜|370
-Prekast beton döşeme plakası|Doğal taş ve beton|⬜|3750
-Bims ponza hafif yapı bloğu|Doğal taş ve beton|🧱|550
-Mermer numune küpü (10x10 cm)|Doğal taş ve beton|🧊|4600
-Kartonpiyer alçı kalıbı|Doğal taş ve beton|⬜|62
-Okul tebeşiri (Tek adet)|Doğal taş ve beton|🖍️|4.5
-Bims asmolen dolgu bloğu|Doğal taş ve beton|🧱|610
-Tretuvar beton karo taşı|Doğal taş ve beton|⬜|3100`,
+      `Kayrak (Arduvaz) taş karo (15 mm)|Doğal taş ve beton|⬜|390|Katmanlı metamorfik kayaç yapısı, ince plaka halinde ~390 kg civarında yarılır.
+Mermer numune küpü (5x5x5 cm)|Doğal taş ve beton|🧊|2200|25 cm² kesitli doğal mermer (~880 kg/cm² basma dayanımı) ~2.200 kg yük taşır.
+Doğal kireç taşı (Kalker) bloğu|Doğal taş ve beton|🪨|2950|Sıkı dokulu sedimanter kalker bloğu ~2.950 kg basma yüküne dayanır.
+Tretuvar beton karo taşı (40x40 cm)|Doğal taş ve beton|⬜|3100|Sıkıştırılmış çimento harçlı yaya yolu karosu ~3.100 kg yük taşır.
+Kilitli beton parke taşı (8 cm)|Doğal taş ve beton|🪨|3400|Vibropreslenmiş yüksek dayanımlı beton parke ~3.400 kg civarında kırılır.
+Prekast beton döşeme plakası|Doğal taş ve beton|⬜|3850|Fabrika kontrollü prekast beton kesiti ~3.850 kg yük taşır.
+Beton kaldırım bordürü|Doğal taş ve beton|🧱|4300|Kalın kesitli yol bordürü yüksek eksenel basma yükü (~4.300 kg) taşır.
+C25 beton test küpü (5x5x5 cm ölçek)|Doğal taş ve beton|🧊|640|25 cm² kesitli C25 (~25 MPa ≈ 255 kg/cm²) beton numunesi teorik olarak ~640 kg taşır.
+C30 beton silindir numune (Ø5x10 cm)|Doğal taş ve beton|🧊|600|Yaklaşık 19.6 cm² kesitli C30 (~30 MPa ≈ 306 kg/cm²) silindir numune ~600 kg yükte kırılır.
+Granit parke bloğu|Doğal taş ve beton|🪨|4900|Çok yüksek kuvars/feldispat yoğunluklu granit ~4.900 kg basma yüküne dayanır.`,
 
-      `Boş alüminyum içecek kutusu (330 ml)|Metal ve ambalaj|🥫|115
-Kapalı çelik konserve kutusu|Metal ve ambalaj|🥫|480
-Boş teneke salça kutusu (830 g)|Metal ve ambalaj|🥫|170
-Boş PET su şişesi (0.5 L dik)|Metal ve ambalaj|🧴|14
-Kapalı HDPE deterjan bidonu (3 L)|Metal ve ambalaj|🧴|95
-Kalın HDPE su bidonu (10 L)|Metal ve ambalaj|🪣|185
-Alüminyum sprey deodorant kutusu|Metal ve ambalaj|🧴|145
-Oluklu mukavva kargo kolisi|Metal ve ambalaj|📦|64
-Yüksek yoğunluklu strafor blok (10 cm)|Metal ve ambalaj|⬜|42
-Polipropilen gıda saklama kabı|Metal ve ambalaj|🥡|52`,
+      `Boş 0.5 L PET su şişesi (Dikey eksen)|Ambalaj ve kaplar|🧴|18|İnce duvarlı PET gövde dengeli eksenel basmada ~18 kg civarında kabuk burkulmasıyla katlanır.
+Yüksek yoğunluklu strafor blok (EPS, 10 cm)|Ambalaj ve kaplar|⬜|42|Kapalı hücreli genleştirilmiş polistiren köpük ~42 kg altında kalıcı olarak ezilir.
+Polipropilen gıda saklama kabı (Boş)|Ambalaj ve kaplar|🥡|55|Esnek PP duvarlar ~55 kg yüke ulaştığında yan duvarlardan burkularak çöker.
+Oluklu mukavva kargo kolisi (Çift oluk)|Ambalaj ve kaplar|📦|68|Dikey kenar ezilme dayanımı (ECT) sayesinde boş koli ~68 kg civarında katlanır.
+Kapalı HDPE deterjan bidonu (3 L, boş)|Ambalaj ve kaplar|🧴|95|Yüksek yoğunluklu polietilen (HDPE) gövde ~95 kg yükte burkulur.
+Boş alüminyum içecek kutusu (330 ml, dik)|Ambalaj ve kaplar|🥫|115|Kusursuz dikey eksenel yüklemede ince alüminyum silindir ~115 kg civarında burkulur.
+Alüminyum sprey deodorant kutusu (Boş)|Ambalaj ve kaplar|🧴|155|Kalın duvarlı tek parça (monoblok) alüminyum gövde ~155 kg taşır.
+Kalın HDPE su bidonu (10 L, boş)|Ambalaj ve kaplar|🪣|185|Kalın cidarlı HDPE gövde ve nervürlü yüzey ~185 kg yük taşır.
+Boş teneke salça kutusu (830 g, dik)|Ambalaj ve kaplar|🥫|210|Kalay kaplı çelik sac gövde ve kenar dikişleri ~210 kg eksenel basma taşır.
+Kapalı çelik konserve kutusu (Dolu, dik)|Ambalaj ve kaplar|🥫|480|İç dolgu ve kapalı çelik silindir kabuk burkulmasını geciktirerek ~480 kg taşır.`,
 
-      `Akıllı telefon (Düz zemin basma)|Elektronik cihazlar|📱|72
-Alüminyum kasa tablet|Elektronik cihazlar|📱|88
-Metal gövde dizüstü bilgisayar|Elektronik cihazlar|💻|125
-Mekanik bilgisayar klavyesi|Elektronik cihazlar|⌨️|78
-Kablosuz bilgisayar faresi|Elektronik cihazlar|🖱️|46
-Kulak üstü stüdyo kulaklık|Elektronik cihazlar|🎧|26
-Oyun konsolu kontrolcüsü|Elektronik cihazlar|🎮|68
-Televizyon kumandası|Elektronik cihazlar|📺|38
-Bilimsel hesap makinesi|Elektronik cihazlar|🧮|52
-Taşınabilir Bluetooth hoparlör|Elektronik cihazlar|🔊|105`,
+      `Kulak üstü stüdyo kulaklık|Elektronik cihazlar|🎧|26|Plastik kafa bandı ve mafsal noktaları düz basmada ~26 kg civarında kırılır.
+Televizyon kumandası|Elektronik cihazlar|📺|38|İnce ABS gövde ve pil yuvası boşluğu ~38 kg yük altında çatlar.
+Kablosuz bilgisayar faresi|Elektronik cihazlar|🖱️|46|Kavisli üst kabuk ve iç mikro anahtarlar ~46 kg civarında çöker.
+Bilimsel hesap makinesi|Elektronik cihazlar|🧮|54|İnce polikarbonat kasa ve LCD ekran ~54 kg basmada kırılır.
+Oyun konsolu kontrolcüsü|Elektronik cihazlar|🎮|68|Ergonomik kavisli ABS kabuk ~68 kg civarında orta bölgeden çatlar.
+Akıllı telefon (Düz zemin basma)|Elektronik cihazlar|📱|75|Alüminyum çerçeve ve kimyasal güçlendirilmiş cam düz yayılı yükte ~75 kg taşır.
+Mekanik bilgisayar klavyesi|Elektronik cihazlar|⌨️|82|Çelik/alüminyum anahtar plakası sayesinde düz basmada ~82 kg taşır.
+Alüminyum kasa tablet|Elektronik cihazlar|📱|90|Geniş yüzey alanı ve yekpare alüminyum arka kasa ~90 kg civarında hasar alır.
+Taşınabilir Bluetooth hoparlör (Silindir)|Elektronik cihazlar|🔊|115|Silindirik ızgara ve iç şasi yapısı ~115 kg basma yükü taşır.
+Metal gövde dizüstü bilgisayar|Elektronik cihazlar|💻|130|CNC alüminyum kasa düz yayılı yükte ~130 kg civarında ekran/kasa hasarı alır.`,
 
-      `3 yıldız masa tenisi topu|Spor ekipmanları|🏓|13
-7 kat akçaağaç kaykay tahtası|Spor ekipmanları|🛹|260
-EPS köpük bisiklet kaskı|Spor ekipmanları|⛑️|135
-Sert plastik hakem düdüğü|Spor ekipmanları|📣|42
-Esnek PVC antrenman hunisi|Spor ekipmanları|🔺|28
-Vulkanize kauçuk hokey diski|Spor ekipmanları|⚫|920
-Akçaağaç bowling lobutu|Spor ekipmanları|🎳|430
-Basınçlı tenis topu|Spor ekipmanları|🎾|68
-Şişirilmiş standart basketbol topu|Spor ekipmanları|🏀|225
-Badminton tüy topu|Spor ekipmanları|🏸|8.5`,
+      `Badminton tüy topu (Mantar/tüy)|Spor ekipmanları|🏸|9|Hassas doğal tüy kafesi ~9 kg eksenel yük altında ezilir.
+3 yıldız masa tenisi topu (40+ mm ABS)|Spor ekipmanları|🏓|14|40 mm çaplı ince duvarlı ABS küre ~14 kg civarında kabuk burkulmasıyla çöker.
+Esnek PVC antrenman hunisi|Spor ekipmanları|🔺|28|Yumuşak PVC koni ~28 kg altında tamamen katlanır.
+Sert plastik hakem düdüğü (ABS)|Spor ekipmanları|📣|45|Küçük ve kalın duvarlı ABS gövde ~45 kg civarında çatlar.
+Basınçlı tenis topu (Kauçuk/keçe)|Spor ekipmanları|🎾|70|Kalın kauçuk cidar ve iç basınç ~70 kg yükte belirgin ezilme gösterir.
+EPS köpük bisiklet kaskı|Spor ekipmanları|⛑️|135|Darbe emici yüksek yoğunluklu EPS çekirdek ~135 kg civarında ezilir.
+Şişirilmiş standart basketbol topu|Spor ekipmanları|🏀|230|7–9 psi iç hava basıncı ve karkas yapı ~230 kg direnç oluşturur.
+7 kat akçaağaç kaykay tahtası|Spor ekipmanları|🛹|275|Çapraz lamine 7 kat Kanada akçaağacı ~275 kg civarında kırılır.
+Vulkanize kauçuk hokey diski|Spor ekipmanları|⚫|950|Dolu sert vulkanize kauçuk silindir ~950 kg basma yüküne kadar dayanır.
+Akçaağaç bowling lobutu (Dikey)|Spor ekipmanları|🎳|7000|Sert kaya akçaağacı lif yönünde ~500 kg/cm² basma dayanımı ve ~16 cm² boyun kesitiyle ~6–8 ton civarında ezilir.`,
 
-      `Masif kayın ahşap tabure|Ahşap ve mobilya|🪑|440
-Klasik masif ahşap sandalye|Ahşap ve mobilya|🪑|360
-Masif meşe test küpü (10x10 cm)|Ahşap ve mobilya|🪵|1850
-18 mm huş kontrplak levha|Ahşap ve mobilya|🪵|680
-18 mm MDF mobilya paneli|Ahşap ve mobilya|🪵|520
-Masif çam duvar rafı|Ahşap ve mobilya|🪵|195
-Kayın ahşap kavela dübel (10 mm)|Ahşap ve mobilya|🪵|105
-Ahşap jenga bloğu (Tek parça)|Ahşap ve mobilya|🪵|295
-Ahşap dondurma çubuğu (Huș)|Ahşap ve mobilya|🪵|11
-Bambu çöp şiş (3 mm çap)|Ahşap ve mobilya|🥢|9.5`,
+      `Bambu çöp şiş (3 mm çap, dikey)|Ahşap ve mobilya|🥢|10|3 mm çaplı ince kesitte yüksek narinlik oranı nedeniyle ~10 kg civarında burkulur.
+Ahşap dondurma çubuğu (Huş, düz)|Ahşap ve mobilya|🪵|12|İnce huş şerit düz basma/eğilmede ~12 kg civarında yarılır.
+Kayın ahşap kavela dübel (10 mm, dik)|Ahşap ve mobilya|🪵|110|Yaklaşık 0.78 cm² kesitli kayın çubuk ~110 kg eksenel yük taşır.
+Masif çam duvar rafı|Ahşap ve mobilya|🪵|195|Yumuşak ağaç sınıfındaki çam liflere dik basmada ~195 kg civarında ezilir.
+Ahşap jenga bloğu (Tek parça, sert ağaç)|Ahşap ve mobilya|🪵|310|Kompakt sert ağaç blok liflere dik basmada ~310 kg taşır.
+Klasik masif ahşap sandalye|Ahşap ve mobilya|🪑|360|Zıvana birleşimleri ve ayak narinliği ~360 kg civarında burkulma/ayrılma gösterir.
+Masif kayın ahşap tabure|Ahşap ve mobilya|🪑|450|Kısa ve kalın kayın ayaklar sayesinde sandalyeye göre daha yüksek (~450 kg) yük taşır.
+18 mm MDF mobilya paneli (10x10 cm)|Ahşap ve mobilya|🪵|540|Yüksek yoğunluklu lif levha (MDF) düz basmada ~540 kg taşır.
+Masif meşe numune bloğu (5x5x5 cm)|Ahşap ve mobilya|🪵|1250|25 cm² kesitli masif meşe (~50 kg/cm² lif yönü basma dayanımı) ~1.250 kg yük taşır.
+18 mm huş kontrplak numunesi (10x10 cm)|Ahşap ve mobilya|🪵|3800|Çapraz lamine huş katmanları yüksek eksenel basmada ~3.800 kg taşır.`,
 
-      `Polikarbonat otomobil far camı|Otomotiv parçaları|💡|150
-Akrilik stop lambası lensi|Otomotiv parçaları|🔴|82
-İridyum ateşleme bujisi|Otomotiv parçaları|🔩|410
-ABS plastik yan ayna kapağı|Otomotiv parçaları|🚘|70
-Polipropilen tampon kesiti|Otomotiv parçaları|🚘|165
-Organik disk fren balatası|Otomotiv parçaları|◼️|2100
-ABS otomobil jant kapağı|Otomotiv parçaları|🛞|96
-Polipropilen akü dış kutusu|Otomotiv parçaları|🔋|340
-Otomotiv trim bağlantı klipsi|Otomotiv parçaları|📎|21
-Sigorta kutusu üst kapağı|Otomotiv parçaları|🔲|45`,
+      `Otomotiv trim bağlantı klipsi (Naylon)|Otomotiv parçaları|📎|22|İnce PA66 klips tırnakları ~22 kg altında esneyerek kırılır.
+Sigorta kutusu üst kapağı (PP)|Otomotiv parçaları|🔲|48|İnce polipropilen kapak ~48 kg civarında çatlar.
+ABS plastik yan ayna kapağı|Otomotiv parçaları|🚘|72|Kavisli ince ABS kabuk ~72 kg basmada kırılır.
+Akrilik (PMMA) stop lambası lensi|Otomotiv parçaları|🔴|85|Gevrek akrilik lens, kavisli formda ~85 kg civarında çatlar.
+ABS otomobil jant kapağı|Otomotiv parçaları|🛞|98|Tırnaklı ince ABS gövde ~98 kg yük altında kırılır.
+Polikarbonat otomobil far camı|Otomotiv parçaları|💡|150|Darbe dayanımlı polikarbonat kabuk düz plakada ~150 kg civarında çöker.
+Polipropilen tampon kesiti|Otomotiv parçaları|🚘|170|Enerji emici kalın PP kesit ~170 kg yükte kalıcı deformasyona uğrar.
+Polipropilen akü dış kutusu (Boş)|Otomotiv parçaları|🔋|340|Hücre bölmeli kalın PP kutu ~340 kg eksenel basma taşır.
+İridyum ateşleme bujisi|Otomotiv parçaları|🔩|420|Alümina seramik yalıtkan ve çelik gövde ~420 kg civarında kırılır.
+Organik disk fren balatası|Otomotiv parçaları|◼️|2100|Yüksek yoğunluklu sürtünme kompoziti ve çelik sırt plakası ~2.100 kg taşır.`,
 
-      `ABS plastik yapı bloğu (2x4 Lego)|Günlük ve kırtasiye|🧱|432
-Die-cast metal model araba|Günlük ve kırtasiye|🚗|175
-Ciltli kalın ansiklopedi|Günlük ve kırtasiye|📕|310
-Metal gövdeli ofis zımbası|Günlük ve kırtasiye|📎|155
-Kristal cam kâğıt ağırlığı|Günlük ve kırtasiye|🔮|240
-30 cm sert ahşap cetvel|Günlük ve kırtasiye|📏|17
-Altıgen kurşun kalem (Sedir)|Günlük ve kırtasiye|✏️|14
-Kalın plastik inşaat kovası|Günlük ve kırtasiye|🪣|145
-Sert polipropilen bavul kabuğu|Günlük ve kırtasiye|🧳|190
-PVC sıhhi tesisat borusu (50 mm)|Günlük ve kırtasiye|🧪|275`
+      `Altıgen kurşun kalem (Sedir, dikey)|Günlük ve kırtasiye|✏️|15|İnce ahşap/grafit kesiti eksenel yükte ~15 kg civarında yarılır.
+30 cm sert ahşap cetvel|Günlük ve kırtasiye|📏|18|İnce ahşap gövde ~18 kg basmada çatlar.
+Kalın plastik inşaat kovası (Boş, dik)|Günlük ve kırtasiye|🪣|145|Konik kalın duvarlı PP kova ~145 kg yükte burkulur.
+Metal gövdeli ofis zımbası|Günlük ve kırtasiye|📎|160|Çelik yay ve sac gövde ~160 kg civarında deforme olur.
+Die-cast metal model araba (1:24)|Günlük ve kırtasiye|🚗|180|Çinko alaşımlı (zamak) döküm gövde ~180 kg basmada ezilir.
+Sert polipropilen bavul kabuğu (Boş)|Günlük ve kırtasiye|🧳|195|Nervürlü sert PP kabuk ~195 kg yük altında çöker.
+Kristal cam kâğıt ağırlığı (Dolu küre)|Günlük ve kırtasiye|🔮|250|Dolu kurşunsuz kristal cam kütle ~250 kg basma yükü taşır.
+PVC sıhhi tesisat borusu (50 mm, dik)|Günlük ve kırtasiye|🧪|310|Sert PVC-U halka kesiti dikey basmada ~310 kg civarında ezilir.
+Ciltli kalın ansiklopedi (Düz basma)|Günlük ve kırtasiye|📕|320|Sıkıştırılmış selüloz kağıt katmanları ~320 kg altında kalıcı ezilme gösterir.
+2x4 ABS yapı bloğu (Lego, tek parça)|Günlük ve kırtasiye|🧱|430|Hassas kalıplanmış ABS duvar ve iç destek tüpleri ~430 kg yük taşır.`
     ];
 
     const items = itemGroups
       .flatMap(group => group.split("\n"))
       .map(line => {
-        const [name, category, icon, limit] = line.split("|");
+        const [name, category, icon, limit, note] = line.split("|");
         return {
           name: name.trim(),
           category: category.trim(),
           icon: icon.trim(),
           limit: Number(limit),
-          note: `${category.trim()} grubunda dikey düz basma referansıdır; temas yüzeyi, et kalınlığı ve yükleme hızı gerçek kırılma noktasını değiştirebilir.`
+          note: (note || `${category.trim()} grubunda dikey düz basma referansıdır.`).trim()
         };
       });
 
@@ -1770,7 +1757,6 @@ PVC sıhhi tesisat borusu (50 mm)|Günlük ve kırtasiye|🧪|275`
       const baseBottom = isBroken ? (isMobile ? 44 : 52) : (isMobile ? 84 : 96);
       stack.style.bottom = `${baseBottom}px`;
 
-      // Çok sayıda plaka konulduğunda taşmayı önlemek için en üstteki max 10 plakayı çiz
       const MAX_VISIBLE = 10;
       const visibleValues = values.slice(0, MAX_VISIBLE);
 
@@ -1838,7 +1824,7 @@ PVC sıhhi tesisat borusu (50 mm)|Günlük ve kırtasiye|🧪|275`
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
-      const padL = 34;
+      const padL = 38;
       const padR = 14;
       const padT = 12;
       const padB = 18;
@@ -2001,7 +1987,7 @@ PVC sıhhi tesisat borusu (50 mm)|Günlük ve kırtasiye|🧪|275`
               ${escapeHTML(soloPlayerName)}, sence kaç kg taşır?
             </label>
             <input class="text-input" id="soloGuessInput" type="number"
-              min="0.5" max="10000" step="0.5" placeholder="Örn. 145" required>
+              min="0.5" max="20000" step="0.5" placeholder="Örn. 145" required>
             <button class="primary-button" type="submit">Tahminimi kilitle</button>
           </form>
           <div class="drag-help">
@@ -2014,8 +2000,8 @@ PVC sıhhi tesisat borusu (50 mm)|Günlük ve kırtasiye|🧪|275`
           event.preventDefault();
 
           const guess = Number($("soloGuessInput").value);
-          if (!Number.isFinite(guess) || guess < .5 || guess > 10000) {
-            showToast("0,5 ile 10000 kg arasında tahmin gir.");
+          if (!Number.isFinite(guess) || guess < .5 || guess > 20000) {
+            showToast("0,5 ile 20000 kg arasında tahmin gir.");
             return;
           }
 
@@ -2293,7 +2279,7 @@ PVC sıhhi tesisat borusu (50 mm)|Günlük ve kırtasiye|🧪|275`
           <form class="round-form" id="roomGuessForm">
             <label class="field-label" for="roomGuessInput">Sence kaç kg taşır?</label>
             <input class="text-input" id="roomGuessInput" type="number"
-              min="0.5" max="10000" step="0.5" placeholder="Örn. 145" required>
+              min="0.5" max="20000" step="0.5" placeholder="Örn. 145" required>
             <button class="primary-button" type="submit">Tahminimi gönder</button>
           </form>
           ${host ? `<button class="plain-button" id="lockGuessesButton" type="button">Tahminleri kilitle ve yükle</button>` : ""}
@@ -2491,8 +2477,8 @@ PVC sıhhi tesisat borusu (50 mm)|Günlük ve kırtasiye|🧪|275`
 
       const guess = Number($("roomGuessInput").value);
 
-      if (!Number.isFinite(guess) || guess < .5 || guess > 10000) {
-        showToast("0,5 ile 10000 kg arasında tahmin gir.");
+      if (!Number.isFinite(guess) || guess < .5 || guess > 20000) {
+        showToast("0,5 ile 20000 kg arasında tahmin gir.");
         return;
       }
 
@@ -2907,7 +2893,7 @@ PVC sıhhi tesisat borusu (50 mm)|Günlük ve kırtasiye|🧪|275`
     for (let kg = 1; kg <= 50; kg++) {
       weightOptions.push(kg);
     }
-    [75, 100, 250, 500, 1000].forEach(extra => weightOptions.push(extra));
+    [75, 100, 250, 500, 1000, 2500].forEach(extra => weightOptions.push(extra));
 
     weightOptions.forEach(weight => {
       const option = document.createElement("option");
