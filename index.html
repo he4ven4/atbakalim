@@ -2226,6 +2226,42 @@ window.kureyiSifirlaDon = function() {
 };
 
 kureyiBaslat();
+kureyiBaslat();
+
+(function otoBaglaBayrakKuresi() {
+  const ulkeListesi = [
+    ["TR", "Türkiye"], ["DE", "Almanya"], ["FR", "Fransa"], ["IT", "İtalya"],
+    ["ES", "İspanya"], ["GB", "Birleşik Krallık"], ["US", "ABD"], ["BR", "Brezilya"],
+    ["AR", "Arjantin"], ["JP", "Japonya"], ["KR", "Güney Kore"], ["CN", "Çin"],
+    ["RU", "Rusya"], ["CA", "Kanada"], ["GR", "Yunanistan"], ["AZ", "Azerbaycan"],
+    ["EG", "Mısır"], ["AU", "Avustralya"]
+  ];
+
+  function metindenUlkeBul(metin) {
+    const kucuk = (metin || "").toLocaleLowerCase("tr");
+    return ulkeListesi.find(([, ad]) => kucuk.includes(ad.toLocaleLowerCase("tr"))) || null;
+  }
+
+  let sonBayrakSrc = "";
+  setInterval(() => {
+    const img = document.getElementById("flagImg");
+    if (img && img.src && img.src !== sonBayrakSrc) {
+      sonBayrakSrc = img.src;
+      if (typeof window.kureyiSifirlaDon === "function") window.kureyiSifirlaDon();
+    }
+
+    const fb = document.getElementById("feedbackBox");
+    const tag = document.getElementById("globeCountryTag");
+    if (fb && fb.textContent && tag && tag.textContent === "Dönüyor...") {
+      const bulunan = metindenUlkeBul(fb.textContent);
+      if (bulunan && typeof window.ulkeyiKuredeGoster === "function") {
+        window.ulkeyiKuredeGoster(bulunan[0], bulunan[1]);
+      }
+    }
+  }, 250);
+})();
+</script>
+</body>
 </script>
 </body>
 </html>
