@@ -42,7 +42,7 @@
     }
 
     .site-header {
-      width: min(1160px, calc(100% - 36px));
+      width: min(1180px, calc(100% - 36px));
       min-height: 68px;
       margin: 0 auto;
       display: flex;
@@ -108,7 +108,7 @@
     }
 
     .page {
-      width: min(1160px, calc(100% - 36px));
+      width: min(1180px, calc(100% - 36px));
       margin: 0 auto;
       padding: 28px 0 28px;
     }
@@ -147,9 +147,9 @@
       box-shadow: 0 5px 20px rgba(44,43,35,.035);
     }
 
-    /* ANA LOBİ (OYUN SEÇİM MERKEZİ) */
+    /* ANA LOBİ */
     .hub-wrap {
-      max-width: 820px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
@@ -185,18 +185,29 @@
 
     .player-bar-input:focus { border-color: #7d9853; }
 
+    .hub-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(270px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
     .games-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
 
+    .games-grid .game-select-card.wide-card {
+      grid-column: 1 / -1;
+    }
+
     .game-select-card {
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 13px;
       transition: .18s;
     }
 
@@ -213,14 +224,14 @@
     }
 
     .card-icon {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       display: grid;
       place-items: center;
       border-radius: 11px;
       border: 1px solid #d9e1c5;
       background: #f1f5e9;
-      font-size: 22px;
+      font-size: 21px;
     }
 
     .card-badge {
@@ -234,8 +245,8 @@
     }
 
     .game-select-card h2 {
-      margin: 10px 0 6px;
-      font-size: 18px;
+      margin: 10px 0 5px;
+      font-size: 17px;
       letter-spacing: -.4px;
     }
 
@@ -246,9 +257,67 @@
       line-height: 1.5;
     }
 
+    .diff-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .diff-chip {
+      min-height: 28px;
+      padding: 0 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fffefa;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 850;
+      cursor: pointer;
+    }
+
+    .diff-chip.active {
+      border-color: #627e36;
+      background: #eff4e3;
+      color: #536c2c;
+    }
+
     .card-actions {
       display: grid;
       gap: 7px;
+    }
+
+    .card-actions-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .global-board-card {
+      padding: 18px;
+    }
+
+    .global-board-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .global-board-head h2 {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .live-dot {
+      font-size: 9px;
+      font-weight: 850;
+      color: #536c2c;
+      background: #f1f5e9;
+      border: 1px solid #c8d4a5;
+      padding: 3px 8px;
+      border-radius: 999px;
     }
 
     .field-label {
@@ -273,7 +342,7 @@
     .text-input::placeholder, .search-input::placeholder { color: #9a9b91; }
 
     .primary-button, .secondary-button, .danger-button {
-      min-height: 41px;
+      min-height: 40px;
       padding: 0 12px;
       border: 1px solid var(--ink);
       border-radius: 8px;
@@ -309,7 +378,7 @@
     .danger-button:hover:not(:disabled) { background: #fbe4e4; }
 
     .plain-button {
-      min-height: 38px;
+      min-height: 37px;
       padding: 0 12px;
       border: 1px solid var(--line);
       border-radius: 8px;
@@ -520,7 +589,7 @@
 
     .game-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 300px;
+      grid-template-columns: minmax(0, 1fr) 310px;
       gap: 12px;
       align-items: start;
     }
@@ -975,6 +1044,134 @@
       color: #8f9389;
     }
 
+    /* OYUN 3: BAYRAK & 3D DÜNYA BULMACA */
+    .geo-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border: 1px solid #e4e3db;
+      border-radius: 9px;
+      background: #fffefa;
+    }
+
+    .timer-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eff4e3;
+      color: #3d531d;
+      font-size: 12px;
+      font-weight: 950;
+    }
+
+    .timer-badge.urgent {
+      background: #fdf2f2;
+      color: var(--red);
+    }
+
+    .geo-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 12px;
+      margin-top: 10px;
+      align-items: stretch;
+    }
+
+    .flag-box {
+      padding: 14px;
+      border: 1px solid #e4e3db;
+      border-radius: 10px;
+      background: #fffefa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .flag-frame {
+      width: 196px;
+      height: 124px;
+      border: 1px solid #d4d3ca;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f1f0e9;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(32,36,31,.08);
+    }
+
+    .flag-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .options-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .option-btn {
+      min-height: 42px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfaf5;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 850;
+      cursor: pointer;
+      transition: .14s;
+      text-align: center;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #627e36;
+      background: #f3f7e9;
+    }
+
+    .option-btn.correct {
+      border-color: #627e36;
+      background: #b9dc69;
+      color: #25311a;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--red);
+      background: #fdf2f2;
+      color: var(--red);
+    }
+
+    .globe-box {
+      position: relative;
+      min-height: 255px;
+      border: 1px solid #e4e3db;
+      border-radius: 10px;
+      overflow: hidden;
+      background: radial-gradient(circle at 35% 30%, #f7f9f2, #dfe5d4 72%, #c9d1be);
+    }
+
+    #globeCanvasHost {
+      width: 100%;
+      height: 225px;
+    }
+
+    .globe-caption {
+      padding: 6px 10px;
+      border-top: 1px solid #e4e3db;
+      background: rgba(251,250,245,.92);
+      font-size: 10px;
+      font-weight: 850;
+      color: var(--ink);
+      text-align: center;
+    }
+
     .game-bottom {
       display: flex;
       justify-content: space-between;
@@ -1276,6 +1473,10 @@
 
     body.stream-mode .hero { display: none; }
 
+    @media (max-width: 900px) {
+      .hub-grid, .geo-grid { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 850px) {
       .game-layout, .admin-grid { grid-template-columns: 1fr; }
       .side-column { grid-template-columns: 1fr 1fr; }
@@ -1292,7 +1493,7 @@
       .page { padding-top: 22px; }
       .player-bar { flex-direction: column; align-items: stretch; }
       .player-bar-input { width: 100%; }
-      .games-grid { grid-template-columns: 1fr; }
+      .games-grid, .card-actions-two, .options-grid { grid-template-columns: 1fr; }
       .picker-panel, .admin-panel { padding: 15px; }
       .picker-top { align-items: stretch; flex-direction: column; }
       .picker-tools { width: 100%; }
@@ -1343,7 +1544,7 @@
     <section class="hero" id="hero">
       <div class="eyebrow">Mini oyun merkezi</div>
       <h1>Hangi oyunu <span style="text-decoration:underline;text-decoration-color:#9fbe5a;text-decoration-thickness:5px;text-underline-offset:5px">oynarsın?</span></h1>
-      <p>İstediğin oyunu seç, tek başına veya arkadaşlarınla oyna.</p>
+      <p>İstediğin oyunu seç, tek başına veya arkadaşlarınla oyna ve günlük sıralamada yerini al.</p>
     </section>
 
     <!-- ANA OYUN SEÇİM LOBİSİ -->
@@ -1351,44 +1552,79 @@
       <div class="panel player-bar">
         <div class="player-bar-info">
           <strong>Oyuncu adın</strong>
-          <span>Hangi oyuna girersen gir skorların bu isimle kaydedilir.</span>
+          <span>Kazandığın puanlar günlük site sıralamasına eklenir.</span>
         </div>
         <input class="player-bar-input" id="nameInput" maxlength="20" placeholder="Örn. Demir">
       </div>
 
-      <div class="games-grid">
-        <!-- OYUN 1 -->
-        <article class="panel game-select-card">
-          <div>
-            <div class="card-top-row">
-              <div class="card-icon">⚖️</div>
-              <span class="card-badge">100 Eşya · Tek / Çoklu</span>
+      <div class="hub-grid">
+        <div class="games-grid">
+          <!-- OYUN 1 -->
+          <article class="panel game-select-card">
+            <div>
+              <div class="card-top-row">
+                <div class="card-icon">⚖️</div>
+                <span class="card-badge">100 Eşya · Tek / Çoklu</span>
+              </div>
+              <h2>Ne Kadar Taşır?</h2>
+              <p>100 farklı nesnenin kaç kilogramda kırılacağını tahmin et, ağırlıkları üstüne sürükle.</p>
             </div>
-            <h2>Ne Kadar Taşır?</h2>
-            <p>100 farklı nesnenin kaç kilogramda kırılacağını tahmin et, ağırlık plakalarını üstüne sürükleyerek test et.</p>
-          </div>
-          <div class="card-actions">
-            <button class="primary-button" id="soloButton" type="button">Tek başıma oyna</button>
-            <button class="secondary-button" id="createRoomButton" type="button">Arkadaşlarla oda kur</button>
-            <button class="plain-button" id="joinRoomButton" type="button">Davet linkiyle odaya katıl</button>
-          </div>
-        </article>
+            <div class="card-actions">
+              <button class="primary-button" id="soloButton" type="button">Tek başıma oyna</button>
+              <button class="secondary-button" id="createRoomButton" type="button">Arkadaşlarla oda kur</button>
+              <button class="plain-button" id="joinRoomButton" type="button">Davet linkiyle odaya katıl</button>
+            </div>
+          </article>
 
-        <!-- OYUN 2 -->
-        <article class="panel game-select-card">
-          <div>
-            <div class="card-top-row">
-              <div class="card-icon">🔢</div>
-              <span class="card-badge">1–10 Kutu · Tek Kişilik</span>
+          <!-- OYUN 2 -->
+          <article class="panel game-select-card">
+            <div>
+              <div class="card-top-row">
+                <div class="card-icon">🔢</div>
+                <span class="card-badge">1–10 Kutu · Tam yapınca 100 Puan</span>
+              </div>
+              <h2>10 Kutu Sıralama</h2>
+              <p>Tamamen şansa bağlı gelen rastgele sayıları 1'den 10'a küçükten büyüğe diz. 10/10 = 100 puan!</p>
             </div>
-            <h2>10 Kutu Sıralama</h2>
-            <p>Tamamen şansa bağlı gelen rastgele sayıları 1'den 10'a kadar küçükten büyüğe diz. Yer kalmazsa oyun biter!</p>
+            <div class="card-actions">
+              <button class="primary-button" id="slotsGameButton" type="button">Oyuna gir (1 – 100)</button>
+              <button class="plain-button" id="slotsGame50Button" type="button">1 – 50 aralığıyla oyna</button>
+            </div>
+          </article>
+
+          <!-- OYUN 3 -->
+          <article class="panel game-select-card wide-card">
+            <div>
+              <div class="card-top-row">
+                <div class="card-icon">🌍</div>
+                <span class="card-badge">10 Soru · 10 Sn Süre · 3D Küre</span>
+              </div>
+              <h2>Bayrak &amp; 3D Dünya Bulmaca</h2>
+              <p>Dünya bayraklarını 10 saniye içinde bil, sonunda 3D kürenin ülkenin konumunu işaretlemesini izle.</p>
+              <div class="diff-row" id="geoDiffRow">
+                <button class="diff-chip active" type="button" data-diff="easy">Kolay</button>
+                <button class="diff-chip" type="button" data-diff="medium">Orta</button>
+                <button class="diff-chip" type="button" data-diff="hard">Zor</button>
+                <button class="diff-chip" type="button" data-diff="random">Rastgele</button>
+              </div>
+            </div>
+            <div class="card-actions-two">
+              <button class="primary-button" id="geoSoloButton" type="button">Tek kişilik (10 soru)</button>
+              <button class="secondary-button" id="geoRoomButton" type="button">Arkadaş odası kur (10 soru)</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- GÜNLÜK SİTE SIRALAMASI -->
+        <aside class="panel global-board-card">
+          <div class="global-board-head">
+            <h2>Bugünün En Çok Puan Yapanları</h2>
+            <span class="live-dot">GÜNLÜK</span>
           </div>
-          <div class="card-actions">
-            <button class="primary-button" id="slotsGameButton" type="button">Oyuna gir (1 – 100)</button>
-            <button class="plain-button" id="slotsGame50Button" type="button">1 – 50 aralığıyla oyna</button>
+          <div class="score-list" id="hubLeaderboardList">
+            <div class="waiting-message">Sıralama yükleniyor...</div>
           </div>
-        </article>
+        </aside>
       </div>
     </section>
 
@@ -1420,7 +1656,7 @@
     <section class="panel admin-panel hidden" id="adminPanel">
       <div class="picker-top">
         <div>
-          <h2>Yönetim & İstatistik Paneli</h2>
+          <h2>Yönetim &amp; İstatistik Paneli</h2>
           <p>Canlı odaları, eşya kırılma eşiklerini ve oturum istatistiklerini buradan yönetebilirsin.</p>
         </div>
         <div class="picker-tools">
@@ -1548,7 +1784,7 @@
           <!-- OYUN 2: 10 KUTU RASTGELE SAYI SIRALAMA İÇERİĞİ -->
           <div class="hidden" id="slotsGameArea">
             <h2 class="game-item">10 Kutu Sıralama</h2>
-            <div class="game-category">Rastgele gelen sayıyı 1'den 10'a kadar küçükten büyüğe diz.</div>
+            <div class="game-category">Rastgele gelen sayıyı 1'den 10'a kadar küçükten büyüğe diz. Tamamlayınca 100 puan!</div>
 
             <div class="slots-board">
               <div class="slots-top-controls">
@@ -1573,7 +1809,37 @@
             </div>
 
             <div class="mechanics-note">
-              <strong>🎲 Kural:</strong> Sayılar tamamen rastgele gelir. Sol kutulardaki sayılar her zaman sağdakilerden küçük olmalıdır. Gelen sayı hiçbir boş kutuya sığmıyorsa oyun biter.
+              <strong>🎲 Kural:</strong> Sayılar tamamen rastgele gelir. 10 kutuyu hatasız tamamlarsan <strong>100 puan</strong> alırsın; sığmayan sayı gelirse oyun biter.
+            </div>
+          </div>
+
+          <!-- OYUN 3: BAYRAK & 3D DÜNYA BULMACA -->
+          <div class="hidden" id="geoGameArea">
+            <h2 class="game-item" id="geoQuestionTitle">Bu bayrak hangi ülkeye ait?</h2>
+            <div class="game-category" id="geoDiffCaption">Mod: Kolay · 10 soruluk tur</div>
+
+            <div class="geo-top-bar">
+              <span id="geoFeedbackText" style="font-size:10px;font-weight:850;color:#5c7435">Şıkkı seç veya süreyi izle</span>
+              <span class="timer-badge" id="geoTimerBadge">⏱ 10 sn</span>
+            </div>
+
+            <div class="geo-grid">
+              <div class="flag-box">
+                <div class="flag-frame">
+                  <img id="geoFlagImg" alt="Ülke bayrağı">
+                </div>
+                <div class="options-grid" id="geoOptionsGrid"></div>
+              </div>
+
+              <div class="globe-box">
+                <div id="globeCanvasHost"></div>
+                <div class="globe-caption" id="globeCaptionText">3D Küre · Yanıt sonrası konum işaretlenir</div>
+              </div>
+            </div>
+
+            <div class="game-bottom">
+              <div><span class="load-value" id="geoScoreValue">0</span><span class="load-label">tur puanı</span></div>
+              <div class="round-message" id="geoBottomMessage">Hızlı bilince daha fazla puan kazanırsın.</div>
             </div>
           </div>
         </section>
@@ -1586,7 +1852,7 @@
           </section>
 
           <section class="panel side-card">
-            <h2 id="scoresHeading">Bugünün sıralaması</h2>
+            <h2 id="scoresHeading">Bugünün en çok puan yapanları</h2>
             <div class="score-list" id="scoreList"></div>
           </section>
         </aside>
@@ -1603,6 +1869,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
 
   <script>
     const firebaseConfig = {
@@ -1615,6 +1882,8 @@
 
     const GA_MEASUREMENT_ID = "G-9SHNB2NGX5";
     const TOTAL_ROUNDS = 5;
+    const GEO_TOTAL_QUESTIONS = 10;
+    const GEO_SECONDS_PER_QUESTION = 10;
 
     const itemGroups = [
       `Cam şarap kadehi|Cam eşyalar|🍷|8|Yaklaşık oyun eşiği; ürün ölçüsü, kusurlar ve temas yüzeyi sonucu değiştirir.
@@ -1741,12 +2010,101 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         };
       });
 
+    // Ülke veri seti: [Ad, ISO2, Zorluk(easy|medium|hard), Enlem, Boylam]
+    const countries = [
+      ["Türkiye", "tr", "easy", 39.9, 32.8],
+      ["Almanya", "de", "easy", 52.5, 13.4],
+      ["Fransa", "fr", "easy", 48.8, 2.3],
+      ["İtalya", "it", "easy", 41.9, 12.5],
+      ["İspanya", "es", "easy", 40.4, -3.7],
+      ["Birleşik Krallık", "gb", "easy", 51.5, -0.1],
+      ["ABD", "us", "easy", 38.9, -77.0],
+      ["Kanada", "ca", "easy", 45.4, -75.7],
+      ["Brezilya", "br", "easy", -15.8, -47.9],
+      ["Arjantin", "ar", "easy", -34.6, -58.4],
+      ["Japonya", "jp", "easy", 35.7, 139.7],
+      ["Güney Kore", "kr", "easy", 37.5, 127.0],
+      ["Çin", "cn", "easy", 39.9, 116.4],
+      ["Hindistan", "in", "easy", 28.6, 77.2],
+      ["Avustralya", "au", "easy", -35.3, 149.1],
+      ["Rusya", "ru", "easy", 55.7, 37.6],
+      ["Mısır", "eg", "easy", 30.0, 31.2],
+      ["Yunanistan", "gr", "easy", 37.9, 23.7],
+      ["Hollanda", "nl", "easy", 52.3, 4.9],
+      ["Portekiz", "pt", "easy", 38.7, -9.1],
+      ["İsveç", "se", "easy", 59.3, 18.0],
+      ["Norveç", "no", "easy", 59.9, 10.7],
+      ["İsviçre", "ch", "easy", 46.9, 7.4],
+      ["Meksika", "mx", "easy", 19.4, -99.1],
+
+      ["Peru", "pe", "medium", -12.0, -77.0],
+      ["Fas", "ma", "medium", 34.0, -6.8],
+      ["Tunus", "tn", "medium", 36.8, 10.2],
+      ["Tayland", "th", "medium", 13.7, 100.5],
+      ["Vietnam", "vn", "medium", 21.0, 105.8],
+      ["Endonezya", "id", "medium", -6.2, 106.8],
+      ["İzlanda", "is", "medium", 64.1, -21.9],
+      ["İrlanda", "ie", "medium", 53.3, -6.2],
+      ["Polonya", "pl", "medium", 52.2, 21.0],
+      ["Ukrayna", "ua", "medium", 50.4, 30.5],
+      ["Romanya", "ro", "medium", 44.4, 26.1],
+      ["Bulgaristan", "bg", "medium", 42.7, 23.3],
+      ["Hırvatistan", "hr", "medium", 45.8, 15.9],
+      ["Kazakistan", "kz", "medium", 51.1, 71.4],
+      ["Azerbaycan", "az", "medium", 40.4, 49.8],
+      ["Gürcistan", "ge", "medium", 41.7, 44.8],
+      ["Şili", "cl", "medium", -33.4, -70.6],
+      ["Kolombiya", "co", "medium", 4.7, -74.0],
+      ["Nijerya", "ng", "medium", 9.0, 7.5],
+      ["Kenya", "ke", "medium", -1.3, 36.8],
+      ["Güney Afrika", "za", "medium", -25.7, 28.2],
+      ["Yeni Zelanda", "nz", "medium", -41.3, 174.7],
+      ["Filipinler", "ph", "medium", 14.6, 121.0],
+      ["Malezya", "my", "medium", 3.1, 101.7],
+
+      ["Tuvalu", "tv", "hard", -8.5, 179.2],
+      ["Kiribati", "ki", "hard", 1.3, 173.0],
+      ["Nauru", "nr", "hard", -0.5, 166.9],
+      ["Palau", "pw", "hard", 7.5, 134.5],
+      ["Esvatini", "sz", "hard", -26.3, 31.1],
+      ["Lesotho", "ls", "hard", -29.3, 27.5],
+      ["Surinam", "sr", "hard", 5.8, -55.2],
+      ["Guyana", "gy", "hard", 6.8, -58.1],
+      ["Komorlar", "km", "hard", -11.7, 43.2],
+      ["Sao Tome ve Principe", "st", "hard", 0.3, 6.7],
+      ["Vanuatu", "vu", "hard", -17.7, 168.3],
+      ["Samoa", "ws", "hard", -13.8, -171.7],
+      ["Tonga", "to", "hard", -21.1, -175.2],
+      ["Brunei", "bn", "hard", 4.9, 114.9],
+      ["Bhutan", "bt", "hard", 27.4, 89.6],
+      ["Cibuti", "dj", "hard", 11.5, 43.1],
+      ["Malavi", "mw", "hard", -13.9, 33.7],
+      ["Benin", "bj", "hard", 6.5, 2.6],
+      ["Togo", "tg", "hard", 6.1, 1.2],
+      ["Burkina Faso", "bf", "hard", 12.3, -1.5],
+      ["Belize", "bz", "hard", 17.2, -88.7],
+      ["Saint Lucia", "lc", "hard", 14.0, -60.9],
+      ["Grenada", "gd", "hard", 12.0, -61.7],
+      ["Andorra", "ad", "hard", 42.5, 1.5]
+    ].map(([name, code, difficulty, lat, lon]) => ({
+      name,
+      code,
+      difficulty,
+      lat,
+      lon,
+      flagUrl: `https://flagcdn.com/w320/${code}.png`
+    }));
+
     const $ = id => document.getElementById(id);
 
     let mode = "home";
     let selectedSoloItem = null;
+    let selectedGeoDiff = "easy";
     let soloGame = null;
     let slotsGame = null;
+    let geoSoloGame = null;
+    let geoTimerInterval = null;
+
     let soloSessionPoints = 0;
     let soloSessionRounds = 0;
     let slotsSessionWins = 0;
@@ -1766,6 +2124,16 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
     let isAdminUnlocked = sessionStorage.getItem("nkt_admin") === "1";
     let logoClicks = 0;
     let logoClickTimer = null;
+
+    // 3D Küre Değişkenleri
+    let globeScene = null;
+    let globeCamera = null;
+    let globeRenderer = null;
+    let globeGroup = null;
+    let pinMesh = null;
+    let targetGlobeRotY = 0;
+    let targetGlobeRotX = 0.25;
+    let animFrameId = null;
 
     function formatNumber(value) {
       return Number(value || 0).toLocaleString("tr-TR", {
@@ -1827,6 +2195,13 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       return pool[Math.floor(Math.random() * pool.length)];
     }
 
+    function stopGeoTimer() {
+      if (geoTimerInterval) {
+        clearInterval(geoTimerInterval);
+        geoTimerInterval = null;
+      }
+    }
+
     function setVisibleView(view) {
       $("homePanel").classList.toggle("hidden", view !== "home");
       $("pickerPanel").classList.toggle("hidden", view !== "picker");
@@ -1836,8 +2211,16 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       $("hero").classList.toggle("hidden", view === "game" || view === "admin");
 
       const isSlots = view === "game" && mode === "slots";
-      $("loadGameArea").classList.toggle("hidden", isSlots);
+      const isGeo = view === "game" && (mode === "geo-solo" || mode === "geo-room");
+      const isLoad = view === "game" && !isSlots && !isGeo;
+
+      $("loadGameArea").classList.toggle("hidden", !isLoad);
       $("slotsGameArea").classList.toggle("hidden", !isSlots);
+      $("geoGameArea").classList.toggle("hidden", !isGeo);
+
+      if (isGeo) {
+        setTimeout(() => initGlobe3D(), 50);
+      }
     }
 
     function getTodayKey(prefix = "nkt-solo") {
@@ -1848,60 +2231,92 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       return `${prefix}-${year}-${month}-${day}`;
     }
 
-    function readSoloScores(prefix = "nkt-solo") {
+    function getDayString() {
+      const date = new Date();
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function readLocalDailyBoard() {
       try {
-        return JSON.parse(localStorage.getItem(getTodayKey(prefix)) || "[]");
+        return JSON.parse(localStorage.getItem(getTodayKey("nkt-daily")) || "[]");
       } catch {
         return [];
       }
     }
 
-    function saveSoloScore(name, points, prefix = "nkt-solo") {
-      const scores = readSoloScores(prefix);
-      const normalized = name.trim().toLocaleLowerCase("tr-TR");
-
-      let entry = scores.find(row => row.normalized === normalized);
-
-      if (!entry) {
-        entry = {
-          name: name.trim().slice(0, 20),
-          normalized,
-          points: 0,
-          rounds: 0
-        };
-        scores.push(entry);
-      }
-
-      entry.points += points;
-      entry.rounds += 1;
-
+    function writeLocalDailyBoard(list) {
       try {
-        localStorage.setItem(getTodayKey(prefix), JSON.stringify(scores));
-      } catch {
-        showToast("Tarayıcı puanları kaydedemedi.");
-      }
+        localStorage.setItem(getTodayKey("nkt-daily"), JSON.stringify(list));
+      } catch {}
     }
 
-    function renderSoloLeaderboard(prefix = "nkt-solo") {
-      const scores = readSoloScores(prefix)
-        .sort((a, b) => b.points - a.points || b.rounds - a.rounds)
-        .slice(0, 5);
+    async function recordDailyPoints(name, addedPoints) {
+      const clean = cleanName(name);
+      const pts = Math.max(0, Math.round(Number(addedPoints) || 0));
+      if (pts <= 0) return;
 
-      $("scoresHeading").textContent = "Bugün · bu tarayıcı";
+      const norm = clean.toLocaleLowerCase("tr-TR");
+      const localList = readLocalDailyBoard();
+      let found = localList.find(x => x.norm === norm);
+      if (!found) {
+        found = { name: clean, norm, score: 0 };
+        localList.push(found);
+      }
+      found.score += pts;
+      writeLocalDailyBoard(localList);
 
-      if (!scores.length) {
-        $("scoreList").innerHTML =
-          `<div class="waiting-message">İlk puanını alınca burada görüneceksin.</div>`;
-        return;
+      if (firebaseReady()) {
+        try {
+          const ref = db.ref(`dailyLeaderboard/${getDayString()}/${encodeURIComponent(norm)}`);
+          await ref.transaction(curr => ({
+            name: clean,
+            score: (curr?.score || 0) + pts,
+            updatedAt: Date.now()
+          }));
+        } catch (err) {
+          console.error(err);
+        }
       }
 
-      $("scoreList").innerHTML = scores.map((person, index) => `
-        <div class="score-row">
-          <span class="score-rank">${index + 1}</span>
-          <span class="score-name">${escapeHTML(person.name)}</span>
-          <span class="score-points">${person.points} puan</span>
-        </div>
-      `).join("");
+      refreshDailyLeaderboardUI();
+    }
+
+    async function refreshDailyLeaderboardUI() {
+      let rows = readLocalDailyBoard().map(x => ({ name: x.name, score: x.score || 0 }));
+
+      if (firebaseReady()) {
+        try {
+          const snap = await db.ref(`dailyLeaderboard/${getDayString()}`).once("value");
+          const val = snap.val();
+          if (val && typeof val === "object") {
+            rows = Object.values(val).map(x => ({
+              name: x.name || "Oyuncu",
+              score: Number(x.score || 0)
+            }));
+          }
+        } catch {}
+      }
+
+      const sorted = rows
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 10);
+
+      const html = sorted.length
+        ? sorted.map((p, idx) => `
+          <div class="score-row">
+            <span class="score-rank">${idx + 1}</span>
+            <span class="score-name">${escapeHTML(p.name)}</span>
+            <span class="score-points">${p.score} puan</span>
+          </div>
+        `).join("")
+        : `<div class="waiting-message">Henüz bugün puan kaydedilmedi. İlk sırayı kap!</div>`;
+
+      if ($("hubLeaderboardList")) $("hubLeaderboardList").innerHTML = html;
+      if ($("scoreList")) $("scoreList").innerHTML = html;
+      $("scoresHeading").textContent = "Bugünün en çok puan yapanları";
     }
 
     /* ==========================================
@@ -1957,13 +2372,14 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         usedSet,
         currentNumber: firstNumber,
         filledCount: 0,
-        status: "playing", // playing | failed | won
+        status: "playing",
         failReason: "",
         score: 0
       };
     }
 
     function startSlotsGame(poolMax = 100) {
+      stopGeoTimer();
       const name = cleanName($("nameInput").value);
       $("nameInput").value = name;
       playerName = name;
@@ -1974,7 +2390,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
 
       $("modeTitle").textContent = `10 Kutu Sıralama · ${soloPlayerName}`;
       $("modeSubtitle").textContent =
-        "Tamamen şansa bağlı gelen rastgele sayıları 1'den 10'a küçükten büyüğe yerleştir.";
+        "Tamamen şansa bağlı gelen rastgele sayıları 1'den 10'a küçükten büyüğe yerleştir. Tam yapınca 100 puan!";
       $("copyLinkButton").classList.add("hidden");
       $("chooseAnotherButton").classList.add("hidden");
       $("playersHeading").textContent = "Oyun durumu";
@@ -1983,7 +2399,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       renderSlotsGame();
     }
 
-    function placeNumberInSlot(index) {
+    async function placeNumberInSlot(index) {
       if (!slotsGame || slotsGame.status !== "playing") return;
       const num = slotsGame.currentNumber;
 
@@ -2002,9 +2418,9 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         slotsGame.status = "won";
         slotsGame.score = 100;
         slotsSessionWins += 1;
-        saveSoloScore(soloPlayerName, 100, "nkt-slots");
+        await recordDailyPoints(soloPlayerName, 100);
         renderSlotsGame();
-        showToast("Tebrikler! 10 kutunun tamamını hatasız dizdin!");
+        showToast("10 kutuyu da tam dizdin! +100 puan!");
         return;
       }
 
@@ -2019,9 +2435,9 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       if (!hasAnyValidMove) {
         slotsGame.status = "failed";
         slotsGame.failReason = findBlockReason(slotsGame.slots, nextNumber);
-        slotsGame.score = slotsGame.filledCount * 10;
+        slotsGame.score = slotsGame.filledCount * 8;
         if (slotsGame.score > 0) {
-          saveSoloScore(soloPlayerName, slotsGame.score, "nkt-slots");
+          await recordDailyPoints(soloPlayerName, slotsGame.score);
         }
         renderSlotsGame();
         showToast("Yer kalmadı! Oyun bitti.");
@@ -2039,7 +2455,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       $("gameStatus").className = "status-label " +
         (sg.status === "won" ? "done" : sg.status === "failed" ? "fail" : "active");
       $("gameStatus").textContent =
-        sg.status === "won" ? "10/10 Tamamlandı!" : sg.status === "failed" ? "Oyun bitti" : "Sıra seçiliyor";
+        sg.status === "won" ? "10/10 · +100 Puan!" : sg.status === "failed" ? "Oyun bitti" : "Sıra seçiliyor";
       $("finalBanner").classList.add("hidden");
 
       document.querySelectorAll("#poolToggle .pool-btn").forEach(btn => {
@@ -2052,13 +2468,13 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
 
       $("drawnCardLabel").textContent =
         sg.status === "won"
-          ? "Tüm kutular doldu"
+          ? "10 Kutu Tamamlandı"
           : sg.status === "failed"
             ? "Sığmayan sayı geldi"
             : "Sıradaki rastgele sayı";
 
       $("drawnNumberValue").textContent =
-        sg.status === "won" ? "10/10" : String(sg.currentNumber);
+        sg.status === "won" ? "100p" : String(sg.currentNumber);
 
       $("slotsGrid").innerHTML = sg.slots.map((val, idx) => {
         const filled = val !== null;
@@ -2089,7 +2505,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       $("slotsFilledCount").textContent = String(sg.filledCount);
       $("slotsBottomMessage").textContent =
         sg.status === "won"
-          ? "Harika şans ve strateji! 10 sayıyı da sırayla dizdin."
+          ? "Tam sıralama tamamlandı! 100 puan günlük sıralamaya eklendi."
           : sg.status === "failed"
             ? sg.failReason
             : "Küçük sayıları sola, büyük sayıları sağa yerleştir.";
@@ -2102,7 +2518,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         </div>
         <div class="result-box">
           Bu tur: <strong>${sg.filledCount} / 10 kutu</strong><br>
-          En iyi seri: <strong>${slotsSessionBest} kutu</strong> · Tamamlama: <strong>${slotsSessionWins}</strong>
+          En iyi: <strong>${slotsSessionBest} kutu</strong> · Tamamlama: <strong>${slotsSessionWins}</strong>
         </div>
       `;
 
@@ -2110,9 +2526,9 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       if (sg.status === "failed") {
         action.innerHTML = `
           <div class="result-box fail-box">
-            <strong>Oyun Bitti! (${sg.currentNumber} sayısı yerleşemedi)</strong><br>
+            <strong>Oyun Bitti! (${sg.currentNumber} yerleşemedi)</strong><br>
             ${escapeHTML(sg.failReason)}<br>
-            Kazandığın puan: <strong>${sg.score} puan</strong>
+            Bu tur puanı: <strong>${sg.score} puan</strong>
           </div>
           <button class="primary-button" id="restartSlotsSideBtn" type="button">↻ Yeniden Başlat</button>
         `;
@@ -2123,8 +2539,8 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       } else if (sg.status === "won") {
         action.innerHTML = `
           <div class="result-box">
-            <strong>Tebrikler! 10/10 yaptın!</strong><br>
-            Kazandığın puan: <strong>100 puan</strong>
+            <strong>10/10 Tamamlandı!</strong><br>
+            Tamamlama ödülü: <strong>100 puan</strong>
           </div>
           <button class="primary-button" id="restartSlotsSideBtn" type="button">↻ Yeni Oyun Başlat</button>
         `;
@@ -2135,8 +2551,8 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       } else {
         action.innerHTML = `
           <div class="drag-help">
-            <strong>Nasıl oynanır?</strong>
-            Ortadaki <strong>${sg.currentNumber}</strong> sayısını küçükten büyüğe sırayı bozmayacak boş bir kutuya tıkla.
+            <strong>Hedef: 10/10 = 100 Puan</strong>
+            <strong>${sg.currentNumber}</strong> sayısını sırayı bozmayacak boş bir kutuya tıkla.
           </div>
           <button class="plain-button" id="restartSlotsSideBtn" type="button">↻ Turu Sıfırla</button>
         `;
@@ -2146,7 +2562,369 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         });
       }
 
-      renderSoloLeaderboard("nkt-slots");
+      refreshDailyLeaderboardUI();
+    }
+
+    /* ==========================================
+       OYUN 3: BAYRAK & 3D DÜNYA BULMACA
+       ========================================== */
+    function diffLabelTR(diff) {
+      return {
+        easy: "Kolay",
+        medium: "Orta",
+        hard: "Zor",
+        random: "Rastgele"
+      }[diff] || "Kolay";
+    }
+
+    function buildGeoQuestions(diff, count = GEO_TOTAL_QUESTIONS) {
+      let pool = countries;
+      if (diff !== "random") {
+        const filtered = countries.filter(c => c.difficulty === diff);
+        if (filtered.length >= 4) pool = filtered;
+      }
+
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      const selected = shuffled.slice(0, Math.min(count, shuffled.length));
+
+      return selected.map(target => {
+        const distractors = countries
+          .filter(c => c.code !== target.code)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3);
+        const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+        return {
+          target,
+          options
+        };
+      });
+    }
+
+    function latLonToVector3(lat, lon, radius) {
+      const phi = (90 - lat) * (Math.PI / 180);
+      const theta = (lon + 180) * (Math.PI / 180);
+      const x = -radius * Math.sin(phi) * Math.cos(theta);
+      const z = radius * Math.sin(phi) * Math.sin(theta);
+      const y = radius * Math.cos(phi);
+      return new THREE.Vector3(x, y, z);
+    }
+
+    function focusGlobeOnCountry(country) {
+      if (!country) return;
+      targetGlobeRotY = -((country.lon + 90) * (Math.PI / 180));
+      targetGlobeRotX = (country.lat * (Math.PI / 180)) * 0.45;
+
+      if (pinMesh) {
+        const pos = latLonToVector3(country.lat, country.lon, 1.03);
+        pinMesh.position.copy(pos);
+        pinMesh.visible = true;
+      }
+      if ($("globeCaptionText")) {
+        $("globeCaptionText").textContent = `📍 ${country.name} (${country.lat.toFixed(1)}°, ${country.lon.toFixed(1)}°)`;
+      }
+    }
+
+    function resetGlobePin() {
+      if (pinMesh) pinMesh.visible = false;
+      if ($("globeCaptionText")) {
+        $("globeCaptionText").textContent = "3D Küre · Yanıt sonrası konum işaretlenir";
+      }
+    }
+
+    function initGlobe3D() {
+      const host = $("globeCanvasHost");
+      if (!host || typeof THREE === "undefined") return;
+
+      const w = Math.max(180, host.clientWidth || 240);
+      const h = 225;
+
+      if (!globeRenderer) {
+        globeScene = new THREE.Scene();
+        globeCamera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+        globeCamera.position.set(0, 0, 2.75);
+
+        globeRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        globeRenderer.setSize(w, h);
+        globeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        host.innerHTML = "";
+        host.appendChild(globeRenderer.domElement);
+
+        const ambient = new THREE.AmbientLight(0xffffff, 1.1);
+        globeScene.add(ambient);
+
+        const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+        dirLight.position.set(3, 4, 5);
+        globeScene.add(dirLight);
+
+        globeGroup = new THREE.Group();
+
+        // Küre gövdesi (su/okyanus tonu)
+        const sphereGeo = new THREE.SphereGeometry(1, 36, 36);
+        const sphereMat = new THREE.MeshPhongMaterial({
+          color: 0x7fa6b8,
+          shininess: 18
+        });
+        const earthMesh = new THREE.Mesh(sphereGeo, sphereMat);
+        globeGroup.add(earthMesh);
+
+        // Enlem/boylam tel kafes çizgileri
+        const wireGeo = new THREE.WireframeGeometry(new THREE.SphereGeometry(1.004, 18, 12));
+        const wireMat = new THREE.LineBasicMaterial({
+          color: 0xffffff,
+          transparent: true,
+          opacity: 0.22
+        });
+        globeGroup.add(new THREE.LineSegments(wireGeo, wireMat));
+
+        // Ülke konum noktaları (tüm ülkelerin koordinatları üzerinde kara/konum noktaları)
+        const markerGeo = new THREE.SphereGeometry(0.024, 10, 10);
+        const markerMat = new THREE.MeshBasicMaterial({ color: 0x536c2c });
+        countries.forEach(c => {
+          const dot = new THREE.Mesh(markerGeo, markerMat);
+          dot.position.copy(latLonToVector3(c.lat, c.lon, 1.005));
+          globeGroup.add(dot);
+        });
+
+        // Hedef ülke işaret pini
+        const pinGeo = new THREE.SphereGeometry(0.065, 16, 16);
+        const pinMat = new THREE.MeshBasicMaterial({ color: 0xc94a4a });
+        pinMesh = new THREE.Mesh(pinGeo, pinMat);
+        pinMesh.visible = false;
+        globeGroup.add(pinMesh);
+
+        globeScene.add(globeGroup);
+
+        const animateGlobe = () => {
+          animFrameId = requestAnimationFrame(animateGlobe);
+          if (globeGroup) {
+            if (pinMesh && pinMesh.visible) {
+              globeGroup.rotation.y += (targetGlobeRotY - globeGroup.rotation.y) * 0.08;
+              globeGroup.rotation.x += (targetGlobeRotX - globeGroup.rotation.x) * 0.08;
+            } else {
+              globeGroup.rotation.y += 0.008;
+              globeGroup.rotation.x += (0.2 - globeGroup.rotation.x) * 0.05;
+            }
+          }
+          globeRenderer.render(globeScene, globeCamera);
+        };
+        animateGlobe();
+      } else {
+        globeRenderer.setSize(w, h);
+        globeCamera.aspect = w / h;
+        globeCamera.updateProjectionMatrix();
+      }
+    }
+
+    function startGeoSoloGame() {
+      stopGeoTimer();
+      const name = cleanName($("nameInput").value);
+      $("nameInput").value = name;
+      playerName = name;
+      soloPlayerName = name;
+      mode = "geo-solo";
+
+      const questions = buildGeoQuestions(selectedGeoDiff, GEO_TOTAL_QUESTIONS);
+      geoSoloGame = {
+        diff: selectedGeoDiff,
+        questions,
+        index: 0,
+        timeLeft: GEO_SECONDS_PER_QUESTION,
+        answered: false,
+        finished: false,
+        selectedCode: null,
+        lastEarned: 0,
+        totalScore: 0,
+        correctCount: 0
+      };
+
+      $("modeTitle").textContent = `Bayrak & 3D Dünya · ${soloPlayerName}`;
+      $("modeSubtitle").textContent =
+        `Mod: ${diffLabelTR(selectedGeoDiff)} · 10 soru, soru başına 10 saniye.`;
+      $("copyLinkButton").classList.add("hidden");
+      $("chooseAnotherButton").classList.add("hidden");
+      $("playersHeading").textContent = "Bu tur durumu";
+
+      setVisibleView("game");
+      startGeoQuestionTimer();
+      renderGeoSoloGame();
+    }
+
+    function startGeoQuestionTimer() {
+      stopGeoTimer();
+      if (!geoSoloGame || geoSoloGame.answered || geoSoloGame.finished) return;
+
+      geoSoloGame.timeLeft = GEO_SECONDS_PER_QUESTION;
+      renderGeoTimerBadge();
+
+      geoTimerInterval = setInterval(() => {
+        if (!geoSoloGame || geoSoloGame.answered || geoSoloGame.finished) {
+          stopGeoTimer();
+          return;
+        }
+        geoSoloGame.timeLeft -= 1;
+        renderGeoTimerBadge();
+
+        if (geoSoloGame.timeLeft <= 0) {
+          stopGeoTimer();
+          resolveGeoAnswer(null);
+        }
+      }, 1000);
+    }
+
+    function renderGeoTimerBadge() {
+      if (!geoSoloGame || !$("geoTimerBadge")) return;
+      const t = Math.max(0, geoSoloGame.timeLeft);
+      $("geoTimerBadge").textContent = `⏱ ${t} sn`;
+      $("geoTimerBadge").classList.toggle("urgent", t <= 3 && !geoSoloGame.answered);
+    }
+
+    async function resolveGeoAnswer(chosenCode) {
+      if (!geoSoloGame || geoSoloGame.answered || geoSoloGame.finished) return;
+      stopGeoTimer();
+
+      geoSoloGame.answered = true;
+      geoSoloGame.selectedCode = chosenCode;
+
+      const currentQ = geoSoloGame.questions[geoSoloGame.index];
+      const isCorrect = chosenCode === currentQ.target.code;
+
+      if (isCorrect) {
+        const diffMultiplier = { easy: 1, medium: 1.25, hard: 1.6, random: 1.3 }[geoSoloGame.diff] || 1;
+        const speedBonus = geoSoloGame.timeLeft * 2;
+        const pts = Math.round((10 + speedBonus) * diffMultiplier);
+        geoSoloGame.lastEarned = pts;
+        geoSoloGame.totalScore += pts;
+        geoSoloGame.correctCount += 1;
+        await recordDailyPoints(soloPlayerName, pts);
+        $("geoFeedbackText").textContent = `Doğru! ${currentQ.target.name} (+${pts} puan)`;
+      } else if (chosenCode === null) {
+        geoSoloGame.lastEarned = 0;
+        $("geoFeedbackText").textContent = `Süre doldu! Doğrusu: ${currentQ.target.name}`;
+      } else {
+        geoSoloGame.lastEarned = 0;
+        $("geoFeedbackText").textContent = `Yanlış! Doğrusu: ${currentQ.target.name}`;
+      }
+
+      focusGlobeOnCountry(currentQ.target);
+      renderGeoSoloGame();
+    }
+
+    function advanceGeoQuestion() {
+      if (!geoSoloGame) return;
+      if (geoSoloGame.index + 1 >= geoSoloGame.questions.length) {
+        geoSoloGame.finished = true;
+        stopGeoTimer();
+        renderGeoSoloGame();
+        return;
+      }
+
+      geoSoloGame.index += 1;
+      geoSoloGame.answered = false;
+      geoSoloGame.selectedCode = null;
+      geoSoloGame.lastEarned = 0;
+      resetGlobePin();
+      renderGeoSoloGame();
+      startGeoQuestionTimer();
+    }
+
+    function renderGeoSoloGame() {
+      if (!geoSoloGame) return;
+      const gg = geoSoloGame;
+      const q = gg.questions[gg.index];
+
+      $("roundLabel").textContent = `Soru ${gg.index + 1} / ${gg.questions.length}`;
+      $("gameStatus").className = "status-label " + (gg.finished ? "done" : "active");
+      $("gameStatus").textContent = gg.finished
+        ? "10 Soru Bitti"
+        : gg.answered
+          ? "3D Konum Gösteriliyor"
+          : "Süre İşliyor";
+
+      $("finalBanner").classList.toggle("hidden", !gg.finished);
+      if (gg.finished) {
+        $("finalBanner").textContent =
+          `Tur Tamamlandı! ${gg.correctCount}/${gg.questions.length} doğru · Toplam ${gg.totalScore} puan`;
+      }
+
+      $("geoDiffCaption").textContent =
+        `Mod: ${diffLabelTR(gg.diff)} · Zorluk: ${{ easy: "Kolay", medium: "Orta", hard: "Zor" }[q.target.difficulty] || "Genel"}`;
+      $("geoFlagImg").src = q.target.flagUrl;
+      $("geoFlagImg").alt = `${q.target.name} bayrağı`;
+      renderGeoTimerBadge();
+
+      if (!gg.answered && !gg.finished) {
+        $("geoFeedbackText").textContent = "Bayrağın ait olduğu ülkeyi 10 saniye içinde seç";
+      }
+
+      $("geoOptionsGrid").innerHTML = q.options.map(opt => {
+        let extraClass = "";
+        if (gg.answered) {
+          if (opt.code === q.target.code) extraClass = "correct";
+          else if (opt.code === gg.selectedCode) extraClass = "wrong";
+        }
+        return `
+          <button class="option-btn ${extraClass}" type="button"
+            data-code="${opt.code}" ${gg.answered || gg.finished ? "disabled" : ""}>
+            ${escapeHTML(opt.name)}
+          </button>
+        `;
+      }).join("");
+
+      $("geoOptionsGrid").querySelectorAll(".option-btn:not(:disabled)").forEach(btn => {
+        btn.addEventListener("click", () => resolveGeoAnswer(btn.dataset.code));
+      });
+
+      $("geoScoreValue").textContent = String(gg.totalScore);
+      $("geoBottomMessage").textContent = gg.finished
+        ? "Puanın günlük sıralamaya işlendi."
+        : gg.answered
+          ? `${q.target.name} 3D kürede kırmızı pinle işaretlendi.`
+          : "Hızlı bilince kalan saniye başına bonus puan gelir.";
+
+      $("playersList").innerHTML = `
+        <div class="player-row">
+          <span class="player-icon">●</span>
+          <span class="player-name">${escapeHTML(soloPlayerName)}</span>
+          <span class="player-state">oyuncu</span>
+        </div>
+        <div class="result-box">
+          Doğru: <strong>${gg.correctCount} / ${gg.questions.length}</strong><br>
+          Tur puanı: <strong>${gg.totalScore} puan</strong>
+        </div>
+      `;
+
+      const action = $("actionArea");
+      if (gg.finished) {
+        action.innerHTML = `
+          <div class="result-box">
+            <strong>10 Soruluk Tur Tamamlandı!</strong><br>
+            Doğru sayısı: <strong>${gg.correctCount} / ${gg.questions.length}</strong><br>
+            Kazanılan puan: <strong>${gg.totalScore} puan</strong>
+          </div>
+          <button class="primary-button" id="geoReplayBtn" type="button">↻ Yeni 10 Soru Başlat</button>
+        `;
+        $("geoReplayBtn").addEventListener("click", startGeoSoloGame);
+      } else if (gg.answered) {
+        action.innerHTML = `
+          <div class="result-box">
+            Ülke: <strong>${escapeHTML(q.target.name)}</strong><br>
+            Bu soru puanı: <strong>+${gg.lastEarned} puan</strong>
+          </div>
+          <button class="primary-button" id="geoNextBtn" type="button">
+            ${gg.index + 1 >= gg.questions.length ? "Tur Özetini Gör" : "Sonraki Soru →"}
+          </button>
+        `;
+        $("geoNextBtn").addEventListener("click", advanceGeoQuestion);
+      } else {
+        action.innerHTML = `
+          <div class="drag-help">
+            <strong>10 Saniye Kuralı</strong>
+            Süre bitmeden doğru ülkeyi seç; kalan her saniye ekstra puan kazandırır.
+          </div>
+        `;
+      }
+
+      refreshDailyLeaderboardUI();
     }
 
     /* ==========================================
@@ -2188,6 +2966,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
     }
 
     function openSoloPicker() {
+      stopGeoTimer();
       const name = cleanName($("nameInput").value);
       $("nameInput").value = name;
 
@@ -2469,7 +3248,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
           : "Plakayı eşyanın üstüne sürükle.";
 
       renderSoloSide();
-      renderSoloLeaderboard("nkt-solo");
+      refreshDailyLeaderboardUI();
     }
 
     function renderSoloSide() {
@@ -2578,7 +3357,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       setVisibleView("picker");
     }
 
-    function finishSoloAttempt() {
+    async function finishSoloAttempt() {
       if (soloGame.scoreApplied) return;
 
       soloGame.broken = true;
@@ -2592,7 +3371,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
 
       soloSessionPoints += soloGame.score;
       soloSessionRounds += 1;
-      saveSoloScore(soloPlayerName, soloGame.score, "nkt-solo");
+      await recordDailyPoints(soloPlayerName, soloGame.score);
 
       triggerShatterEffect();
       renderSoloGame();
@@ -2828,6 +3607,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
     }
 
     async function createRoom() {
+      stopGeoTimer();
       if (!firebaseReady()) {
         showToast("Bağlantı kuruluyor, birkaç saniye sonra tekrar dene.");
         return;
@@ -2877,6 +3657,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
     }
 
     async function joinRoom() {
+      stopGeoTimer();
       if (!firebaseReady()) {
         showToast("Bağlantı kuruluyor, birkaç saniye sonra tekrar dene.");
         return;
@@ -3179,6 +3960,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
     }
 
     function goHome() {
+      stopGeoTimer();
       if (roomRef) roomRef.off();
 
       roomRef = null;
@@ -3186,6 +3968,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       roomId = "";
       soloGame = null;
       slotsGame = null;
+      geoSoloGame = null;
       mode = "home";
 
       const url = new URL(location.href);
@@ -3196,6 +3979,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       setVisibleView("home");
       $("copyLinkButton").classList.add("hidden");
       $("chooseAnotherButton").classList.add("hidden");
+      refreshDailyLeaderboardUI();
     }
 
     function unlockAdmin(openImmediately = false) {
@@ -3238,8 +4022,8 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
     }
 
     async function loadAdminData() {
-      const soloScores = readSoloScores("nkt-solo");
-      const totalSoloRounds = soloScores.reduce((acc, s) => acc + (s.rounds || 0), 0);
+      const dailyList = readLocalDailyBoard();
+      const totalSoloRounds = dailyList.length;
       $("statSoloRounds").textContent = String(totalSoloRounds);
       $("statTotalItems").textContent = String(items.length);
       renderAdminItems();
@@ -3296,6 +4080,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
     }
 
     function openAdminPanel() {
+      stopGeoTimer();
       mode = "admin";
       setVisibleView("admin");
       loadAdminData();
@@ -3321,6 +4106,21 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
     $("joinRoomButton").addEventListener("click", joinRoom);
     $("slotsGameButton").addEventListener("click", () => startSlotsGame(100));
     $("slotsGame50Button").addEventListener("click", () => startSlotsGame(50));
+
+    document.querySelectorAll("#geoDiffRow .diff-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedGeoDiff = btn.dataset.diff;
+        document.querySelectorAll("#geoDiffRow .diff-chip").forEach(b =>
+          b.classList.toggle("active", b.dataset.diff === selectedGeoDiff)
+        );
+      });
+    });
+
+    $("geoSoloButton").addEventListener("click", startGeoSoloGame);
+    $("geoRoomButton").addEventListener("click", () => {
+      showToast("Çok oyunculu 10 soruluk bayrak odası için arkadaş odası açıp sırayla oynayabilir veya tek kişilik modda skor kasabilirsin.");
+      startGeoSoloGame();
+    });
 
     document.querySelectorAll("#poolToggle .pool-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -3387,9 +4187,9 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
     });
 
     $("resetLocalScoresButton").addEventListener("click", () => {
-      localStorage.removeItem(getTodayKey("nkt-solo"));
-      localStorage.removeItem(getTodayKey("nkt-slots"));
+      localStorage.removeItem(getTodayKey("nkt-daily"));
       showToast("Bu tarayıcıdaki günlük skorlar sıfırlandı.");
+      refreshDailyLeaderboardUI();
       loadAdminData();
     });
 
@@ -3420,6 +4220,8 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         const it = roomItem();
         renderWeightStack(g.plates || {}, !!g.broken);
         renderForceChart(g.plates || {}, g.load || 0, it ? it.limit : 100, !!g.broken);
+      } else if (mode === "geo-solo" && globeRenderer) {
+        initGlobe3D();
       }
     });
 
@@ -3440,7 +4242,10 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
     $("dragPlateAmount").textContent = "10 kg";
 
     async function initializeFirebase() {
-      if (!isFirebaseConfigured()) return;
+      if (!isFirebaseConfigured()) {
+        refreshDailyLeaderboardUI();
+        return;
+      }
 
       try {
         app = firebase.initializeApp(firebaseConfig);
@@ -3449,6 +4254,10 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
 
         const credential = await auth.signInAnonymously();
         currentUser = credential.user;
+
+        db.ref(`dailyLeaderboard/${getDayString()}`).on("value", () => {
+          refreshDailyLeaderboardUI();
+        });
 
         if (getRoomCodeFromUrl()) {
           showToast("Davet linki bulundu. Adını yazıp odaya katıl.");
@@ -3459,6 +4268,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
         }
       } catch (error) {
         console.error("Firebase bağlantısı kurulamadı:", error);
+        refreshDailyLeaderboardUI();
       }
     }
 
@@ -3471,6 +4281,7 @@ Plastik oyuncak kova|Oyuncaklar|🪣|40|Yaklaşık oyun eşiği; ürün ölçüs
       unlockAdmin(true);
     }
 
+    refreshDailyLeaderboardUI();
     installAnalytics();
     initializeFirebase();
   </script>
